@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import CourseManagement from "./pages/CourseManagement";
+import ExploreCourses from "./pages/ExploreCourses";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -44,8 +45,13 @@ function App() {
       {/* Halaman yang menggunakan sidebar dan topbar */}
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
+          {/* Dashboard */}
           <Route path="/dashboard" element={<Dashboard />} />
 
+          {/* Explore Courses - semua role yang sudah login */}
+          <Route path="/explore" element={<ExploreCourses />} />
+
+          {/* Course Management - Admin dan Teacher */}
           <Route
             element={
               <ProtectedRoute
@@ -112,6 +118,7 @@ function App() {
         element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
       />
 
+      {/* Halaman tidak ditemukan */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

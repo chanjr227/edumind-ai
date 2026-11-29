@@ -10,11 +10,35 @@ const {
   publishCourse,
   archiveCourse,
   restoreCourse,
+  getPublishedCourses,
+  getPublishedCourseById,
 } = require("../controllers/courseController");
 
 const { protect, authorizeRoles } = require("../middlewares/authMiddleware");
 
-// GET All Courses
+// ========================================
+// EXPLORE COURSES
+// Harus diletakkan sebelum route /:id
+// ========================================
+
+router.get(
+  "/explore",
+  protect,
+  authorizeRoles("SUPER_ADMIN", "ADMIN", "TEACHER", "STUDENT"),
+  getPublishedCourses,
+);
+
+router.get(
+  "/explore/:id",
+  protect,
+  authorizeRoles("SUPER_ADMIN", "ADMIN", "TEACHER", "STUDENT"),
+  getPublishedCourseById,
+);
+
+// ========================================
+// COURSE MANAGEMENT
+// ========================================
+
 router.get(
   "/",
   protect,
@@ -22,7 +46,6 @@ router.get(
   getAllCourses,
 );
 
-// GET Course by ID
 router.get(
   "/:id",
   protect,
@@ -30,7 +53,6 @@ router.get(
   getCourseById,
 );
 
-// CREATE Course
 router.post(
   "/",
   protect,
@@ -38,7 +60,6 @@ router.post(
   createCourse,
 );
 
-// UPDATE Course
 router.put(
   "/:id",
   protect,
@@ -46,7 +67,6 @@ router.put(
   updateCourse,
 );
 
-// DELETE Course
 router.delete(
   "/:id",
   protect,
@@ -54,7 +74,6 @@ router.delete(
   deleteCourse,
 );
 
-// PUBLISH Course
 router.patch(
   "/:id/publish",
   protect,
@@ -62,7 +81,6 @@ router.patch(
   publishCourse,
 );
 
-// ARCHIVE Course
 router.patch(
   "/:id/archive",
   protect,
@@ -70,7 +88,6 @@ router.patch(
   archiveCourse,
 );
 
-// RESTORE Course
 router.patch(
   "/:id/restore",
   protect,

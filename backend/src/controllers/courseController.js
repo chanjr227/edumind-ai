@@ -745,6 +745,181 @@ const restoreCourse = async (req, res) => {
   }
 };
 
+// GET PUBLISHED COURSES - EXPLORE COURSES
+const getPublishedCourses = async (req, res) => {
+  try {
+    const {
+      search,
+      level,
+      page = 1,
+      limit = 12,
+      sortBy = "publishedAt",
+      order = "desc",
+    } = req.query;
+
+    // Validate pagination
+    const currentPage = Number(page);
+    const pageSize = Number(limit);
+
+    if (
+      !Number.isInteger(currentPage) ||
+      currentPage < 1 ||
+      !Number.isInteger(pageSize) ||
+      pageSize < 1 ||
+      pageSize > 100
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+    }
+
+    // Validate course level
+    const allowedLevels = ["BEGINNER", "INTERMEDIATE", "ADVANCED"];
+
+    if (level && !allowedLevels.includes(level)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid course level",
+      });
+    }
+
+    // Validate sorting
+    const allowedSortFields = ["title", "publishedAt", "createdAt"];
+
+    if (!allowedSortFields.includes(sortBy)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid sorting field",
+      });
+    }
+
+    if (!["asc", "desc"].includes(order)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid sorting order",
+      });
+    }
+
+    // Published-only filter: students cannot request DRAFT or ARCHIVED
+    const where = {
+      status: "PUBLISHED",
+    };
+
+    if (level) {
+      where.level = level;
+    }
+
+    if (search && search.trim()) {
+      where.OR = [
+        {
+          title: {
+            contains: search.trim(),
+          },
+        },
+        {
+          description: {
+            contains: search.trim(),
+          },
+        },
+      ];
+    }
+
+    // Count published courses
+    const total = await prisma.course.count({
+      where,
+    });
+
+    // Retrieve published courses
+    const courses = await prisma.course.findMany({
+      where,
+      include: {
+        creator: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+      orderBy: {
+        [sortBy]: order,
+      },
+      skip: (currentPage - 1) * pageSize,
+      take: pageSize,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Published courses retrieved successfully",
+      data: {
+        total,
+        page: currentPage,
+        limit: pageSize,
+        totalPages: Math.ceil(total / pageSize),
+        courses,
+      },
+    });
+  } catch (error) {
+    console.error("Get published courses error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve published courses",
+    });
+  }
+};
+
+// GET PUBLISHED COURSE BY ID - EXPLORE DETAIL
+const getPublishedCourseById = async (req, res) => {
+  try {
+    const courseId = Number(req.params.id);
+
+    if (!Number.isInteger(courseId) || courseId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid course ID",
+      });
+    }
+
+    const course = await prisma.course.findFirst({
+      where: {
+        id: courseId,
+        status: "PUBLISHED",
+      },
+      include: {
+        creator: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Published course not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Published course retrieved successfully",
+      data: {
+        course,
+      },
+    });
+  } catch (error) {
+    console.error("Get published course by ID error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve published course",
+    });
+  }
+};
+
 module.exports = {
   createCourse,
   getAllCourses,
@@ -754,4 +929,6 @@ module.exports = {
   publishCourse,
   archiveCourse,
   restoreCourse,
+  getPublishedCourses,
+  getPublishedCourseById,
 };
