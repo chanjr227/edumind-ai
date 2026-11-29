@@ -6,6 +6,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import CourseManagement from "./pages/CourseManagement";
 import ExploreCourses from "./pages/ExploreCourses";
+import CourseDetail from "./pages/CourseDetail";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -50,6 +51,7 @@ function App() {
 
           {/* Explore Courses - semua role yang sudah login */}
           <Route path="/explore" element={<ExploreCourses />} />
+          <Route path="/explore/:id" element={<CourseDetail />} />
 
           {/* Course Management - Admin dan Teacher */}
           <Route
