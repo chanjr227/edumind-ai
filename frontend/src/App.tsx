@@ -4,14 +4,16 @@ import VerifyCertificate from "./pages/VerifyCertificate";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import CourseManagement from "./pages/CourseManagement";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./components/DashboardLayout";
+
 import { useAuth } from "./hooks/useAuth";
 
 function App() {
-  const { isLoading, user, logout } = useAuth();
+  const { isLoading, user } = useAuth();
 
-  // Menunggu pemeriksaan sesi pengguna
   if (isLoading) {
     return (
       <div className="auth-loading">
@@ -23,26 +25,38 @@ function App() {
 
   return (
     <Routes>
-      {/* Halaman verifikasi sertifikat - publik */}
+      {/* Halaman publik */}
       <Route
         path="/verify-certificate/:certificateNumber"
         element={<VerifyCertificate />}
       />
 
-      {/* Halaman Login */}
       <Route
         path="/login"
         element={user ? <Navigate to="/dashboard" replace /> : <Login />}
       />
 
-      {/* Halaman Register */}
       <Route
         path="/register"
         element={user ? <Navigate to="/dashboard" replace /> : <Register />}
       />
 
-      {/* Halaman yang hanya bisa diakses setelah login */}
-      <Route path="/dashboard" element={<Dashboard />} />
+      {/* Halaman yang menggunakan sidebar dan topbar */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={["SUPER_ADMIN", "ADMIN", "TEACHER"]}
+              />
+            }
+          >
+            <Route path="/courses" element={<CourseManagement />} />
+          </Route>
+        </Route>
+      </Route>
 
       {/* Halaman khusus Admin */}
       <Route
@@ -92,13 +106,12 @@ function App() {
         />
       </Route>
 
-      {/* Halaman utama */}
+      {/* Redirect */}
       <Route
         path="/"
         element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
       />
 
-      {/* Halaman tidak ditemukan */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

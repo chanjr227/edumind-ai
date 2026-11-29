@@ -913,3 +913,19 @@
     transition: none;
   }
 }
+
+/* Area konten untuk setiap halaman di dalam DashboardLayout */
+.dashboard-page-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Pastikan konten halaman tidak melewati lebar main */
+.dashboard-main {
+  min-width: 0;
+}
+
+.dashboard-page-content > * {
+  min-width: 0;
+}
