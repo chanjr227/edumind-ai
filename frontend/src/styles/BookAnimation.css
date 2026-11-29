@@ -1,4 +1,8 @@
-/* Area utama animasi buku */
+/* =========================================
+   EDU MIND AI - 3D BOOK EXPERIENCE
+========================================= */
+
+/* Area utama */
 .book-animation {
   position: relative;
   width: 100%;
@@ -6,254 +10,485 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1200px;
+  perspective: 1400px;
   isolation: isolate;
+  overflow: hidden;
 }
 
-/* Cahaya biru di belakang buku */
+/* Cahaya utama */
 .book-glow {
   position: absolute;
-  width: 280px;
-  height: 220px;
+  width: 300px;
+  height: 240px;
   border-radius: 50%;
   background: #2563eb;
-  filter: blur(95px);
-  opacity: 0.27;
-  animation: glow-pulse 4s ease-in-out infinite;
+  filter: blur(90px);
+  opacity: 0.28;
+  animation: book-glow-pulse 4s ease-in-out infinite;
 }
 
-/* Area perspektif buku */
+.book-aura {
+  position: absolute;
+  width: 380px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #38bdf820, transparent 70%);
+  filter: blur(25px);
+}
+
+/* Hologram berbentuk lingkaran */
+.hologram-ring {
+  position: absolute;
+  width: 330px;
+  height: 120px;
+  border: 1px solid #60a5fa30;
+  border-radius: 50%;
+  transform: rotateX(70deg);
+  box-shadow: 0 0 18px #3b82f620;
+}
+
+.ring-one {
+  animation: ring-rotate 12s linear infinite;
+}
+
+.ring-two {
+  width: 390px;
+  height: 145px;
+  border-style: dashed;
+  opacity: 0.5;
+  animation: ring-rotate 18s linear infinite reverse;
+}
+
+/* =========================================
+   MODEL BUKU 3D
+========================================= */
+
 .book-scene {
   position: relative;
-  z-index: 2;
-  width: 300px;
-  height: 220px;
+  z-index: 4;
+  width: 330px;
+  height: 230px;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1000px;
+  perspective: 1300px;
 }
 
-.book {
+.book-model {
   position: relative;
-  width: 280px;
+  width: 300px;
   height: 190px;
   transform-style: preserve-3d;
   transform: rotateX(55deg) rotateZ(-12deg);
-  animation: book-float 5s ease-in-out infinite;
+  animation: book-levitate 6s ease-in-out infinite;
 }
 
-/* Bagian halaman kiri dan kanan */
-.book-page {
+/* Sampul hardcover */
+.hardcover {
   position: absolute;
   top: 0;
   width: 50%;
   height: 100%;
   box-sizing: border-box;
-  overflow: hidden;
-  border: 1px solid #cbd5e1;
-  background: linear-gradient(135deg, #ffffff, #dbeafe);
-  box-shadow: inset 0 0 15px #64748b20;
-}
-
-.page-left {
-  left: 0;
-  border-radius: 8px 0 0 5px;
-  transform-origin: right center;
-}
-
-.page-right {
-  right: 0;
-  border-radius: 0 8px 5px 0;
-}
-
-/* Garis dekorasi halaman */
-.page-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 35px 18px;
-}
-
-.page-lines span {
-  display: block;
-  height: 3px;
-  width: 85%;
-  border-radius: 5px;
-  background: #94a3b8;
-  opacity: 0.55;
-}
-
-.page-lines span:nth-child(2) {
-  width: 65%;
-}
-
-.page-lines span:nth-child(4) {
-  width: 75%;
-}
-
-/* Halaman yang membalik */
-.flipping-page {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 4;
-  width: 50%;
-  height: 100%;
-  overflow: hidden;
-  box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 0 8px 5px 0;
-  background: linear-gradient(135deg, #ffffff, #dbeafe);
-  transform-origin: left center;
-  backface-visibility: hidden;
-}
-
-.page-flip-one {
-  animation: page-flip 5s ease-in-out infinite;
-}
-
-.page-flip-two {
-  animation: page-flip 5s ease-in-out 2.5s infinite;
-}
-
-/* Sampul buku yang terbuka */
-.book-cover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  width: 50%;
-  height: 100%;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #60a5fa;
-  border-radius: 9px 3px 3px 9px;
-  background: linear-gradient(145deg, #2563eb, #102b60 75%);
+  border: 2px solid #397ce5;
+  background: linear-gradient(145deg, #2563eb, #14346f 65%, #0b1c3d);
   box-shadow:
-    inset 4px 0 8px #ffffff20,
-    0 0 20px #2563eb30;
-  transform-origin: right center;
-  transform: rotateY(-155deg);
+    inset 0 0 12px #ffffff15,
+    0 0 18px #2563eb35;
   backface-visibility: hidden;
 }
 
-.cover-content {
+.hardcover-back {
+  left: 0;
+  z-index: 1;
+  border-radius: 9px 0 0 7px;
+}
+
+.hardcover-front {
+  left: 0;
+  z-index: 9;
+  border-radius: 9px 0 0 7px;
+  transform-origin: right center;
+  transform: rotateY(-165deg);
+  animation: hardcover-open 8s ease-in-out infinite;
+}
+
+/* Desain sampul */
+.cover-design {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   gap: 9px;
-  transform: rotateY(180deg);
   color: white;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
 }
 
-.cover-logo {
+.cover-emblem {
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
   border: 1px solid #93c5fd;
-  border-radius: 10px;
+  border-radius: 11px;
   background: #ffffff15;
   font-size: 23px;
   font-weight: 800;
+  box-shadow: 0 0 18px #60a5fa70;
 }
 
-.cover-title {
-  font-size: 13px;
+.cover-name {
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.cover-subtitle {
+.cover-tagline {
   color: #bfdbfe;
   font-size: 6px;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.2px;
 }
 
-/* Bagian punggung buku */
-.book-spine {
+/* Ketebalan buku */
+.book-block {
+  position: absolute;
+  inset: 5px 3px -8px;
+  z-index: 2;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffffff 0px,
+    #e2e8f0 2px,
+    #cbd5e1 3px
+  );
+  transform: translateZ(-5px);
+  box-shadow: 0 7px 10px #00000060;
+}
+
+.paper-edge {
+  position: absolute;
+  background: #dbeafe;
+}
+
+.edge-left {
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.edge-right {
+  right: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.edge-bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+}
+
+/* =========================================
+   HALAMAN BUKU
+========================================= */
+
+.real-page {
   position: absolute;
   top: 0;
-  left: 50%;
-  z-index: 6;
-  width: 7px;
+  width: 50%;
   height: 100%;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #1e40af, #60a5fa, #1e40af);
-  transform: translateX(-50%);
-  box-shadow: 0 0 12px #60a5fa70;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff, #f1f5f9 75%, #dbeafe);
+  border: 1px solid #cbd5e1;
+  box-shadow: inset 0 0 15px #64748b20;
 }
 
-/* Bayangan di bawah buku */
+/* Isi halaman */
+.page-decoration {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 13px;
+  transform: rotateX(-2deg);
+}
+
+.page-heading {
+  color: #2563eb;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.page-rule {
+  width: 80%;
+  height: 2px;
+  background: #60a5fa;
+  margin-bottom: 3px;
+}
+
+.page-text {
+  width: 90%;
+  height: 3px;
+  border-radius: 5px;
+  background: #94a3b8;
+  opacity: 0.65;
+}
+
+.page-text.short {
+  width: 55%;
+}
+
+.page-text.medium {
+  width: 72%;
+}
+
+.page-diagram {
+  width: 35px;
+  height: 28px;
+  margin-top: 3px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================
+   ANIMASI HALAMAN MEMBALIK
+========================================= */
+
+.turning-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 7;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  border-radius: 0 8px 5px 0;
+}
+
+.turning-page-front,
+.turning-page-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: linear-gradient(120deg, #ffffff, #dbeafe);
+  color: #2563eb;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  backface-visibility: hidden;
+}
+
+/* Bayangan alami pada halaman kiri */
+.left-page {
+  box-shadow:
+    inset -12px 0 15px rgba(15, 23, 42, 0.13),
+    inset 0 -5px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Bayangan alami pada halaman kanan */
+.right-page {
+  box-shadow:
+    inset 12px 0 15px rgba(15, 23, 42, 0.13),
+    inset 0 -5px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Bayangan pada halaman yang sedang dibalik */
+.turning-page-front {
+  box-shadow: 8px 5px 15px rgba(15, 23, 42, 0.25);
+}
+
+.turning-page-back {
+  transform: rotateY(180deg);
+  border-radius: 8px 0 0 5px;
+  background: linear-gradient(120deg, #dbeafe, #ffffff);
+}
+
+.turning-lines {
+  width: 65%;
+  height: 35px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 7px,
+    #94a3b880 7px 9px
+  );
+}
+
+/* Efek melengkung melalui bayangan halaman */
+.turning-page-front::after,
+.turning-page-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1e3a8a35, transparent 35%, #ffffff50);
+  pointer-events: none;
+}
+
+.turn-one {
+  animation: page-turn 8s ease-in-out infinite;
+}
+
+.turn-two {
+  animation: page-turn 8s ease-in-out 3.8s infinite;
+}
+
+/* =========================================
+   PUNGGUNG BUKU
+========================================= */
+
+.book-spine {
+  position: absolute;
+  z-index: 10;
+  top: -2px;
+  left: 50%;
+  width: 9px;
+  height: 105%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #102b60, #60a5fa, #1e40af);
+  transform: translateX(-50%) translateZ(3px);
+  box-shadow: 0 0 18px #60a5fa80;
+}
+
+/* =========================================
+   BAYANGAN DAN CAHAYA BAWAH
+========================================= */
+
 .book-shadow {
   position: absolute;
-  bottom: 65px;
-  width: 260px;
-  height: 35px;
+  z-index: 2;
+  left: 50%;
+  bottom: 72px;
+  width: 245px;
+  height: 24px;
   border-radius: 50%;
-  background: #000000;
-  filter: blur(20px);
-  opacity: 0.45;
-  animation: shadow-pulse 5s ease-in-out infinite;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 76%
+  );
+  filter: blur(15px);
+  opacity: 0.58;
+  transform: translateX(-50%) scale(1);
+  transform-origin: center;
+  animation: shadow-float 6s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* Partikel dekorasi */
-.book-particle {
+.book-floor-glow {
   position: absolute;
-  z-index: 3;
-  color: #93c5fd;
-  font-size: 24px;
-  text-shadow: 0 0 15px #60a5fa;
-  animation: particle-float 4s ease-in-out infinite;
+  z-index: 1;
+  left: 50%;
+  bottom: 68px;
+  width: 220px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(59, 130, 246, 0.55) 0%,
+    rgba(59, 130, 246, 0.18) 50%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  opacity: 0.5;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.particle-one {
+/* =========================================
+   PARTIKEL
+========================================= */
+
+.book-particles span {
+  position: absolute;
+  z-index: 5;
+  color: #bfdbfe;
+  font-size: 23px;
+  text-shadow: 0 0 15px #60a5fa;
+  animation: particles-rise 5s ease-in-out infinite;
+}
+
+.book-particles span:nth-child(1) {
   top: 35px;
   left: 18%;
 }
 
-.particle-two {
+.book-particles span:nth-child(2) {
   top: 75px;
   right: 15%;
   animation-delay: 1s;
 }
 
-.particle-three {
+.book-particles span:nth-child(3) {
   bottom: 95px;
   left: 24%;
   animation-delay: 1.5s;
 }
 
-.particle-four {
+.book-particles span:nth-child(4) {
   bottom: 125px;
   right: 23%;
   animation-delay: 2s;
 }
 
-/* Simbol pengetahuan */
+.book-particles span:nth-child(5) {
+  top: 150px;
+  left: 12%;
+  animation-delay: 2.5s;
+}
+
+.book-particles span:nth-child(6) {
+  top: 45px;
+  right: 30%;
+  animation-delay: 3s;
+}
+
+/* =========================================
+   SIMBOL HOLOGRAM
+========================================= */
+
 .knowledge-symbol {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
+  width: 43px;
+  height: 43px;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #60a5fa55;
+  border: 1px solid #60a5fa70;
   border-radius: 12px;
-  background: #172f50bb;
+  background: #172f50c9;
   color: #bfdbfe;
   font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 0 20px #2563eb25;
+  font-weight: 800;
+  box-shadow:
+    0 0 20px #2563eb40,
+    inset 0 0 12px #60a5fa20;
   backdrop-filter: blur(8px);
-  animation: symbol-float 5s ease-in-out infinite;
+  animation: hologram-float 5s ease-in-out infinite;
 }
 
 .symbol-one {
-  top: 35px;
+  top: 30px;
   right: 22%;
 }
 
@@ -264,19 +499,31 @@
 }
 
 .symbol-three {
-  top: 105px;
+  top: 110px;
   right: 10%;
   animation-delay: 2s;
 }
 
-/* Caption di bawah buku */
+.symbol-four {
+  bottom: 140px;
+  left: 10%;
+  animation-delay: 2.5s;
+}
+
+/* =========================================
+   CAPTION
+========================================= */
+
 .book-caption {
   position: absolute;
+  z-index: 6;
   bottom: 15px;
-  z-index: 3;
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.book-caption p {
   color: #8fb9ed;
   font-size: 9px;
   font-weight: 700;
@@ -284,97 +531,158 @@
   white-space: nowrap;
 }
 
-.caption-line {
+.book-caption span {
   width: 25px;
   height: 1px;
-  background: #60a5fa70;
+  background: #60a5fa80;
 }
 
-/* Animasi buku melayang */
-@keyframes book-float {
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+/* Buku melayang dengan rotasi perspektif */
+@keyframes book-levitate {
   0%,
   100% {
     transform: rotateX(55deg) rotateZ(-12deg) translateY(0);
   }
   50% {
-    transform: rotateX(55deg) rotateZ(-12deg) translateY(-12px);
+    transform: rotateX(51deg) rotateZ(-9deg) translateY(-13px);
   }
 }
 
-/* Animasi membalik halaman */
-@keyframes page-flip {
+/* Sampul membuka dan menutup */
+@keyframes hardcover-open {
   0%,
-  10% {
+  12% {
     transform: rotateY(0deg);
   }
-  35%,
-  55% {
+  30%,
+  78% {
+    transform: rotateY(-165deg);
+  }
+  92%,
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Halaman melengkung dan membalik */
+@keyframes page-turn {
+  0%,
+  12% {
+    transform: rotateY(0deg);
+  }
+  38%,
+  60% {
     transform: rotateY(-180deg);
   }
-  80%,
+  88%,
   100% {
     transform: rotateY(-180deg);
   }
 }
 
-/* Animasi cahaya */
-@keyframes glow-pulse {
+/* Cahaya berdenyut */
+@keyframes book-glow-pulse {
   0%,
   100% {
     opacity: 0.18;
     transform: scale(0.9);
   }
   50% {
-    opacity: 0.38;
-    transform: scale(1.15);
+    opacity: 0.4;
+    transform: scale(1.2);
   }
 }
 
-/* Animasi bayangan */
-@keyframes shadow-pulse {
+/* Cincin hologram */
+@keyframes ring-rotate {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+/* Bayangan mengikuti gerakan buku */
+@keyframes shadow-float {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.4;
+    transform: translateX(-50%) scale(1);
+    opacity: 0.58;
   }
   50% {
-    transform: scale(0.85);
-    opacity: 0.25;
+    transform: translateX(-50%) scale(0.78);
+    opacity: 0.32;
   }
 }
 
-/* Animasi partikel */
-@keyframes particle-float {
+/* Partikel naik */
+@keyframes particles-rise {
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0.5;
+    opacity: 0.35;
   }
   50% {
-    transform: translateY(-18px) rotate(25deg);
+    transform: translateY(-22px) rotate(35deg);
     opacity: 1;
   }
 }
 
-/* Animasi simbol */
-@keyframes symbol-float {
+/* Hologram melayang */
+@keyframes hologram-float {
   0%,
   100% {
     transform: translateY(0) rotate(-5deg);
   }
   50% {
-    transform: translateY(-15px) rotate(5deg);
+    transform: translateY(-17px) rotate(7deg);
   }
 }
 
-/* Mengurangi gerakan jika pengguna memilih reduced motion */
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .book-animation {
+    height: 320px;
+  }
+
+  .book-scene {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .book-animation {
+    height: 270px;
+  }
+
+  .book-scene {
+    transform: scale(0.7);
+  }
+
+  .book-caption p {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Menghormati preferensi reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .book,
+  .book-model,
+  .hardcover-front,
+  .turning-page,
   .book-glow,
+  .hologram-ring,
   .book-shadow,
-  .book-particle,
-  .knowledge-symbol,
-  .flipping-page {
-    animation: none;
+  .book-particles span,
+  .knowledge-symbol {
+    animation: none !important;
   }
 }

@@ -4,86 +4,116 @@ import "../styles/BookAnimation.css";
 function BookAnimation() {
   return (
     <div className="book-animation">
-      {/* Cahaya di belakang buku */}
+      {/* Cahaya utama di belakang buku */}
       <div className="book-glow" />
+      <div className="book-aura" />
 
-      {/* Partikel dekorasi */}
-      <span className="book-particle particle-one">✦</span>
-      <span className="book-particle particle-two">✧</span>
-      <span className="book-particle particle-three">+</span>
-      <span className="book-particle particle-four">✦</span>
+      {/* Lingkaran hologram */}
+      <div className="hologram-ring ring-one" />
+      <div className="hologram-ring ring-two" />
 
-      {/* Simbol pengetahuan yang melayang */}
+      {/* Partikel bercahaya */}
+      <div className="book-particles">
+        <span>✦</span>
+        <span>✧</span>
+        <span>+</span>
+        <span>✦</span>
+        <span>·</span>
+        <span>✧</span>
+      </div>
+
+      {/* Hologram pengetahuan */}
       <div className="knowledge-symbol symbol-one">AI</div>
       <div className="knowledge-symbol symbol-two">∑</div>
-      <div className="knowledge-symbol symbol-three">✧</div>
+      <div className="knowledge-symbol symbol-three">⌘</div>
+      <div className="knowledge-symbol symbol-four">✧</div>
 
-      {/* Buku dengan perspektif 3D */}
+      {/* Area perspektif buku */}
       <div className="book-scene">
-        <div className="book">
-          {/* Bagian tengah dan halaman buku */}
-          <div className="book-spine" />
+        <div className="book-model">
+          {/* Sampul belakang */}
+          <div className="hardcover hardcover-back" />
 
-          {/* Halaman kiri */}
-          <div className="book-page page-left">
-            <div className="page-lines">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
+          {/* Ketebalan halaman */}
+          <div className="book-block">
+            <div className="paper-edge edge-left" />
+            <div className="paper-edge edge-right" />
+            <div className="paper-edge edge-bottom" />
+          </div>
+
+          {/* Halaman dasar kiri */}
+          <div className="real-page left-page">
+            <div className="page-decoration">
+              <span className="page-heading">THE WORLD OF AI</span>
+              <span className="page-rule" />
+              <span className="page-text" />
+              <span className="page-text short" />
+              <span className="page-text" />
+              <span className="page-text medium" />
+              <span className="page-text" />
+              <div className="page-diagram">✦</div>
             </div>
           </div>
 
-          {/* Halaman kanan */}
-          <div className="book-page page-right">
-            <div className="page-lines">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
+          {/* Halaman dasar kanan */}
+          <div className="real-page right-page">
+            <div className="page-decoration">
+              <span className="page-heading">EXPLORE KNOWLEDGE</span>
+              <span className="page-rule" />
+              <span className="page-text" />
+              <span className="page-text medium" />
+              <span className="page-text" />
+              <span className="page-text short" />
+              <div className="page-diagram">AI</div>
             </div>
           </div>
 
           {/* Halaman yang membalik */}
-          <div className="flipping-page page-flip-one">
-            <div className="page-lines">
-              <span />
-              <span />
-              <span />
-              <span />
+          <div className="turning-page turn-one">
+            <div className="turning-page-front">
+              <span>DISCOVER</span>
+              <div className="turning-lines" />
+            </div>
+            <div className="turning-page-back">
+              <span>LEARN</span>
+              <div className="turning-lines" />
             </div>
           </div>
 
-          <div className="flipping-page page-flip-two">
-            <div className="page-lines">
-              <span />
-              <span />
-              <span />
-              <span />
+          <div className="turning-page turn-two">
+            <div className="turning-page-front">
+              <span>INNOVATE</span>
+              <div className="turning-lines" />
+            </div>
+            <div className="turning-page-back">
+              <span>CREATE</span>
+              <div className="turning-lines" />
             </div>
           </div>
 
-          {/* Sampul buku */}
-          <div className="book-cover">
-            <div className="cover-content">
-              <span className="cover-logo">E</span>
-              <span className="cover-title">EDUMIND</span>
-              <span className="cover-subtitle">KNOWLEDGE IS POWER</span>
+          {/* Sampul depan dengan efek membuka */}
+          <div className="hardcover hardcover-front">
+            <div className="cover-design">
+              <div className="cover-emblem">E</div>
+              <span className="cover-name">EDUMIND AI</span>
+              <span className="cover-tagline">THE FUTURE OF LEARNING</span>
             </div>
           </div>
+
+          {/* Punggung buku */}
+          <div className="book-spine" />
         </div>
       </div>
 
-      {/* Bayangan buku */}
+      {/* Bayangan dan cahaya di bawah buku */}
       <div className="book-shadow" />
+      <div className="book-floor-glow" />
 
-      {/* Keterangan animasi */}
+      {/* Caption */}
       <div className="book-caption">
-        <span className="caption-line" />
-        <span>EXPLORE THE WORLD OF KNOWLEDGE</span>
-        <span className="caption-line" />
+        <span />
+        <p>EXPLORE THE WORLD OF KNOWLEDGE</p>
+        <span />
       </div>
     </div>
   );
