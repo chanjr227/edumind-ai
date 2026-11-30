@@ -18,7 +18,9 @@ function DashboardLayout() {
     },
     { label: "Explore Courses", icon: "⌕", path: "/explore" },
     { label: "AI Assistant", icon: "✧", path: "/ai-assistant" },
-    { label: "Certificates", icon: "♧", path: "/certificates" },
+    ...(isStudent
+      ? [{ label: "Certificates", icon: "♧", path: "/certificates" }]
+      : []),
   ];
 
   const pageTitles: Record<string, string> = {
@@ -55,6 +57,7 @@ function DashboardLayout() {
               }
             >
               <span className="dashboard-nav-icon">{item.icon}</span>
+
               {item.label}
 
               {item.label === "AI Assistant" && (

@@ -1,70 +1,75 @@
+const dotenv = require("dotenv");
+
+// Load environment variables first
+dotenv.config();
+
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
 const helmet = require("helmet");
 const morgan = require("morgan");
+
+// Database
 const prisma = require("./config/prisma");
+
+// Routes
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 const enrollmentRoutes = require("./routes/enrollmentRoutes");
 const sectionRoutes = require("./routes/sectionRoutes");
 const lessonRoutes = require("./routes/lessonRoutes");
-// Route untuk fitur pembelajaran siswa
 const learningRoutes = require("./routes/learningRoutes");
-// Mengambil routes course review
 const reviewRoutes = require("./routes/reviewRoutes");
-// Mengimpor routes sertifikat
 const certificateRoutes = require("./routes/certificateRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
-dotenv.config();
-
+// Initialize Express
 const app = express();
 
-// Security
+// ========================================
+// SECURITY MIDDLEWARE
+// ========================================
+
 app.use(helmet());
 
-// CORS
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true,
   }),
 );
 
-// Request parser
+// ========================================
+// REQUEST PARSER
+// ========================================
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Authentication Routes
-app.use("/api/auth", authRoutes);
-
-// User Management Routes
-app.use("/api/users", userRoutes);
-
-app.use("/api/courses", courseRoutes);
-
-app.use("/api/enrollments", enrollmentRoutes);
-
-app.use("/api/sections", sectionRoutes);
-
-app.use("/api/lessons", lessonRoutes);
-
-// Endpoint untuk fitur pembelajaran siswa
-app.use("/api/learning", learningRoutes);
-
-// Menghubungkan endpoint course review
-app.use("/api/reviews", reviewRoutes);
-
-// Menghubungkan endpoint sertifikat ke aplikasi
-app.use("/api/certificates", certificateRoutes);
 
 // Logger
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
 
-// Health check
+// ========================================
+// API ROUTES
+// ========================================
+
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
+app.use("/api/sections", sectionRoutes);
+app.use("/api/lessons", lessonRoutes);
+app.use("/api/learning", learningRoutes);
+app.use("/api/reviews", reviewRoutes);
+app.use("/api/certificates", certificateRoutes);
+app.use("/api/ai", aiRoutes);
+
+// ========================================
+// HEALTH CHECK
+// ========================================
+
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -73,16 +78,10 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Root endpoint
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Welcome to EduMind AI API",
-    version: "1.0.0",
-  });
-});
+// ========================================
+// DATABASE HEALTH CHECK
+// ========================================
 
-// Database health check
 app.get("/api/health/db", async (req, res) => {
   try {
     await prisma.$connect();
@@ -102,7 +101,22 @@ app.get("/api/health/db", async (req, res) => {
   }
 });
 
-// 404 handler
+// ========================================
+// ROOT ENDPOINT
+// ========================================
+
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to EduMind AI API",
+    version: "1.0.0",
+  });
+});
+
+// ========================================
+// 404 HANDLER
+// ========================================
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -110,7 +124,10 @@ app.use((req, res) => {
   });
 });
 
-// Error handler
+// ========================================
+// GLOBAL ERROR HANDLER
+// ========================================
+
 app.use((err, req, res, next) => {
   console.error(err);
 
@@ -122,6 +139,10 @@ app.use((err, req, res, next) => {
         : "Internal server error",
   });
 });
+
+// ========================================
+// START SERVER
+// ========================================
 
 const PORT = process.env.PORT || 5000;
 

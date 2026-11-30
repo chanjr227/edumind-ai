@@ -10,6 +10,7 @@ import CourseDetail from "./pages/CourseDetail";
 import MyCourses from "./pages/MyCourses";
 import LearningPlayer from "./pages/LearningPlayer";
 import Certificates from "./pages/Certificates";
+import AIAssistant from "./pages/AIAssistant";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -18,10 +19,6 @@ import { useAuth } from "./hooks/useAuth";
 
 function App() {
   const { isLoading, user } = useAuth();
-
-  // ========================================
-  // AUTH LOADING
-  // ========================================
 
   if (isLoading) {
     return (
@@ -32,15 +29,9 @@ function App() {
     );
   }
 
-  // ========================================
-  // APPLICATION ROUTES
-  // ========================================
-
   return (
     <Routes>
-      {/* ================================== */}
       {/* PUBLIC ROUTES */}
-      {/* ================================== */}
 
       <Route
         path="/verify-certificate/:certificateNumber"
@@ -57,45 +48,27 @@ function App() {
         element={user ? <Navigate to="/dashboard" replace /> : <Register />}
       />
 
-      {/* ================================== */}
       {/* PROTECTED APPLICATION ROUTES */}
-      {/* ================================== */}
 
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
-          {/* Dashboard */}
           <Route path="/dashboard" element={<Dashboard />} />
 
           {/* Explore Courses */}
           <Route path="/explore" element={<ExploreCourses />} />
           <Route path="/explore/:id" element={<CourseDetail />} />
 
-          {/* ================================== */}
+          {/* AI Assistant */}
+          <Route path="/ai-assistant" element={<AIAssistant />} />
+
           {/* STUDENT ROUTES */}
-          {/* ================================== */}
-
-          <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
-            {/* My Courses */}
-            <Route path="/my-courses" element={<MyCourses />} />
-          </Route>
-
-          {/* ================================== */}
-          {/* STUDENT LEARNING PLAYER */}
-          {/* ================================== */}
-
-          <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
-            <Route path="/learn/:courseId" element={<LearningPlayer />} />
-          </Route>
-          {/* ================================== */}
-          {/* COURSE MANAGEMENT */}
-          {/* ================================== */}
-
           <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
             <Route path="/my-courses" element={<MyCourses />} />
             <Route path="/learn/:courseId" element={<LearningPlayer />} />
             <Route path="/certificates" element={<Certificates />} />
           </Route>
 
+          {/* COURSE MANAGEMENT */}
           <Route
             element={
               <ProtectedRoute
@@ -108,9 +81,7 @@ function App() {
         </Route>
       </Route>
 
-      {/* ================================== */}
       {/* ADMIN ROUTE */}
-      {/* ================================== */}
 
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "ADMIN"]} />}
@@ -127,9 +98,7 @@ function App() {
         />
       </Route>
 
-      {/* ================================== */}
       {/* TEACHER ROUTE */}
-      {/* ================================== */}
 
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "TEACHER"]} />}
@@ -146,9 +115,7 @@ function App() {
         />
       </Route>
 
-      {/* ================================== */}
       {/* STUDENT DASHBOARD */}
-      {/* ================================== */}
 
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "STUDENT"]} />}
@@ -165,16 +132,13 @@ function App() {
         />
       </Route>
 
-      {/* ================================== */}
       {/* DEFAULT ROUTES */}
-      {/* ================================== */}
 
       <Route
         path="/"
         element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
       />
 
-      {/* 404 */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
