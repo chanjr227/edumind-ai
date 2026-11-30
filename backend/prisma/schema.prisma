@@ -13,6 +13,11 @@ enum UserRole {
   STUDENT
 }
 
+enum ChatMessageRole {
+  USER
+  ASSISTANT
+}
+
 enum CourseLevel {
   BEGINNER
   INTERMEDIATE
@@ -49,6 +54,9 @@ model User {
 
   // Relasi ke seluruh sertifikat yang dimiliki siswa
   certificates CourseCertificate[]
+
+    // Relasi ke riwayat percakapan AI
+  chatSessions ChatSession[]
 
   @@map("users")
 }
@@ -263,4 +271,44 @@ model CourseCertificate {
   @@index([courseId])
   // Nama tabel di database MySQL
   @@map("course_certificates")
+}
+
+
+// ========================================
+// AI CHAT SESSION
+// ========================================
+
+model ChatSession {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String   @default("New Chat") @db.VarChar(200)
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@map("chat_sessions")
+}
+
+// ========================================
+// AI CHAT MESSAGE
+// ========================================
+
+model ChatMessage {
+  id        Int             @id @default(autoincrement())
+  sessionId Int
+  role      ChatMessageRole
+  content   String          @db.LongText
+
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([sessionId, createdAt])
+  @@map("chat_messages")
 }

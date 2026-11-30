@@ -22,6 +22,7 @@ const learningRoutes = require("./routes/learningRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const certificateRoutes = require("./routes/certificateRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const chatSessionRoutes = require("./routes/chatSessionRoutes");
 
 // Initialize Express
 const app = express();
@@ -65,6 +66,7 @@ app.use("/api/learning", learningRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/ai/sessions", chatSessionRoutes);
 
 // ========================================
 // HEALTH CHECK
