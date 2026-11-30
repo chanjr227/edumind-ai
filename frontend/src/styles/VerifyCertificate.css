@@ -1,110 +1,682 @@
-/* Halaman utama verifikasi sertifikat */
+/* ========================================
+   CERTIFICATE VERIFICATION PAGE
+======================================== */
+
 .verification-page {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 16px;
-  background: #080f20;
+  padding: 48px 24px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(37, 99, 235, 0.12),
+      transparent 45%
+    ),
+    #080f20;
+  color: #e8edf7;
   font-family: Arial, sans-serif;
 }
 
-/* Kartu verifikasi */
-.verification-card {
+.verification-container {
   width: 100%;
-  max-width: 650px;
-  padding: 40px;
-  border-radius: 18px;
-  background: #111c32;
-  border: 1px solid #293b59;
-  color: #f8fafc;
-  text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-/* Logo brand */
-.verification-brand {
-  color: #d4af37;
-  font-weight: bold;
-  letter-spacing: 4px;
-}
+/* HEADER */
 
-/* Ikon status sertifikat */
-.verification-icon {
-  width: 64px;
-  height: 64px;
+.verification-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #164e63;
-  color: #67e8f9;
-  font-size: 36px;
-  font-weight: bold;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
 }
 
-/* Judul verifikasi */
-.verification-card h1 {
-  margin: 12px 0;
-  font-size: 30px;
+.verification-eyebrow {
+  color: #60a5fa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-/* Deskripsi */
-.verification-description {
-  color: #a8b5c9;
+.verification-header h1 {
+  margin: 10px 0 7px;
+  color: #f8fafc;
+  font-size: 29px;
+}
+
+.verification-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
   line-height: 1.7;
 }
 
-/* Detail sertifikat */
-.verification-details {
-  margin-top: 30px;
-  text-align: left;
-  border-top: 1px solid #293b59;
+.verification-valid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 30px;
+  background: rgba(22, 101, 52, 0.17);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-/* Setiap baris detail */
-.verification-details div {
+.verification-valid-badge span {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #166534;
+  color: #dcfce7;
+}
+
+/* OFFICIAL CERTIFICATE */
+
+.official-certificate {
+  padding: 19px;
+  border: 1px solid #385477;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #172a45, #101c30);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.3);
+}
+
+.certificate-inner-border {
+  position: relative;
   display: flex;
+  min-height: 520px;
   flex-direction: column;
-  gap: 7px;
-  padding: 17px 0;
-  border-bottom: 1px solid #293b59;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 38px 48px 25px;
+  border: 2px solid #c5a96b;
+  outline: 1px solid #c5a96b;
+  outline-offset: -8px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.9),
+      transparent 65%
+    ),
+    #f8f5eb;
+  color: #1e3554;
 }
 
-/* Label informasi */
-.verification-details span {
-  color: #94a3b8;
+.certificate-document-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.certificate-document-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #1e3a5f;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.certificate-brand-symbol {
+  color: #b58a38;
+  font-size: 25px;
+}
+
+.certificate-document-tag {
+  color: #92712e;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.certificate-document-content {
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.certificate-trophy {
+  margin-bottom: 14px;
+  font-size: 38px;
+}
+
+.certificate-document-kicker {
+  color: #a17b31;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.certificate-document-content h2 {
+  margin: 16px 0 22px;
+  color: #1e3554;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 500;
+}
+
+.certificate-presented,
+.certificate-completion-text {
+  color: #64748b;
   font-size: 13px;
 }
 
-/* Nilai informasi */
-.verification-details strong {
-  color: #f8fafc;
-  font-size: 15px;
+.certificate-student-name {
+  margin: 12px 0;
+  color: #172f50;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 4vw, 42px);
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-/* Footer */
-.verification-footer {
-  margin-top: 28px;
-  color: #d4af37;
+.certificate-gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 240px;
+  margin: 20px auto;
+  color: #b58a38;
+}
+
+.certificate-gold-divider::before,
+.certificate-gold-divider::after {
+  height: 1px;
+  flex: 1;
+  background: #c5a96b;
+  content: "";
+}
+
+.certificate-course-name {
+  max-width: 700px;
+  margin: 12px auto;
+  color: #1e3a5f;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 27px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.certificate-document-date {
+  margin-top: 17px;
+  color: #64748b;
   font-size: 12px;
+}
+
+.certificate-document-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #dfd4b9;
+}
+
+.certificate-signature,
+.certificate-issue-date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.certificate-signature strong,
+.certificate-issue-date strong {
+  color: #243c60;
+  font-size: 11px;
+}
+
+.certificate-signature span,
+.certificate-issue-date span {
+  color: #7b8798;
+  font-size: 9px;
+}
+
+.certificate-issue-date {
+  text-align: right;
+}
+
+.certificate-seal {
+  display: flex;
+  width: 66px;
+  height: 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #b58a38;
+  border-radius: 50%;
+  color: #92712e;
+  transform: rotate(-10deg);
+}
+
+.certificate-seal span {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.certificate-seal strong {
+  font-size: 8px;
   letter-spacing: 1px;
 }
 
-/* Status tidak valid */
-.verification-card.invalid {
-  border-color: #991b1b;
+.certificate-seal small {
+  margin-top: 2px;
+  font-size: 6px;
+  letter-spacing: 1px;
 }
 
-.verification-card.invalid h1 {
-  color: #f87171;
+.certificate-document-number {
+  margin-top: 19px;
+  color: #7b8798;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.verification-card.invalid span {
-  display: block;
-  margin-top: 25px;
-  color: #d4af37;
-  letter-spacing: 3px;
+/* VERIFICATION STATUS */
+
+.verification-status-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 19px 21px;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+  background: rgba(22, 101, 52, 0.1);
+}
+
+.verification-status-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #14532d;
+  color: #bbf7d0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.verification-status-card > div:nth-child(2) {
+  flex: 1;
+}
+
+.verification-status-card strong {
+  color: #bbf7d0;
+  font-size: 13px;
+}
+
+.verification-status-card p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.verification-status-label {
+  color: #86efac;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* INFORMATION */
+
+.verification-information {
+  margin-top: 24px;
+  padding: 25px;
+  border: 1px solid #263750;
+  border-radius: 13px;
+  background: #111c2e;
+}
+
+.verification-information-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.verification-information-heading h2 {
+  margin: 8px 0 0;
+  color: #f8fafc;
+  font-size: 19px;
+}
+
+.verification-record-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #334b6d;
+  border-radius: 10px;
+  background: #1a2b45;
+  color: #93c5fd;
+  font-size: 20px;
+}
+
+.verification-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 30px;
+}
+
+.verification-info-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 0;
+  border-top: 1px solid #263750;
+}
+
+.verification-info-item span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.verification-info-item strong {
+  color: #f1f5f9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.verification-info-item .verification-number {
+  color: #93c5fd;
+  letter-spacing: 0.4px;
+}
+
+/* ACTIONS */
+
+.verification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.verification-actions button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid #3b82f6;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.verification-download-button {
+  background: #2563eb;
+  color: white;
+}
+
+.verification-download-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.verification-print-button {
+  background: #17243a;
+  color: #bfdbfe;
+}
+
+.verification-print-button:hover {
+  background: #203653;
+}
+
+.verification-actions button span {
+  font-size: 17px;
+}
+
+/* FOOTER */
+
+.verification-page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #263750;
+  color: #64748b;
+  font-size: 10px;
+}
+
+/* LOADING AND INVALID STATES */
+
+.verification-state {
+  display: flex;
+  width: 100%;
+  max-width: 550px;
+  min-height: 340px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 8vh auto;
+  padding: 40px;
+  border: 1px solid #263750;
+  border-radius: 17px;
+  background: #111c2e;
+  text-align: center;
+}
+
+.verification-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #263750;
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: verification-spin 0.8s linear infinite;
+}
+
+@keyframes verification-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.verification-state h2,
+.verification-state h1 {
+  margin: 20px 0 8px;
+  color: #f8fafc;
+}
+
+.verification-state p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.verification-invalid {
+  border-color: #7f1d1d;
+}
+
+.verification-invalid-icon {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  border-radius: 50%;
+  background: #7f1d1d;
+  color: #fecaca;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.verification-invalid .verification-eyebrow {
+  margin-top: 22px;
+}
+
+.verification-invalid h1 {
+  color: #fca5a5;
+}
+
+.verification-invalid-number {
+  margin-top: 15px;
+  color: #94a3b8;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .verification-page {
+    padding: 28px 14px;
+  }
+
+  .verification-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .verification-header h1 {
+    font-size: 24px;
+  }
+
+  .official-certificate {
+    padding: 10px;
+  }
+
+  .certificate-inner-border {
+    min-height: 480px;
+    padding: 28px 20px 20px;
+  }
+
+  .certificate-document-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .certificate-document-tag {
+    font-size: 7px;
+  }
+
+  .certificate-document-content {
+    padding: 20px 0;
+  }
+
+  .certificate-document-bottom {
+    grid-template-columns: 1fr auto;
+  }
+
+  .certificate-seal {
+    display: none;
+  }
+
+  .verification-information {
+    padding: 19px;
+  }
+
+  .verification-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-actions {
+    flex-direction: column;
+  }
+
+  .verification-actions button {
+    width: 100%;
+  }
+
+  .verification-page-footer {
+    flex-direction: column;
+  }
+}
+
+/* ========================================
+   PRINT / SAVE AS PDF
+======================================== */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .verification-page,
+  .verification-page * {
+    visibility: visible !important;
+  }
+
+  .verification-page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    background: #ffffff !important;
+  }
+
+  .verification-container {
+    max-width: none;
+    margin: 0;
+  }
+
+  .verification-header,
+  .verification-status-card,
+  .verification-information,
+  .verification-actions,
+  .verification-page-footer {
+    display: none !important;
+  }
+
+  .official-certificate {
+    width: 100%;
+    margin: 0;
+    padding: 7mm;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff !important;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .certificate-inner-border {
+    min-height: 170mm;
+    padding: 12mm 18mm 8mm;
+    background: #f8f5eb !important;
+    break-inside: avoid;
+  }
+
+  .certificate-document-content {
+    padding: 10mm 0;
+  }
+
+  .certificate-document-bottom {
+    display: grid;
+  }
+
+  .certificate-seal {
+    display: flex;
+  }
 }

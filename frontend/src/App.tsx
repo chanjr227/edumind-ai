@@ -7,6 +7,9 @@ import Dashboard from "./pages/Dashboard";
 import CourseManagement from "./pages/CourseManagement";
 import ExploreCourses from "./pages/ExploreCourses";
 import CourseDetail from "./pages/CourseDetail";
+import MyCourses from "./pages/MyCourses";
+import LearningPlayer from "./pages/LearningPlayer";
+import Certificates from "./pages/Certificates";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -15,6 +18,10 @@ import { useAuth } from "./hooks/useAuth";
 
 function App() {
   const { isLoading, user } = useAuth();
+
+  // ========================================
+  // AUTH LOADING
+  // ========================================
 
   if (isLoading) {
     return (
@@ -25,9 +32,16 @@ function App() {
     );
   }
 
+  // ========================================
+  // APPLICATION ROUTES
+  // ========================================
+
   return (
     <Routes>
-      {/* Halaman publik */}
+      {/* ================================== */}
+      {/* PUBLIC ROUTES */}
+      {/* ================================== */}
+
       <Route
         path="/verify-certificate/:certificateNumber"
         element={<VerifyCertificate />}
@@ -43,17 +57,45 @@ function App() {
         element={user ? <Navigate to="/dashboard" replace /> : <Register />}
       />
 
-      {/* Halaman yang menggunakan sidebar dan topbar */}
+      {/* ================================== */}
+      {/* PROTECTED APPLICATION ROUTES */}
+      {/* ================================== */}
+
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           {/* Dashboard */}
           <Route path="/dashboard" element={<Dashboard />} />
 
-          {/* Explore Courses - semua role yang sudah login */}
+          {/* Explore Courses */}
           <Route path="/explore" element={<ExploreCourses />} />
           <Route path="/explore/:id" element={<CourseDetail />} />
 
-          {/* Course Management - Admin dan Teacher */}
+          {/* ================================== */}
+          {/* STUDENT ROUTES */}
+          {/* ================================== */}
+
+          <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
+            {/* My Courses */}
+            <Route path="/my-courses" element={<MyCourses />} />
+          </Route>
+
+          {/* ================================== */}
+          {/* STUDENT LEARNING PLAYER */}
+          {/* ================================== */}
+
+          <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
+            <Route path="/learn/:courseId" element={<LearningPlayer />} />
+          </Route>
+          {/* ================================== */}
+          {/* COURSE MANAGEMENT */}
+          {/* ================================== */}
+
+          <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
+            <Route path="/my-courses" element={<MyCourses />} />
+            <Route path="/learn/:courseId" element={<LearningPlayer />} />
+            <Route path="/certificates" element={<Certificates />} />
+          </Route>
+
           <Route
             element={
               <ProtectedRoute
@@ -66,7 +108,10 @@ function App() {
         </Route>
       </Route>
 
-      {/* Halaman khusus Admin */}
+      {/* ================================== */}
+      {/* ADMIN ROUTE */}
+      {/* ================================== */}
+
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "ADMIN"]} />}
       >
@@ -82,7 +127,10 @@ function App() {
         />
       </Route>
 
-      {/* Halaman khusus Teacher */}
+      {/* ================================== */}
+      {/* TEACHER ROUTE */}
+      {/* ================================== */}
+
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "TEACHER"]} />}
       >
@@ -98,7 +146,10 @@ function App() {
         />
       </Route>
 
-      {/* Halaman khusus Student */}
+      {/* ================================== */}
+      {/* STUDENT DASHBOARD */}
+      {/* ================================== */}
+
       <Route
         element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "STUDENT"]} />}
       >
@@ -114,13 +165,16 @@ function App() {
         />
       </Route>
 
-      {/* Redirect */}
+      {/* ================================== */}
+      {/* DEFAULT ROUTES */}
+      {/* ================================== */}
+
       <Route
         path="/"
         element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
       />
 
-      {/* Halaman tidak ditemukan */}
+      {/* 404 */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

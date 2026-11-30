@@ -920,6 +920,133 @@ const getPublishedCourseById = async (req, res) => {
   }
 };
 
+// GET COURSE CURRICULUM
+const getCourseCurriculum = async (req, res) => {
+  try {
+    const courseId = Number(req.params.id);
+
+    if (!Number.isInteger(courseId) || courseId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid course ID",
+      });
+    }
+
+    const course = await prisma.course.findUnique({
+      where: { id: courseId },
+      include: {
+        creator: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        sections: {
+          orderBy: {
+            order: "asc",
+          },
+          include: {
+            lessons: {
+              orderBy: {
+                order: "asc",
+              },
+            },
+          },
+        },
+        enrollments: {
+          where: {
+            studentId: Number(req.user.id),
+          },
+          select: {
+            id: true,
+          },
+        },
+      },
+    });
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    const isStudent = req.user.role === "STUDENT";
+
+    // Student hanya dapat melihat kursus published
+    if (isStudent && course.status !== "PUBLISHED") {
+      return res.status(404).json({
+        success: false,
+        message: "Published course not found",
+      });
+    }
+
+    // Admin dan Teacher harus memiliki permission
+    if (!isStudent && !canManageCourse(req.user, course)) {
+      return res.status(403).json({
+        success: false,
+        message: "You do not have permission to view this curriculum",
+      });
+    }
+
+    const isEnrolled = course.enrollments.length > 0;
+
+    // Student yang belum terdaftar hanya dapat melihat preview
+    const sections = course.sections.map((section) => ({
+      ...section,
+      lessons: section.lessons.map((lesson) => {
+        const isLocked = isStudent && !isEnrolled && !lesson.isPreview;
+
+        if (isLocked) {
+          return {
+            ...lesson,
+            content: null,
+            videoUrl: null,
+            isLocked: true,
+          };
+        }
+
+        return {
+          ...lesson,
+          isLocked: false,
+        };
+      }),
+    }));
+
+    // Hilangkan data enrollment internal dari response
+    const { enrollments, ...courseData } = course;
+
+    return res.status(200).json({
+      success: true,
+      message: "Course curriculum retrieved successfully",
+      data: {
+        course: {
+          ...courseData,
+          sections,
+        },
+        enrollment: {
+          isEnrolled,
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Get course curriculum error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve course curriculum",
+    });
+  }
+};
+
+const canManageCourse = (user, course) => {
+  if (["SUPER_ADMIN", "ADMIN"].includes(user.role)) {
+    return true;
+  }
+
+  return user.role === "TEACHER" && Number(user.id) === course.createdById;
+};
+
 module.exports = {
   createCourse,
   getAllCourses,
@@ -931,4 +1058,5 @@ module.exports = {
   restoreCourse,
   getPublishedCourses,
   getPublishedCourseById,
+  getCourseCurriculum,
 };

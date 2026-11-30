@@ -12,6 +12,7 @@ const {
   restoreCourse,
   getPublishedCourses,
   getPublishedCourseById,
+  getCourseCurriculum,
 } = require("../controllers/courseController");
 
 const { protect, authorizeRoles } = require("../middlewares/authMiddleware");
@@ -33,6 +34,17 @@ router.get(
   protect,
   authorizeRoles("SUPER_ADMIN", "ADMIN", "TEACHER", "STUDENT"),
   getPublishedCourseById,
+);
+
+// ========================================
+// COURSE CURRICULUM
+// ========================================
+
+router.get(
+  "/:id/curriculum",
+  protect,
+  authorizeRoles("SUPER_ADMIN", "ADMIN", "TEACHER", "STUDENT"),
+  getCourseCurriculum,
 );
 
 // ========================================

@@ -7,10 +7,15 @@ function DashboardLayout() {
   const location = useLocation();
 
   const role = user?.role ?? "STUDENT";
+  const isStudent = role === "STUDENT";
 
   const menuItems = [
     { label: "Dashboard", icon: "⌂", path: "/dashboard" },
-    { label: "My Courses", icon: "▤", path: "/courses" },
+    {
+      label: isStudent ? "My Courses" : "Course Management",
+      icon: "▤",
+      path: isStudent ? "/my-courses" : "/courses",
+    },
     { label: "Explore Courses", icon: "⌕", path: "/explore" },
     { label: "AI Assistant", icon: "✧", path: "/ai-assistant" },
     { label: "Certificates", icon: "♧", path: "/certificates" },
@@ -19,6 +24,7 @@ function DashboardLayout() {
   const pageTitles: Record<string, string> = {
     "/dashboard": "Dashboard",
     "/courses": "Course Management",
+    "/my-courses": "My Courses",
     "/explore": "Explore Courses",
     "/ai-assistant": "AI Assistant",
     "/certificates": "Certificates",
