@@ -1,5 +1,134 @@
 const prisma = require("../config/prisma");
 const { generateAIResponse } = require("../services/aiService");
+const { generateEmbeddings } = require("../services/rag/embeddingService");
+
+// ========================================
+// COSINE SIMILARITY
+// ========================================
+
+const cosineSimilarity = (vectorA, vectorB) => {
+  if (
+    !Array.isArray(vectorA) ||
+    !Array.isArray(vectorB) ||
+    vectorA.length !== vectorB.length ||
+    vectorA.length === 0
+  ) {
+    return 0;
+  }
+
+  let dotProduct = 0;
+  let magnitudeA = 0;
+  let magnitudeB = 0;
+
+  for (let i = 0; i < vectorA.length; i++) {
+    dotProduct += vectorA[i] * vectorB[i];
+    magnitudeA += vectorA[i] * vectorA[i];
+    magnitudeB += vectorB[i] * vectorB[i];
+  }
+
+  if (magnitudeA === 0 || magnitudeB === 0) {
+    return 0;
+  }
+
+  return dotProduct / (Math.sqrt(magnitudeA) * Math.sqrt(magnitudeB));
+};
+
+// ========================================
+// RETRIEVE RELEVANT PDF CONTEXT
+// ========================================
+
+const retrieveRelevantContext = async (userId, message) => {
+  // Ambil chunks hanya dari dokumen milik pengguna
+  // yang sudah selesai diproses.
+  const chunks = await prisma.ragChunk.findMany({
+    where: {
+      document: {
+        is: {
+          userId,
+          status: "READY",
+        },
+      },
+    },
+    include: {
+      document: {
+        select: {
+          id: true,
+          originalName: true,
+        },
+      },
+    },
+  });
+
+  if (chunks.length === 0) {
+    return {
+      context: "",
+      sources: [],
+    };
+  }
+
+  // Buat embedding dari pertanyaan terbaru.
+  const queryEmbeddings = await generateEmbeddings(
+    [message],
+    "RETRIEVAL_QUERY",
+  );
+
+  const queryVector = queryEmbeddings[0];
+
+  if (!queryVector) {
+    throw new Error("Failed to generate query embedding.");
+  }
+
+  // Hitung similarity seluruh chunks.
+  const rankedChunks = chunks
+    .map((chunk) => ({
+      chunkId: chunk.id,
+      chunkIndex: chunk.chunkIndex,
+      content: chunk.content,
+      document: chunk.document,
+      score: cosineSimilarity(queryVector, chunk.embedding),
+    }))
+    .sort((a, b) => b.score - a.score);
+
+  // Hanya gunakan hasil yang cukup relevan.
+  const relevantChunks = rankedChunks
+    .filter((chunk) => chunk.score >= 0.55)
+    .slice(0, 5);
+
+  if (relevantChunks.length === 0) {
+    return {
+      context: "",
+      sources: [],
+    };
+  }
+
+  // Susun konteks untuk Gemini.
+  const context = relevantChunks
+    .map(
+      (chunk, index) => `
+[Sumber ${index + 1}]
+Nama dokumen: ${chunk.document.originalName}
+Bagian: ${chunk.chunkIndex + 1}
+Isi materi:
+${chunk.content}
+`,
+    )
+    .join("\n");
+
+  // Siapkan informasi sumber untuk frontend.
+  const sources = relevantChunks.map((chunk, index) => ({
+    sourceNumber: index + 1,
+    documentId: chunk.document.id,
+    documentName: chunk.document.originalName,
+    chunkId: chunk.chunkId,
+    chunkIndex: chunk.chunkIndex,
+    score: Number(chunk.score.toFixed(4)),
+  }));
+
+  return {
+    context,
+    sources,
+  };
+};
 
 // ========================================
 // CHAT WITH AI
@@ -12,7 +141,7 @@ const chatWithAI = async (req, res) => {
     const userId = Number(req.user.id);
     const { message, sessionId } = req.body;
 
-    // Validate message
+    // Validate message.
     if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
         success: false,
@@ -27,7 +156,7 @@ const chatWithAI = async (req, res) => {
       });
     }
 
-    // Validate session ID
+    // Validate session ID.
     const parsedSessionId = Number(sessionId);
 
     if (!Number.isSafeInteger(parsedSessionId) || parsedSessionId <= 0) {
@@ -37,7 +166,7 @@ const chatWithAI = async (req, res) => {
       });
     }
 
-    // Find session belonging to the logged-in user
+    // Find session belonging to the logged-in user.
     const session = await prisma.chatSession.findFirst({
       where: {
         id: parsedSessionId,
@@ -52,7 +181,7 @@ const chatWithAI = async (req, res) => {
       });
     }
 
-    // Retrieve previous conversation messages
+    // Retrieve previous conversation messages.
     const previousMessages = await prisma.chatMessage.findMany({
       where: {
         sessionId: parsedSessionId,
@@ -69,7 +198,13 @@ const chatWithAI = async (req, res) => {
 
     const history = previousMessages.reverse();
 
-    // Save user's message
+    // Retrieve relevant PDF context before saving the new message.
+    const { context, sources } = await retrieveRelevantContext(
+      userId,
+      message.trim(),
+    );
+
+    // Save user's message.
     savedUserMessage = await prisma.chatMessage.create({
       data: {
         sessionId: parsedSessionId,
@@ -78,13 +213,14 @@ const chatWithAI = async (req, res) => {
       },
     });
 
-    // Generate response using Gemini
+    // Generate response using Gemini + RAG context.
     const answer = await generateAIResponse({
-      message,
+      message: message.trim(),
       history,
+      context,
     });
 
-    // Save AI response
+    // Save AI response.
     const assistantMessage = await prisma.chatMessage.create({
       data: {
         sessionId: parsedSessionId,
@@ -93,7 +229,7 @@ const chatWithAI = async (req, res) => {
       },
     });
 
-    // Automatically generate title from the first message
+    // Automatically generate title from the first message.
     const generatedTitle =
       message.trim().length > 60
         ? `${message.trim().substring(0, 57)}...`
@@ -115,6 +251,7 @@ const chatWithAI = async (req, res) => {
       data: {
         sessionId: parsedSessionId,
         answer,
+        sources,
         userMessage: savedUserMessage,
         assistantMessage,
       },
@@ -122,7 +259,7 @@ const chatWithAI = async (req, res) => {
   } catch (error) {
     console.error("AI Controller Error:", error.message);
 
-    // Remove the unanswered user message if AI generation fails
+    // Remove unanswered user message if AI generation fails.
     if (savedUserMessage) {
       try {
         await prisma.chatMessage.delete({

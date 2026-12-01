@@ -6,11 +6,21 @@ import api from "./api";
 
 export type AIMessageRole = "user" | "assistant";
 
+export interface AISource {
+  sourceNumber: number;
+  documentId: number;
+  documentName: string;
+  chunkId: number;
+  chunkIndex: number;
+  score: number;
+}
+
 export interface AIMessage {
   id: string;
   role: AIMessageRole;
   content: string;
   createdAt: Date;
+  sources?: AISource[];
 }
 
 export interface ChatSession {
@@ -62,6 +72,7 @@ interface CreateSessionData {
 interface ChatResponseData {
   sessionId: number;
   answer: string;
+  sources?: AISource[];
 }
 
 // ========================================
@@ -99,9 +110,7 @@ function parseMessage(message: RawChatMessage): AIMessage {
 // ========================================
 
 export const aiService = {
-  // ========================================
   // GET ALL CHAT SESSIONS
-  // ========================================
 
   async getSessions(): Promise<ChatSession[]> {
     const response =
@@ -113,23 +122,19 @@ export const aiService = {
       throw getResponseError(result, "Failed to load chat history.");
     }
 
-    // Backend bisa mengirim data sebagai array langsung
-    // atau sebagai object yang memiliki property sessions.
     const sessions = Array.isArray(result.data)
       ? result.data
       : result.data?.sessions;
 
     if (!Array.isArray(sessions)) {
       console.error("Invalid chat sessions response:", result);
-
       throw new Error("Format data riwayat chat dari server tidak valid.");
     }
 
     return sessions.map(parseSession);
   },
-  // ========================================
+
   // CREATE NEW CHAT SESSION
-  // ========================================
 
   async createSession(title = "New Chat"): Promise<ChatSession> {
     const response = await api.post<ApiResponse<CreateSessionData>>(
@@ -147,9 +152,7 @@ export const aiService = {
     return parseSession(session);
   },
 
-  // ========================================
   // GET CHAT SESSION DETAIL
-  // ========================================
 
   async getSession(
     sessionId: number,
@@ -175,29 +178,32 @@ export const aiService = {
     };
   },
 
-  // ========================================
-  // SEND MESSAGE TO GEMINI
-  // ========================================
+  // SEND MESSAGE TO GEMINI + RAG
 
-  async sendMessage(sessionId: number, message: string): Promise<string> {
+  async sendMessage(
+    sessionId: number,
+    message: string,
+  ): Promise<ChatResponseData> {
     const response = await api.post<ApiResponse<ChatResponseData>>("/ai/chat", {
       sessionId,
       message,
     });
 
     const result = response.data;
-    const answer = result?.data?.answer;
+    const data = result?.data;
 
-    if (!result?.success || !answer) {
+    if (!result?.success || !data?.answer) {
       throw getResponseError(result, "Failed to get AI response.");
     }
 
-    return answer;
+    return {
+      sessionId: data.sessionId,
+      answer: data.answer,
+      sources: Array.isArray(data.sources) ? data.sources : [],
+    };
   },
 
-  // ========================================
   // RENAME CHAT SESSION
-  // ========================================
 
   async renameSession(sessionId: number, title: string): Promise<ChatSession> {
     const response = await api.patch<ApiResponse<CreateSessionData>>(
@@ -215,9 +221,7 @@ export const aiService = {
     return parseSession(session);
   },
 
-  // ========================================
   // DELETE CHAT SESSION
-  // ========================================
 
   async deleteSession(sessionId: number): Promise<void> {
     const response = await api.delete<ApiResponse<unknown>>(

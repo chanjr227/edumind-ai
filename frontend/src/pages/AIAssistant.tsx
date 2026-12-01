@@ -9,6 +9,7 @@ import {
 import {
   aiService,
   type AIMessage,
+  type AISource,
   type ChatSession,
 } from "../services/aiService";
 import "../styles/AIAssistant.css";
@@ -154,18 +155,18 @@ function AIAssistant() {
         sessionId = newSession.id;
 
         setActiveSessionId(sessionId);
-
         setSessions((previous) => [newSession, ...previous]);
       }
 
-      // Send message to Gemini through backend.
-      const answer = await aiService.sendMessage(sessionId, message);
+      // Send message and receive answer + PDF sources.
+      const result = await aiService.sendMessage(sessionId, message);
 
       const assistantMessage: AIMessage = {
         id: crypto.randomUUID(),
         role: "assistant",
-        content: answer,
+        content: result.answer,
         createdAt: new Date(),
+        sources: result.sources,
       };
 
       setMessages((previous) => [...previous, assistantMessage]);
@@ -260,6 +261,48 @@ function AIAssistant() {
   };
 
   // ========================================
+  // RENDER SOURCE REFERENCES
+  // ========================================
+
+  const renderSources = (sources?: AISource[]) => {
+    if (!sources || sources.length === 0) return null;
+
+    return (
+      <div className="ai-sources">
+        <div className="ai-sources-heading">
+          <span className="ai-sources-icon">▤</span>
+          <span>Referensi Materi</span>
+          <span className="ai-sources-count">{sources.length}</span>
+        </div>
+
+        <div className="ai-sources-list">
+          {sources.map((source) => (
+            <div
+              key={`${source.documentId}-${source.chunkId}`}
+              className="ai-source-card"
+            >
+              <div className="ai-source-file-icon">PDF</div>
+
+              <div className="ai-source-details">
+                <strong>{source.documentName}</strong>
+
+                <span>
+                  Bagian {source.chunkIndex + 1} · Chunk {source.chunkId}
+                </span>
+              </div>
+
+              <div className="ai-source-score">
+                <strong>{(source.score * 100).toFixed(1)}%</strong>
+                <span>Similarity</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // ========================================
   // SUGGESTIONS
   // ========================================
 
@@ -282,7 +325,6 @@ function AIAssistant() {
         <div className="ai-history-header">
           <div>
             <span className="ai-history-eyebrow">YOUR WORKSPACE</span>
-
             <h2>Chat History</h2>
           </div>
 
@@ -334,7 +376,6 @@ function AIAssistant() {
                   title={session.title}
                 >
                   <span className="ai-history-chat-icon">◈</span>
-
                   <span className="ai-history-title">{session.title}</span>
                 </button>
 
@@ -379,7 +420,6 @@ function AIAssistant() {
 
             <div>
               <h1>AI Learning Assistant</h1>
-
               <p>
                 Teman belajar cerdas yang siap membantu perjalanan belajarmu.
               </p>
@@ -445,6 +485,9 @@ function AIAssistant() {
 
                     <div className="ai-message-bubble">{message.content}</div>
 
+                    {message.role === "assistant" &&
+                      renderSources(message.sources)}
+
                     <span className="ai-message-time">
                       {message.createdAt.toLocaleTimeString("id-ID", {
                         hour: "2-digit",
@@ -470,7 +513,6 @@ function AIAssistant() {
                       <span />
                       <span />
                       <span />
-
                       <small>EduMind AI sedang berpikir...</small>
                     </div>
                   </div>

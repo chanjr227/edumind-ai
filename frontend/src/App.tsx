@@ -11,6 +11,7 @@ import MyCourses from "./pages/MyCourses";
 import LearningPlayer from "./pages/LearningPlayer";
 import Certificates from "./pages/Certificates";
 import AIAssistant from "./pages/AIAssistant";
+import Documents from "./pages/Documents";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -60,6 +61,9 @@ function App() {
 
           {/* AI Assistant */}
           <Route path="/ai-assistant" element={<AIAssistant />} />
+
+          {/* Document Management */}
+          <Route path="/documents" element={<Documents />} />
 
           {/* STUDENT ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>

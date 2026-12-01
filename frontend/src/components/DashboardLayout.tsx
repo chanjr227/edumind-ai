@@ -18,6 +18,7 @@ function DashboardLayout() {
     },
     { label: "Explore Courses", icon: "⌕", path: "/explore" },
     { label: "AI Assistant", icon: "✧", path: "/ai-assistant" },
+    { label: "Documents", icon: "▧", path: "/documents" },
     ...(isStudent
       ? [{ label: "Certificates", icon: "♧", path: "/certificates" }]
       : []),
@@ -29,6 +30,7 @@ function DashboardLayout() {
     "/my-courses": "My Courses",
     "/explore": "Explore Courses",
     "/ai-assistant": "AI Assistant",
+    "/documents": "Documents",
     "/certificates": "Certificates",
   };
 
@@ -62,6 +64,10 @@ function DashboardLayout() {
 
               {item.label === "AI Assistant" && (
                 <span className="nav-new-badge">AI</span>
+              )}
+
+              {item.label === "Documents" && (
+                <span className="nav-new-badge">RAG</span>
               )}
             </NavLink>
           ))}

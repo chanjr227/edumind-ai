@@ -58,6 +58,8 @@ model User {
     // Relasi ke riwayat percakapan AI
   chatSessions ChatSession[]
 
+  ragDocuments RagDocument[]
+
   @@map("users")
 }
 
@@ -311,4 +313,50 @@ model ChatMessage {
   @@index([sessionId])
   @@index([sessionId, createdAt])
   @@map("chat_messages")
+}
+
+
+enum RagDocumentStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+model RagDocument {
+  id           Int               @id @default(autoincrement())
+  userId       Int
+  originalName String            @db.VarChar(255)
+  storedName   String            @db.VarChar(255)
+  mimeType     String            @default("application/pdf") @db.VarChar(100)
+  fileSize     Int
+  pageCount    Int?
+  status       RagDocumentStatus @default(PROCESSING)
+  errorMessage String?           @db.VarChar(500)
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chunks       RagChunk[]
+
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("rag_documents")
+}
+
+model RagChunk {
+  id         Int         @id @default(autoincrement())
+  documentId Int
+  chunkIndex Int
+  content    String      @db.LongText
+  embedding  Json
+
+  document   RagDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime    @default(now())
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId])
+  @@map("rag_chunks")
 }
