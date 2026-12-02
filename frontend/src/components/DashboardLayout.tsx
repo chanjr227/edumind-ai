@@ -1,4 +1,17 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+
+import {
+  Activity,
+  BookOpen,
+  BrainCircuit,
+  Compass,
+  FileSearch,
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Award,
+} from "lucide-react";
+
 import { useAuth } from "../hooks/useAuth";
 import "../styles/Dashboard.css";
 
@@ -8,19 +21,56 @@ function DashboardLayout() {
 
   const role = user?.role ?? "STUDENT";
   const isStudent = role === "STUDENT";
+  const isAdmin = role === "SUPER_ADMIN" || role === "ADMIN";
 
   const menuItems = [
-    { label: "Dashboard", icon: "⌂", path: "/dashboard" },
+    {
+      label: "Dashboard",
+      icon: <LayoutDashboard size={18} />,
+      path: "/dashboard",
+    },
     {
       label: isStudent ? "My Courses" : "Course Management",
-      icon: "▤",
+      icon: <BookOpen size={18} />,
       path: isStudent ? "/my-courses" : "/courses",
     },
-    { label: "Explore Courses", icon: "⌕", path: "/explore" },
-    { label: "AI Assistant", icon: "✧", path: "/ai-assistant" },
-    { label: "Documents", icon: "▧", path: "/documents" },
+    {
+      label: "Explore Courses",
+      icon: <Compass size={18} />,
+      path: "/explore",
+    },
+    {
+      label: "AI Assistant",
+      icon: <BrainCircuit size={18} />,
+      path: "/ai-assistant",
+    },
+    {
+      label: "Documents",
+      icon: <FileText size={18} />,
+      path: "/documents",
+    },
+    {
+      label: "Semantic Search",
+      icon: <FileSearch size={18} />,
+      path: "/document-search",
+    },
     ...(isStudent
-      ? [{ label: "Certificates", icon: "♧", path: "/certificates" }]
+      ? [
+          {
+            label: "Certificates",
+            icon: <Award size={18} />,
+            path: "/certificates",
+          },
+        ]
+      : []),
+    ...(isAdmin
+      ? [
+          {
+            label: "RAG Evaluation",
+            icon: <Activity size={18} />,
+            path: "/rag-evaluation",
+          },
+        ]
       : []),
   ];
 
@@ -31,13 +81,17 @@ function DashboardLayout() {
     "/explore": "Explore Courses",
     "/ai-assistant": "AI Assistant",
     "/documents": "Documents",
+    "/document-search": "Semantic Search",
     "/certificates": "Certificates",
+    "/rag-evaluation": "RAG Evaluation",
   };
 
   const currentTitle = pageTitles[location.pathname] ?? "EduMind AI";
 
   return (
     <div className="dashboard-layout">
+      {/* SIDEBAR */}
+
       <aside className="dashboard-sidebar">
         <NavLink to="/dashboard" className="dashboard-brand">
           <span className="dashboard-brand-icon">E</span>
@@ -69,9 +123,19 @@ function DashboardLayout() {
               {item.label === "Documents" && (
                 <span className="nav-new-badge">RAG</span>
               )}
+
+              {item.label === "Semantic Search" && (
+                <span className="nav-new-badge">NEW</span>
+              )}
+
+              {item.label === "RAG Evaluation" && (
+                <span className="nav-new-badge">ADMIN</span>
+              )}
             </NavLink>
           ))}
         </nav>
+
+        {/* SIDEBAR BOTTOM */}
 
         <div className="sidebar-bottom">
           <div className="sidebar-help-card">
@@ -81,11 +145,15 @@ function DashboardLayout() {
           </div>
 
           <button className="dashboard-logout" onClick={logout}>
-            <span>↪</span>
+            <span>
+              <LogOut size={17} />
+            </span>
             Sign Out
           </button>
         </div>
       </aside>
+
+      {/* MAIN CONTENT */}
 
       <main className="dashboard-main">
         <header className="dashboard-topbar">

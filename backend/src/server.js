@@ -24,6 +24,7 @@ const certificateRoutes = require("./routes/certificateRoutes");
 const aiRoutes = require("./routes/aiRoutes");
 const chatSessionRoutes = require("./routes/chatSessionRoutes");
 const ragRoutes = require("./routes/ragRoutes");
+const evaluationRoutes = require("./routes/evaluationRoutes");
 
 // Initialize Express
 const app = express();
@@ -69,6 +70,9 @@ app.use("/api/certificates", certificateRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/ai/sessions", chatSessionRoutes);
 app.use("/api/rag", ragRoutes);
+
+// Evaluation Dashboard
+app.use("/api/evaluations", evaluationRoutes);
 
 // ========================================
 // HEALTH CHECK

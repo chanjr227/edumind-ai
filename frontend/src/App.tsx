@@ -12,6 +12,8 @@ import LearningPlayer from "./pages/LearningPlayer";
 import Certificates from "./pages/Certificates";
 import AIAssistant from "./pages/AIAssistant";
 import Documents from "./pages/Documents";
+import DocumentSearch from "./pages/DocumentSearch";
+import RAGEvaluation from "./pages/RAGEvaluation";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -55,17 +57,25 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
 
-          {/* Explore Courses */}
+          {/* COURSE DISCOVERY */}
+
           <Route path="/explore" element={<ExploreCourses />} />
           <Route path="/explore/:id" element={<CourseDetail />} />
 
-          {/* AI Assistant */}
+          {/* AI ASSISTANT */}
+
           <Route path="/ai-assistant" element={<AIAssistant />} />
 
-          {/* Document Management */}
+          {/* RAG DOCUMENT MANAGEMENT */}
+
           <Route path="/documents" element={<Documents />} />
 
+          {/* RAG SEMANTIC SEARCH */}
+
+          <Route path="/document-search" element={<DocumentSearch />} />
+
           {/* STUDENT ROUTES */}
+
           <Route element={<ProtectedRoute allowedRoles={["STUDENT"]} />}>
             <Route path="/my-courses" element={<MyCourses />} />
             <Route path="/learn/:courseId" element={<LearningPlayer />} />
@@ -73,6 +83,7 @@ function App() {
           </Route>
 
           {/* COURSE MANAGEMENT */}
+
           <Route
             element={
               <ProtectedRoute
@@ -81,6 +92,14 @@ function App() {
             }
           >
             <Route path="/courses" element={<CourseManagement />} />
+          </Route>
+
+          {/* RAG EVALUATION - ADMIN ONLY */}
+
+          <Route
+            element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "ADMIN"]} />}
+          >
+            <Route path="/rag-evaluation" element={<RAGEvaluation />} />
           </Route>
         </Route>
       </Route>

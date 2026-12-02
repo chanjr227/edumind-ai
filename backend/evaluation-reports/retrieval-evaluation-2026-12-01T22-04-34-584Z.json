@@ -1,0 +1,6883 @@
+{
+  "metadata": {
+    "project": "EduMind AI",
+    "evaluationType": "RETRIEVAL_EVALUATION",
+    "generatedAt": "2026-12-01T22:04:34.584Z",
+    "userId": 1,
+    "totalQuestions": 15,
+    "topK": 5,
+    "selectionMetric": "MAP@5"
+  },
+  "configuration": {
+    "totalChunks": 32,
+    "totalQueries": 15,
+    "semanticTopK": 20,
+    "bm25TopK": 20,
+    "finalTopK": 5,
+    "rrfConstant": 60,
+    "rrfWeight": 0.9,
+    "intentWeight": 0.1,
+    "weightedRRFExperiments": 8,
+    "selectionMetric": "MAP@5",
+    "rerankingWeights": {
+      "semantic": 0.75,
+      "keyword": 0.15,
+      "intent": 0.1
+    }
+  },
+  "dataset": [
+    {
+      "id": 1,
+      "query": "Apa yang dimaksud dengan Internet of Things?",
+      "intent": "DEFINITION",
+      "relevantChunkIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+      "intent": "COMPONENTS",
+      "relevantChunkIds": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+      "intent": "COMPARISON",
+      "relevantChunkIds": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+      "intent": "COMPARISON",
+      "relevantChunkIds": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+      "intent": "FUNCTION",
+      "relevantChunkIds": [
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "query": "Apa karakteristik utama perangkat Internet of Things?",
+      "intent": "COMPONENTS",
+      "relevantChunkIds": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "query": "Apa perbedaan sensor analog dan sensor digital?",
+      "intent": "COMPARISON",
+      "relevantChunkIds": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": 8,
+      "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+      "intent": "COMPARISON",
+      "relevantChunkIds": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 9,
+      "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+      "intent": "EXPLANATION",
+      "relevantChunkIds": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": 10,
+      "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+      "intent": "EXAMPLES",
+      "relevantChunkIds": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": 11,
+      "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+      "intent": "DEFINITION",
+      "relevantChunkIds": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": 12,
+      "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+      "intent": "EXPLANATION",
+      "relevantChunkIds": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 13,
+      "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+      "intent": "FUNCTION",
+      "relevantChunkIds": [
+        2,
+        22
+      ]
+    },
+    {
+      "id": 14,
+      "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+      "intent": "COMPONENTS",
+      "relevantChunkIds": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": 15,
+      "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+      "intent": "COMPARISON",
+      "relevantChunkIds": [
+        31,
+        32
+      ]
+    }
+  ],
+  "comparison": {
+    "semantic": {
+      "precisionAtK": 0.48000000000000004,
+      "recallAtK": 0.9055555555555556,
+      "mrr": 0.9666666666666667,
+      "averagePrecisionAtK": 0.8824999999999998
+    },
+    "semanticKeyword": {
+      "precisionAtK": 0.46666666666666673,
+      "recallAtK": 0.8722222222222222,
+      "mrr": 0.9,
+      "averagePrecisionAtK": 0.7108148148148147
+    },
+    "semanticIntent": {
+      "precisionAtK": 0.4666666666666667,
+      "recallAtK": 0.8666666666666668,
+      "mrr": 0.8555555555555556,
+      "averagePrecisionAtK": 0.6640555555555555
+    },
+    "bm25": {
+      "precisionAtK": 0.29333333333333333,
+      "recallAtK": 0.55,
+      "mrr": 0.7055555555555555,
+      "averagePrecisionAtK": 0.4641111111111111
+    },
+    "hybrid": {
+      "precisionAtK": 0.38666666666666666,
+      "recallAtK": 0.7277777777777777,
+      "mrr": 0.8222222222222223,
+      "averagePrecisionAtK": 0.6070370370370369
+    }
+  },
+  "weightedExperiments": [
+    {
+      "name": "H_100_00",
+      "weights": {
+        "semantic": 1,
+        "bm25": 0
+      },
+      "metrics": {
+        "precisionAtK": 0.48000000000000004,
+        "recallAtK": 0.9055555555555556,
+        "mrr": 0.9333333333333333,
+        "averagePrecisionAtK": 0.8713333333333334
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            2,
+            32,
+            5
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            5,
+            32,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.75,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.65,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            5,
+            30,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            32,
+            5,
+            30
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            6,
+            5,
+            2,
+            32,
+            1
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            9,
+            10,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            7,
+            22,
+            11
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.35333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            16,
+            15,
+            17,
+            18,
+            11
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            7,
+            24,
+            21
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            26,
+            21
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            4,
+            30,
+            28
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "G_98_02",
+      "weights": {
+        "semantic": 0.98,
+        "bm25": 0.02
+      },
+      "metrics": {
+        "precisionAtK": 0.48000000000000004,
+        "recallAtK": 0.9055555555555556,
+        "mrr": 0.9333333333333333,
+        "averagePrecisionAtK": 0.8693333333333334
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            2,
+            5,
+            32
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            5,
+            32,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.75,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.65,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            5,
+            30,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            32,
+            2,
+            5,
+            30
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            6,
+            5,
+            32,
+            2,
+            1
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            9,
+            10,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            7,
+            22,
+            11
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.35333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            16,
+            18,
+            17,
+            11
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            7,
+            24,
+            21
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            21,
+            26
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            4,
+            28
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "F_95_05",
+      "weights": {
+        "semantic": 0.95,
+        "bm25": 0.05
+      },
+      "metrics": {
+        "precisionAtK": 0.48000000000000004,
+        "recallAtK": 0.9055555555555556,
+        "mrr": 0.9333333333333333,
+        "averagePrecisionAtK": 0.8604444444444445
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            5,
+            31,
+            2
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.45,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            5,
+            32,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.75,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.65,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            5,
+            30,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            32,
+            5,
+            30,
+            2
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            6,
+            5,
+            32,
+            1,
+            4
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            9,
+            10,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            7,
+            22,
+            11
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.35333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            16,
+            18,
+            11,
+            9
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            7,
+            24,
+            21
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            21,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            4
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "E_90_10",
+      "weights": {
+        "semantic": 0.9,
+        "bm25": 0.1
+      },
+      "metrics": {
+        "precisionAtK": 0.45333333333333337,
+        "recallAtK": 0.8388888888888889,
+        "mrr": 0.9333333333333333,
+        "averagePrecisionAtK": 0.8082222222222222
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            5,
+            31,
+            28
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            2,
+            32,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.75,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5666666666666667,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            30,
+            5,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            32,
+            5,
+            30,
+            22
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            6,
+            5,
+            32,
+            1,
+            4
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            9,
+            10,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            7,
+            22,
+            11
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.35333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            18,
+            11,
+            9,
+            7
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            24,
+            21,
+            7
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            21,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "D_80_20",
+      "weights": {
+        "semantic": 0.8,
+        "bm25": 0.2
+      },
+      "metrics": {
+        "precisionAtK": 0.4266666666666667,
+        "recallAtK": 0.8111111111111112,
+        "mrr": 0.9333333333333333,
+        "averagePrecisionAtK": 0.7713333333333333
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            5,
+            31,
+            28
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            2,
+            32,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.41666666666666663,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            30,
+            5,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            22,
+            30
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            6,
+            1,
+            32,
+            4
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            9,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            22,
+            7,
+            8
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.2,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            11,
+            9,
+            18,
+            7
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            21
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            24,
+            21,
+            2,
+            7
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.75,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            21,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "C_70_30",
+      "weights": {
+        "semantic": 0.7,
+        "bm25": 0.3
+      },
+      "metrics": {
+        "precisionAtK": 0.4266666666666667,
+        "recallAtK": 0.8111111111111112,
+        "mrr": 0.9,
+        "averagePrecisionAtK": 0.7207777777777777
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            5,
+            31,
+            28
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            2,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.375,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            2,
+            3,
+            31,
+            5
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            1,
+            2
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            22,
+            30
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            6,
+            1,
+            4,
+            32
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            9,
+            7,
+            8,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.9166666666666666,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            10,
+            7,
+            11,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            22,
+            7,
+            8
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.2,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            9,
+            11,
+            7,
+            18
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            21,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            23,
+            2
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.7,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            21,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "B_60_40",
+      "weights": {
+        "semantic": 0.6,
+        "bm25": 0.4
+      },
+      "metrics": {
+        "precisionAtK": 0.4000000000000001,
+        "recallAtK": 0.7611111111111112,
+        "mrr": 0.8666666666666667,
+        "averagePrecisionAtK": 0.6855555555555555
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            5,
+            28,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            22,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.25,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            2,
+            3,
+            31,
+            28
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            1,
+            22
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            22,
+            32,
+            1
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            6,
+            4,
+            1,
+            32
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            9,
+            7,
+            8,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.9166666666666666,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            10,
+            7,
+            11,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            22,
+            8,
+            7
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.18,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            9,
+            15,
+            11,
+            7,
+            12
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            20,
+            17,
+            18,
+            21,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            23,
+            1
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            24,
+            7,
+            21,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.52,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    },
+    {
+      "name": "A_50_50",
+      "weights": {
+        "semantic": 0.5,
+        "bm25": 0.5
+      },
+      "metrics": {
+        "precisionAtK": 0.38666666666666666,
+        "recallAtK": 0.7277777777777777,
+        "mrr": 0.8222222222222223,
+        "averagePrecisionAtK": 0.6070370370370369
+      },
+      "results": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            28,
+            5,
+            29
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            22,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.25,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 4
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            2,
+            28,
+            31,
+            1
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            22,
+            1
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            22,
+            32,
+            1
+          ],
+          "relevantIds": [
+            4
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            4,
+            6,
+            1,
+            28
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            14,
+            7,
+            11,
+            12
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            7,
+            9,
+            8,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8055555555555555,
+          "retrievedCount": 5,
+          "relevantCount": 3
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            7,
+            10,
+            11,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            22,
+            8,
+            7
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.18,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            9,
+            11,
+            15,
+            12,
+            7
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 0.3333333333333333,
+          "averagePrecisionAtK": 0.16666666666666666,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            20,
+            17,
+            18,
+            21,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "precisionAtK": 1,
+          "recallAtK": 0.8333333333333334,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            23,
+            1
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "precisionAtK": 0.2,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            7,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "precisionAtK": 0.6,
+          "recallAtK": 0.5,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333,
+          "retrievedCount": 5,
+          "relevantCount": 6
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "precisionAtK": 0.4,
+          "recallAtK": 1,
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1,
+          "retrievedCount": 5,
+          "relevantCount": 2
+        }
+      ]
+    }
+  ],
+  "bestWeightedHybrid": {
+    "name": "H_100_00",
+    "weights": {
+      "semantic": 1,
+      "bm25": 0
+    },
+    "metrics": {
+      "precisionAtK": 0.48000000000000004,
+      "recallAtK": 0.9055555555555556,
+      "mrr": 0.9333333333333333,
+      "averagePrecisionAtK": 0.8713333333333334
+    }
+  },
+  "details": {
+    "semantic": [
+      {
+        "queryId": 1,
+        "query": "Apa yang dimaksud dengan Internet of Things?",
+        "retrievedIds": [
+          30,
+          1,
+          2,
+          32,
+          5
+        ],
+        "relevantIds": [
+          1,
+          2
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 2,
+        "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+        "retrievedIds": [
+          4,
+          2,
+          5,
+          3,
+          32
+        ],
+        "relevantIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.75,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.6875,
+        "retrievedCount": 5,
+        "relevantCount": 4
+      },
+      {
+        "queryId": 3,
+        "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+        "retrievedIds": [
+          3,
+          2,
+          5,
+          30,
+          31
+        ],
+        "relevantIds": [
+          2,
+          3
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 4,
+        "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+        "retrievedIds": [
+          4,
+          3,
+          5,
+          2,
+          32
+        ],
+        "relevantIds": [
+          3,
+          4
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 5,
+        "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+        "retrievedIds": [
+          4,
+          2,
+          32,
+          30,
+          5
+        ],
+        "relevantIds": [
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 1
+      },
+      {
+        "queryId": 6,
+        "query": "Apa karakteristik utama perangkat Internet of Things?",
+        "retrievedIds": [
+          6,
+          5,
+          2,
+          32,
+          1
+        ],
+        "relevantIds": [
+          5,
+          6
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 7,
+        "query": "Apa perbedaan sensor analog dan sensor digital?",
+        "retrievedIds": [
+          8,
+          7,
+          14,
+          11,
+          9
+        ],
+        "relevantIds": [
+          7,
+          8
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 8,
+        "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+        "retrievedIds": [
+          9,
+          10,
+          8,
+          7,
+          14
+        ],
+        "relevantIds": [
+          8,
+          9,
+          10
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 3
+      },
+      {
+        "queryId": 9,
+        "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+        "retrievedIds": [
+          11,
+          10,
+          7,
+          8,
+          15
+        ],
+        "relevantIds": [
+          10,
+          11
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 10,
+        "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+        "retrievedIds": [
+          12,
+          18,
+          7,
+          11,
+          22
+        ],
+        "relevantIds": [
+          7,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.4833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 11,
+        "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+        "retrievedIds": [
+          16,
+          15,
+          17,
+          18,
+          11
+        ],
+        "relevantIds": [
+          15,
+          16
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 12,
+        "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+        "retrievedIds": [
+          17,
+          20,
+          18,
+          19,
+          16
+        ],
+        "relevantIds": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "precisionAtK": 1,
+        "recallAtK": 0.8333333333333334,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 13,
+        "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+        "retrievedIds": [
+          22,
+          2,
+          7,
+          21,
+          24
+        ],
+        "relevantIds": [
+          2,
+          22
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 14,
+        "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+        "retrievedIds": [
+          22,
+          7,
+          24,
+          26,
+          21
+        ],
+        "relevantIds": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.4833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 15,
+        "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+        "retrievedIds": [
+          31,
+          32,
+          4,
+          30,
+          28
+        ],
+        "relevantIds": [
+          31,
+          32
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      }
+    ],
+    "semanticKeyword": [
+      {
+        "queryId": 1,
+        "query": "Apa yang dimaksud dengan Internet of Things?",
+        "retrievedIds": [
+          30,
+          1,
+          28,
+          29,
+          5
+        ],
+        "relevantIds": [
+          1,
+          2
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 2,
+        "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+        "retrievedIds": [
+          4,
+          5,
+          2,
+          32,
+          3
+        ],
+        "relevantIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.75,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5666666666666667,
+        "retrievedCount": 5,
+        "relevantCount": 4
+      },
+      {
+        "queryId": 3,
+        "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+        "retrievedIds": [
+          30,
+          3,
+          31,
+          28,
+          2
+        ],
+        "relevantIds": [
+          2,
+          3
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.45,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 4,
+        "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+        "retrievedIds": [
+          4,
+          3,
+          5,
+          22,
+          2
+        ],
+        "relevantIds": [
+          3,
+          4
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 5,
+        "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+        "retrievedIds": [
+          4,
+          2,
+          32,
+          30,
+          5
+        ],
+        "relevantIds": [
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 1
+      },
+      {
+        "queryId": 6,
+        "query": "Apa karakteristik utama perangkat Internet of Things?",
+        "retrievedIds": [
+          5,
+          1,
+          4,
+          6,
+          28
+        ],
+        "relevantIds": [
+          5,
+          6
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.75,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 7,
+        "query": "Apa perbedaan sensor analog dan sensor digital?",
+        "retrievedIds": [
+          14,
+          8,
+          7,
+          13,
+          11
+        ],
+        "relevantIds": [
+          7,
+          8
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 8,
+        "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+        "retrievedIds": [
+          10,
+          7,
+          9,
+          8,
+          14
+        ],
+        "relevantIds": [
+          8,
+          9,
+          10
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8055555555555555,
+        "retrievedCount": 5,
+        "relevantCount": 3
+      },
+      {
+        "queryId": 9,
+        "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+        "retrievedIds": [
+          11,
+          7,
+          10,
+          8,
+          15
+        ],
+        "relevantIds": [
+          10,
+          11
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 10,
+        "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+        "retrievedIds": [
+          12,
+          18,
+          22,
+          7,
+          11
+        ],
+        "relevantIds": [
+          7,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.42000000000000004,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 11,
+        "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+        "retrievedIds": [
+          15,
+          18,
+          16,
+          11,
+          9
+        ],
+        "relevantIds": [
+          15,
+          16
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 12,
+        "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+        "retrievedIds": [
+          20,
+          17,
+          21,
+          18,
+          19
+        ],
+        "relevantIds": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "precisionAtK": 1,
+        "recallAtK": 0.8333333333333334,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 13,
+        "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          1,
+          2,
+          7
+        ],
+        "relevantIds": [
+          2,
+          22
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.75,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 14,
+        "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          7,
+          24,
+          23
+        ],
+        "relevantIds": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.42000000000000004,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 15,
+        "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+        "retrievedIds": [
+          31,
+          32,
+          30,
+          28,
+          1
+        ],
+        "relevantIds": [
+          31,
+          32
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      }
+    ],
+    "semanticIntent": [
+      {
+        "queryId": 1,
+        "query": "Apa yang dimaksud dengan Internet of Things?",
+        "retrievedIds": [
+          1,
+          28,
+          30,
+          4,
+          29
+        ],
+        "relevantIds": [
+          1,
+          2
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 2,
+        "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+        "retrievedIds": [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        "relevantIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "precisionAtK": 0.8,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8875,
+        "retrievedCount": 5,
+        "relevantCount": 4
+      },
+      {
+        "queryId": 3,
+        "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+        "retrievedIds": [
+          30,
+          3,
+          31,
+          28,
+          2
+        ],
+        "relevantIds": [
+          2,
+          3
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.45,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 4,
+        "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+        "retrievedIds": [
+          3,
+          4,
+          5,
+          22,
+          2
+        ],
+        "relevantIds": [
+          3,
+          4
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 5,
+        "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+        "retrievedIds": [
+          2,
+          22,
+          4,
+          31,
+          6
+        ],
+        "relevantIds": [
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 1,
+        "reciprocalRank": 0.3333333333333333,
+        "averagePrecisionAtK": 0.3333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 1
+      },
+      {
+        "queryId": 6,
+        "query": "Apa karakteristik utama perangkat Internet of Things?",
+        "retrievedIds": [
+          5,
+          1,
+          4,
+          6,
+          28
+        ],
+        "relevantIds": [
+          5,
+          6
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.75,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 7,
+        "query": "Apa perbedaan sensor analog dan sensor digital?",
+        "retrievedIds": [
+          14,
+          8,
+          7,
+          13,
+          11
+        ],
+        "relevantIds": [
+          7,
+          8
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 8,
+        "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+        "retrievedIds": [
+          10,
+          7,
+          14,
+          8,
+          13
+        ],
+        "relevantIds": [
+          8,
+          9,
+          10
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5,
+        "retrievedCount": 5,
+        "relevantCount": 3
+      },
+      {
+        "queryId": 9,
+        "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+        "retrievedIds": [
+          7,
+          11,
+          10,
+          2,
+          8
+        ],
+        "relevantIds": [
+          10,
+          11
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 10,
+        "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+        "retrievedIds": [
+          12,
+          18,
+          22,
+          7,
+          10
+        ],
+        "relevantIds": [
+          7,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.42000000000000004,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 11,
+        "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+        "retrievedIds": [
+          15,
+          22,
+          21,
+          18,
+          16
+        ],
+        "relevantIds": [
+          15,
+          16
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.7,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 12,
+        "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+        "retrievedIds": [
+          21,
+          20,
+          18,
+          17,
+          19
+        ],
+        "relevantIds": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "precisionAtK": 1,
+        "recallAtK": 0.8333333333333334,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 13,
+        "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+        "retrievedIds": [
+          22,
+          2,
+          7,
+          21,
+          24
+        ],
+        "relevantIds": [
+          2,
+          22
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 14,
+        "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          7,
+          24,
+          23
+        ],
+        "relevantIds": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.42000000000000004,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 15,
+        "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+        "retrievedIds": [
+          31,
+          30,
+          32,
+          28,
+          29
+        ],
+        "relevantIds": [
+          31,
+          32
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      }
+    ],
+    "bm25": [
+      {
+        "queryId": 1,
+        "query": "Apa yang dimaksud dengan Internet of Things?",
+        "retrievedIds": [
+          29,
+          28,
+          30,
+          1,
+          4
+        ],
+        "relevantIds": [
+          1,
+          2
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.25,
+        "averagePrecisionAtK": 0.125,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 2,
+        "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+        "retrievedIds": [
+          4,
+          5,
+          22,
+          32,
+          23
+        ],
+        "relevantIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.25,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 4
+      },
+      {
+        "queryId": 3,
+        "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+        "retrievedIds": [
+          30,
+          14,
+          28,
+          29,
+          31
+        ],
+        "relevantIds": [
+          2,
+          3
+        ],
+        "precisionAtK": 0,
+        "recallAtK": 0,
+        "reciprocalRank": 0,
+        "averagePrecisionAtK": 0,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 4,
+        "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+        "retrievedIds": [
+          4,
+          3,
+          5,
+          22,
+          13
+        ],
+        "relevantIds": [
+          3,
+          4
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 5,
+        "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+        "retrievedIds": [
+          4,
+          1,
+          22,
+          5,
+          11
+        ],
+        "relevantIds": [
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 1
+      },
+      {
+        "queryId": 6,
+        "query": "Apa karakteristik utama perangkat Internet of Things?",
+        "retrievedIds": [
+          5,
+          29,
+          4,
+          28,
+          1
+        ],
+        "relevantIds": [
+          5,
+          6
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 7,
+        "query": "Apa perbedaan sensor analog dan sensor digital?",
+        "retrievedIds": [
+          14,
+          7,
+          8,
+          13,
+          12
+        ],
+        "relevantIds": [
+          7,
+          8
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 8,
+        "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+        "retrievedIds": [
+          10,
+          7,
+          14,
+          13,
+          8
+        ],
+        "relevantIds": [
+          8,
+          9,
+          10
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.4666666666666666,
+        "retrievedCount": 5,
+        "relevantCount": 3
+      },
+      {
+        "queryId": 9,
+        "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+        "retrievedIds": [
+          7,
+          10,
+          8,
+          4,
+          5
+        ],
+        "relevantIds": [
+          10,
+          11
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 10,
+        "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+        "retrievedIds": [
+          8,
+          18,
+          12,
+          30,
+          22
+        ],
+        "relevantIds": [
+          7,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.16666666666666666,
+        "reciprocalRank": 0.3333333333333333,
+        "averagePrecisionAtK": 0.06666666666666667,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 11,
+        "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+        "retrievedIds": [
+          8,
+          9,
+          12,
+          7,
+          11
+        ],
+        "relevantIds": [
+          15,
+          16
+        ],
+        "precisionAtK": 0,
+        "recallAtK": 0,
+        "reciprocalRank": 0,
+        "averagePrecisionAtK": 0,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 12,
+        "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+        "retrievedIds": [
+          20,
+          21,
+          17,
+          18,
+          7
+        ],
+        "relevantIds": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "precisionAtK": 0.8,
+        "recallAtK": 0.6666666666666666,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 13,
+        "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          1,
+          24,
+          23
+        ],
+        "relevantIds": [
+          2,
+          22
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 14,
+        "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          8,
+          24,
+          23
+        ],
+        "relevantIds": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.42000000000000004,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 15,
+        "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+        "retrievedIds": [
+          31,
+          32,
+          29,
+          13,
+          14
+        ],
+        "relevantIds": [
+          31,
+          32
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      }
+    ],
+    "hybrid": [
+      {
+        "queryId": 1,
+        "query": "Apa yang dimaksud dengan Internet of Things?",
+        "retrievedIds": [
+          30,
+          1,
+          28,
+          5,
+          29
+        ],
+        "relevantIds": [
+          1,
+          2
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 2,
+        "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+        "retrievedIds": [
+          4,
+          5,
+          32,
+          22,
+          31
+        ],
+        "relevantIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.25,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 4
+      },
+      {
+        "queryId": 3,
+        "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+        "retrievedIds": [
+          30,
+          2,
+          28,
+          31,
+          1
+        ],
+        "relevantIds": [
+          2,
+          3
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.25,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 4,
+        "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+        "retrievedIds": [
+          4,
+          3,
+          5,
+          22,
+          1
+        ],
+        "relevantIds": [
+          3,
+          4
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 5,
+        "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+        "retrievedIds": [
+          4,
+          5,
+          22,
+          32,
+          1
+        ],
+        "relevantIds": [
+          4
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 1
+      },
+      {
+        "queryId": 6,
+        "query": "Apa karakteristik utama perangkat Internet of Things?",
+        "retrievedIds": [
+          5,
+          4,
+          6,
+          1,
+          28
+        ],
+        "relevantIds": [
+          5,
+          6
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 7,
+        "query": "Apa perbedaan sensor analog dan sensor digital?",
+        "retrievedIds": [
+          8,
+          14,
+          7,
+          11,
+          12
+        ],
+        "relevantIds": [
+          7,
+          8
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8333333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 8,
+        "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+        "retrievedIds": [
+          10,
+          7,
+          9,
+          8,
+          14
+        ],
+        "relevantIds": [
+          8,
+          9,
+          10
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.8055555555555555,
+        "retrievedCount": 5,
+        "relevantCount": 3
+      },
+      {
+        "queryId": 9,
+        "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+        "retrievedIds": [
+          7,
+          10,
+          11,
+          8,
+          15
+        ],
+        "relevantIds": [
+          10,
+          11
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.5833333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 10,
+        "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+        "retrievedIds": [
+          18,
+          12,
+          22,
+          8,
+          7
+        ],
+        "relevantIds": [
+          7,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 0.3333333333333333,
+        "reciprocalRank": 0.5,
+        "averagePrecisionAtK": 0.18,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 11,
+        "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+        "retrievedIds": [
+          9,
+          11,
+          15,
+          12,
+          7
+        ],
+        "relevantIds": [
+          15,
+          16
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 0.3333333333333333,
+        "averagePrecisionAtK": 0.16666666666666666,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 12,
+        "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+        "retrievedIds": [
+          20,
+          17,
+          18,
+          21,
+          19
+        ],
+        "relevantIds": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "precisionAtK": 1,
+        "recallAtK": 0.8333333333333334,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 13,
+        "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          24,
+          23,
+          1
+        ],
+        "relevantIds": [
+          2,
+          22
+        ],
+        "precisionAtK": 0.2,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.5,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      },
+      {
+        "queryId": 14,
+        "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+        "retrievedIds": [
+          22,
+          21,
+          24,
+          7,
+          23
+        ],
+        "relevantIds": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "precisionAtK": 0.6,
+        "recallAtK": 0.5,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 0.4533333333333333,
+        "retrievedCount": 5,
+        "relevantCount": 6
+      },
+      {
+        "queryId": 15,
+        "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+        "retrievedIds": [
+          31,
+          32,
+          30,
+          28,
+          1
+        ],
+        "relevantIds": [
+          31,
+          32
+        ],
+        "precisionAtK": 0.4,
+        "recallAtK": 1,
+        "reciprocalRank": 1,
+        "averagePrecisionAtK": 1,
+        "retrievedCount": 5,
+        "relevantCount": 2
+      }
+    ]
+  },
+  "errorAnalysis": {
+    "semantic": {
+      "summary": {
+        "totalQueries": 15,
+        "totalFalsePositives": 39,
+        "totalFalseNegatives": 8,
+        "totalRelevantRetrieved": 36
+      },
+      "queryReports": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            2,
+            32,
+            5
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "truePositives": [
+            1,
+            2
+          ],
+          "falsePositives": [
+            30,
+            32,
+            5
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            5,
+            3,
+            32
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            2,
+            3
+          ],
+          "falsePositives": [
+            5,
+            32
+          ],
+          "falseNegatives": [
+            1
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.6875
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            3,
+            2,
+            5,
+            30,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "truePositives": [
+            3,
+            2
+          ],
+          "falsePositives": [
+            5,
+            30,
+            31
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            2,
+            32
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            3
+          ],
+          "falsePositives": [
+            5,
+            2,
+            32
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            32,
+            30,
+            5
+          ],
+          "relevantIds": [
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            2,
+            32,
+            30,
+            5
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            6,
+            5,
+            2,
+            32,
+            1
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "truePositives": [
+            6,
+            5
+          ],
+          "falsePositives": [
+            2,
+            32,
+            1
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            7,
+            14,
+            11,
+            9
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "truePositives": [
+            8,
+            7
+          ],
+          "falsePositives": [
+            14,
+            11,
+            9
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            9,
+            10,
+            8,
+            7,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "truePositives": [
+            9,
+            10,
+            8
+          ],
+          "falsePositives": [
+            7,
+            14
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            10,
+            7,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "truePositives": [
+            11,
+            10
+          ],
+          "falsePositives": [
+            7,
+            8,
+            15
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            12,
+            18,
+            7,
+            11,
+            22
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "truePositives": [
+            12,
+            7,
+            11
+          ],
+          "falsePositives": [
+            18,
+            22
+          ],
+          "falseNegatives": [
+            10,
+            13,
+            14
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4833333333333333
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            16,
+            15,
+            17,
+            18,
+            11
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "truePositives": [
+            16,
+            15
+          ],
+          "falsePositives": [
+            17,
+            18,
+            11
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "truePositives": [
+            17,
+            20,
+            18,
+            19,
+            16
+          ],
+          "falsePositives": [],
+          "falseNegatives": [
+            21
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            7,
+            21,
+            24
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "truePositives": [
+            22,
+            2
+          ],
+          "falsePositives": [
+            7,
+            21,
+            24
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            7,
+            24,
+            26,
+            21
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "truePositives": [
+            22,
+            24,
+            26
+          ],
+          "falsePositives": [
+            7,
+            21
+          ],
+          "falseNegatives": [
+            23,
+            25,
+            27
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4833333333333333
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            4,
+            30,
+            28
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "truePositives": [
+            31,
+            32
+          ],
+          "falsePositives": [
+            4,
+            30,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        }
+      ]
+    },
+    "semanticKeyword": {
+      "summary": {
+        "totalQueries": 15,
+        "totalFalsePositives": 40,
+        "totalFalseNegatives": 9,
+        "totalRelevantRetrieved": 35
+      },
+      "queryReports": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            28,
+            29,
+            5
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "truePositives": [
+            1
+          ],
+          "falsePositives": [
+            30,
+            28,
+            29,
+            5
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            2,
+            32,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            2,
+            3
+          ],
+          "falsePositives": [
+            5,
+            32
+          ],
+          "falseNegatives": [
+            1
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5666666666666667
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            3,
+            31,
+            28,
+            2
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "truePositives": [
+            3,
+            2
+          ],
+          "falsePositives": [
+            30,
+            31,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.45
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            22,
+            2
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            3
+          ],
+          "falsePositives": [
+            5,
+            22,
+            2
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            32,
+            30,
+            5
+          ],
+          "relevantIds": [
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            2,
+            32,
+            30,
+            5
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            1,
+            4,
+            6,
+            28
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "truePositives": [
+            5,
+            6
+          ],
+          "falsePositives": [
+            1,
+            4,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.75
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            14,
+            8,
+            7,
+            13,
+            11
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "truePositives": [
+            8,
+            7
+          ],
+          "falsePositives": [
+            14,
+            13,
+            11
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            7,
+            9,
+            8,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "truePositives": [
+            10,
+            9,
+            8
+          ],
+          "falsePositives": [
+            7,
+            14
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8055555555555555
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            11,
+            7,
+            10,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "truePositives": [
+            11,
+            10
+          ],
+          "falsePositives": [
+            7,
+            8,
+            15
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            12,
+            18,
+            22,
+            7,
+            11
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "truePositives": [
+            12,
+            7,
+            11
+          ],
+          "falsePositives": [
+            18,
+            22
+          ],
+          "falseNegatives": [
+            10,
+            13,
+            14
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.42000000000000004
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            18,
+            16,
+            11,
+            9
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "truePositives": [
+            15,
+            16
+          ],
+          "falsePositives": [
+            18,
+            11,
+            9
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            20,
+            17,
+            21,
+            18,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "truePositives": [
+            20,
+            17,
+            21,
+            18,
+            19
+          ],
+          "falsePositives": [],
+          "falseNegatives": [
+            16
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            1,
+            2,
+            7
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "truePositives": [
+            22,
+            2
+          ],
+          "falsePositives": [
+            21,
+            1,
+            7
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.75
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            7,
+            24,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "truePositives": [
+            22,
+            24,
+            23
+          ],
+          "falsePositives": [
+            21,
+            7
+          ],
+          "falseNegatives": [
+            25,
+            26,
+            27
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.42000000000000004
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "truePositives": [
+            31,
+            32
+          ],
+          "falsePositives": [
+            30,
+            28,
+            1
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        }
+      ]
+    },
+    "semanticIntent": {
+      "summary": {
+        "totalQueries": 15,
+        "totalFalsePositives": 40,
+        "totalFalseNegatives": 9,
+        "totalRelevantRetrieved": 35
+      },
+      "queryReports": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            1,
+            28,
+            30,
+            4,
+            29
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "truePositives": [
+            1
+          ],
+          "falsePositives": [
+            28,
+            30,
+            4,
+            29
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            2,
+            5,
+            1,
+            3
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            2,
+            1,
+            3
+          ],
+          "falsePositives": [
+            5
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8875
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            3,
+            31,
+            28,
+            2
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "truePositives": [
+            3,
+            2
+          ],
+          "falsePositives": [
+            30,
+            31,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.45
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            3,
+            4,
+            5,
+            22,
+            2
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "truePositives": [
+            3,
+            4
+          ],
+          "falsePositives": [
+            5,
+            22,
+            2
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            2,
+            22,
+            4,
+            31,
+            6
+          ],
+          "relevantIds": [
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            2,
+            22,
+            31,
+            6
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.3333333333333333,
+          "averagePrecisionAtK": 0.3333333333333333
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            1,
+            4,
+            6,
+            28
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "truePositives": [
+            5,
+            6
+          ],
+          "falsePositives": [
+            1,
+            4,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.75
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            14,
+            8,
+            7,
+            13,
+            11
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "truePositives": [
+            8,
+            7
+          ],
+          "falsePositives": [
+            14,
+            13,
+            11
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            7,
+            14,
+            8,
+            13
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "truePositives": [
+            10,
+            8
+          ],
+          "falsePositives": [
+            7,
+            14,
+            13
+          ],
+          "falseNegatives": [
+            9
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            7,
+            11,
+            10,
+            2,
+            8
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "truePositives": [
+            11,
+            10
+          ],
+          "falsePositives": [
+            7,
+            2,
+            8
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            12,
+            18,
+            22,
+            7,
+            10
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "truePositives": [
+            12,
+            7,
+            10
+          ],
+          "falsePositives": [
+            18,
+            22
+          ],
+          "falseNegatives": [
+            11,
+            13,
+            14
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.42000000000000004
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            15,
+            22,
+            21,
+            18,
+            16
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "truePositives": [
+            15,
+            16
+          ],
+          "falsePositives": [
+            22,
+            21,
+            18
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.7
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            21,
+            20,
+            18,
+            17,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "truePositives": [
+            21,
+            20,
+            18,
+            17,
+            19
+          ],
+          "falsePositives": [],
+          "falseNegatives": [
+            16
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            2,
+            7,
+            21,
+            24
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "truePositives": [
+            22,
+            2
+          ],
+          "falsePositives": [
+            7,
+            21,
+            24
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            7,
+            24,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "truePositives": [
+            22,
+            24,
+            23
+          ],
+          "falsePositives": [
+            21,
+            7
+          ],
+          "falseNegatives": [
+            25,
+            26,
+            27
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.42000000000000004
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            30,
+            32,
+            28,
+            29
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "truePositives": [
+            31,
+            32
+          ],
+          "falsePositives": [
+            30,
+            28,
+            29
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333
+        }
+      ]
+    },
+    "bm25": {
+      "summary": {
+        "totalQueries": 15,
+        "totalFalsePositives": 53,
+        "totalFalseNegatives": 22,
+        "totalRelevantRetrieved": 22
+      },
+      "queryReports": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            29,
+            28,
+            30,
+            1,
+            4
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "truePositives": [
+            1
+          ],
+          "falsePositives": [
+            29,
+            28,
+            30,
+            4
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 0.25,
+          "averagePrecisionAtK": 0.125
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            22,
+            32,
+            23
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            5,
+            22,
+            32,
+            23
+          ],
+          "falseNegatives": [
+            1,
+            2,
+            3
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            14,
+            28,
+            29,
+            31
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "truePositives": [],
+          "falsePositives": [
+            30,
+            14,
+            28,
+            29,
+            31
+          ],
+          "falseNegatives": [
+            2,
+            3
+          ],
+          "reciprocalRank": 0,
+          "averagePrecisionAtK": 0
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            22,
+            13
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            3
+          ],
+          "falsePositives": [
+            5,
+            22,
+            13
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            1,
+            22,
+            5,
+            11
+          ],
+          "relevantIds": [
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            1,
+            22,
+            5,
+            11
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            29,
+            4,
+            28,
+            1
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "truePositives": [
+            5
+          ],
+          "falsePositives": [
+            29,
+            4,
+            28,
+            1
+          ],
+          "falseNegatives": [
+            6
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            14,
+            7,
+            8,
+            13,
+            12
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "truePositives": [
+            7,
+            8
+          ],
+          "falsePositives": [
+            14,
+            13,
+            12
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            7,
+            14,
+            13,
+            8
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "truePositives": [
+            10,
+            8
+          ],
+          "falsePositives": [
+            7,
+            14,
+            13
+          ],
+          "falseNegatives": [
+            9
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4666666666666666
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            7,
+            10,
+            8,
+            4,
+            5
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "truePositives": [
+            10
+          ],
+          "falsePositives": [
+            7,
+            8,
+            4,
+            5
+          ],
+          "falseNegatives": [
+            11
+          ],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            8,
+            18,
+            12,
+            30,
+            22
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "truePositives": [
+            12
+          ],
+          "falsePositives": [
+            8,
+            18,
+            30,
+            22
+          ],
+          "falseNegatives": [
+            7,
+            10,
+            11,
+            13,
+            14
+          ],
+          "reciprocalRank": 0.3333333333333333,
+          "averagePrecisionAtK": 0.06666666666666667
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            8,
+            9,
+            12,
+            7,
+            11
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "truePositives": [],
+          "falsePositives": [
+            8,
+            9,
+            12,
+            7,
+            11
+          ],
+          "falseNegatives": [
+            15,
+            16
+          ],
+          "reciprocalRank": 0,
+          "averagePrecisionAtK": 0
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            20,
+            21,
+            17,
+            18,
+            7
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "truePositives": [
+            20,
+            21,
+            17,
+            18
+          ],
+          "falsePositives": [
+            7
+          ],
+          "falseNegatives": [
+            16,
+            19
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            1,
+            24,
+            23
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "truePositives": [
+            22
+          ],
+          "falsePositives": [
+            21,
+            1,
+            24,
+            23
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            8,
+            24,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "truePositives": [
+            22,
+            24,
+            23
+          ],
+          "falsePositives": [
+            21,
+            8
+          ],
+          "falseNegatives": [
+            25,
+            26,
+            27
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.42000000000000004
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            29,
+            13,
+            14
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "truePositives": [
+            31,
+            32
+          ],
+          "falsePositives": [
+            29,
+            13,
+            14
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "totalQueries": 15,
+        "totalFalsePositives": 46,
+        "totalFalseNegatives": 15,
+        "totalRelevantRetrieved": 29
+      },
+      "queryReports": [
+        {
+          "queryId": 1,
+          "query": "Apa yang dimaksud dengan Internet of Things?",
+          "retrievedIds": [
+            30,
+            1,
+            28,
+            5,
+            29
+          ],
+          "relevantIds": [
+            1,
+            2
+          ],
+          "truePositives": [
+            1
+          ],
+          "falsePositives": [
+            30,
+            28,
+            5,
+            29
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 2,
+          "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            32,
+            22,
+            31
+          ],
+          "relevantIds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            5,
+            32,
+            22,
+            31
+          ],
+          "falseNegatives": [
+            1,
+            2,
+            3
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 3,
+          "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+          "retrievedIds": [
+            30,
+            2,
+            28,
+            31,
+            1
+          ],
+          "relevantIds": [
+            2,
+            3
+          ],
+          "truePositives": [
+            2
+          ],
+          "falsePositives": [
+            30,
+            28,
+            31,
+            1
+          ],
+          "falseNegatives": [
+            3
+          ],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.25
+        },
+        {
+          "queryId": 4,
+          "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+          "retrievedIds": [
+            4,
+            3,
+            5,
+            22,
+            1
+          ],
+          "relevantIds": [
+            3,
+            4
+          ],
+          "truePositives": [
+            4,
+            3
+          ],
+          "falsePositives": [
+            5,
+            22,
+            1
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 5,
+          "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+          "retrievedIds": [
+            4,
+            5,
+            22,
+            32,
+            1
+          ],
+          "relevantIds": [
+            4
+          ],
+          "truePositives": [
+            4
+          ],
+          "falsePositives": [
+            5,
+            22,
+            32,
+            1
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 6,
+          "query": "Apa karakteristik utama perangkat Internet of Things?",
+          "retrievedIds": [
+            5,
+            4,
+            6,
+            1,
+            28
+          ],
+          "relevantIds": [
+            5,
+            6
+          ],
+          "truePositives": [
+            5,
+            6
+          ],
+          "falsePositives": [
+            4,
+            1,
+            28
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333
+        },
+        {
+          "queryId": 7,
+          "query": "Apa perbedaan sensor analog dan sensor digital?",
+          "retrievedIds": [
+            8,
+            14,
+            7,
+            11,
+            12
+          ],
+          "relevantIds": [
+            7,
+            8
+          ],
+          "truePositives": [
+            8,
+            7
+          ],
+          "falsePositives": [
+            14,
+            11,
+            12
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8333333333333333
+        },
+        {
+          "queryId": 8,
+          "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+          "retrievedIds": [
+            10,
+            7,
+            9,
+            8,
+            14
+          ],
+          "relevantIds": [
+            8,
+            9,
+            10
+          ],
+          "truePositives": [
+            10,
+            9,
+            8
+          ],
+          "falsePositives": [
+            7,
+            14
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.8055555555555555
+        },
+        {
+          "queryId": 9,
+          "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+          "retrievedIds": [
+            7,
+            10,
+            11,
+            8,
+            15
+          ],
+          "relevantIds": [
+            10,
+            11
+          ],
+          "truePositives": [
+            10,
+            11
+          ],
+          "falsePositives": [
+            7,
+            8,
+            15
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.5833333333333333
+        },
+        {
+          "queryId": 10,
+          "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+          "retrievedIds": [
+            18,
+            12,
+            22,
+            8,
+            7
+          ],
+          "relevantIds": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "truePositives": [
+            12,
+            7
+          ],
+          "falsePositives": [
+            18,
+            22,
+            8
+          ],
+          "falseNegatives": [
+            10,
+            11,
+            13,
+            14
+          ],
+          "reciprocalRank": 0.5,
+          "averagePrecisionAtK": 0.18
+        },
+        {
+          "queryId": 11,
+          "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+          "retrievedIds": [
+            9,
+            11,
+            15,
+            12,
+            7
+          ],
+          "relevantIds": [
+            15,
+            16
+          ],
+          "truePositives": [
+            15
+          ],
+          "falsePositives": [
+            9,
+            11,
+            12,
+            7
+          ],
+          "falseNegatives": [
+            16
+          ],
+          "reciprocalRank": 0.3333333333333333,
+          "averagePrecisionAtK": 0.16666666666666666
+        },
+        {
+          "queryId": 12,
+          "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+          "retrievedIds": [
+            20,
+            17,
+            18,
+            21,
+            19
+          ],
+          "relevantIds": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "truePositives": [
+            20,
+            17,
+            18,
+            21,
+            19
+          ],
+          "falsePositives": [],
+          "falseNegatives": [
+            16
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        },
+        {
+          "queryId": 13,
+          "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            23,
+            1
+          ],
+          "relevantIds": [
+            2,
+            22
+          ],
+          "truePositives": [
+            22
+          ],
+          "falsePositives": [
+            21,
+            24,
+            23,
+            1
+          ],
+          "falseNegatives": [
+            2
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.5
+        },
+        {
+          "queryId": 14,
+          "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+          "retrievedIds": [
+            22,
+            21,
+            24,
+            7,
+            23
+          ],
+          "relevantIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "truePositives": [
+            22,
+            24,
+            23
+          ],
+          "falsePositives": [
+            21,
+            7
+          ],
+          "falseNegatives": [
+            25,
+            26,
+            27
+          ],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 0.4533333333333333
+        },
+        {
+          "queryId": 15,
+          "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+          "retrievedIds": [
+            31,
+            32,
+            30,
+            28,
+            1
+          ],
+          "relevantIds": [
+            31,
+            32
+          ],
+          "truePositives": [
+            31,
+            32
+          ],
+          "falsePositives": [
+            30,
+            28,
+            1
+          ],
+          "falseNegatives": [],
+          "reciprocalRank": 1,
+          "averagePrecisionAtK": 1
+        }
+      ]
+    }
+  },
+  "bestMethod": {
+    "method": "semantic",
+    "label": "SEMANTIC",
+    "selectionMetric": "MAP@5",
+    "metrics": {
+      "precisionAtK": 0.48000000000000004,
+      "recallAtK": 0.9055555555555556,
+      "mrr": 0.9666666666666667,
+      "averagePrecisionAtK": 0.8824999999999998
+    }
+  }
+}

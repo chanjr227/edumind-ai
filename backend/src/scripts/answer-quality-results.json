@@ -1,0 +1,1656 @@
+{
+  "generatedAt": "2026-12-01T21:34:17.738Z",
+  "userId": 1,
+  "model": "gemini-3.5-flash-lite",
+  "configuration": {
+    "threshold": 0.65,
+    "semanticTopK": 20,
+    "finalTopK": 5,
+    "tokenBudget": 3000,
+    "scenarios": [
+      {
+        "name": "A_WITHOUT_EXPANSION",
+        "expansionLimit": 0
+      },
+      {
+        "name": "B_EXPANSION_1",
+        "expansionLimit": 1
+      }
+    ]
+  },
+  "results": [
+    {
+      "queryId": 1,
+      "query": "Apa yang dimaksud dengan Internet of Things?",
+      "intent": "DEFINITION",
+      "expectedRelevantChunkIds": [
+        1,
+        2
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini. \n\nBerikut adalah penjelasan mengenai **Internet of Things (IoT)** berdasarkan materi yang tersedia:\n\nSecara konsep, **Internet of Things (IoT)** adalah suatu kondisi di mana berbagai perangkat—seperti sensor, aktuator, perangkat elektronik, dan berbagai objek lainnya—terhubung serta saling berkomunikasi atau bertukar data melalui jaringan internet [Sumber 1]. \n\nMelalui teknologi IoT, pengguna dapat terkoneksi untuk melakukan berbagai aktivitas secara otomatis tanpa perlu campur tangan manusia, mulai dari pencarian informasi hingga pengolahan data [Sumber 1]. IoT juga melibatkan beberapa komponen penting seperti perangkat fisik, konektivitas, platform IoT (website dan aplikasi), serta sensor dan aktuator yang memungkinkan pengguna mengontrol peralatan dan menganalisis data secara cerdas dan mudah [Sumber 1].\n\nSistem IoT sendiri bekerja melalui empat elemen inti yang saling terhubung, yaitu:\n1. Sensor [Sumber 1]\n2. Konektivitas [Sumber 1]\n3. Pemrosesan data [Sumber 1]\n4. Antarmuka pengguna [Sumber 1]\n\nAdapun tujuan atau alasan penggunaan IoT (\"*Why?*\") antara lain karena kita ingin menerima lebih banyak data, mengontrol sesuatu, mengotomatisasi, dan membuat segalanya menjadi lebih cepat [Sumber 1].\n\nApakah ada bagian dari materi IoT ini yang ingin Anda ketahui lebih lanjut, atau mungkin Anda ingin mencoba kuis latihan? Silakan beri tahu saya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 3,
+            "adjacentChunks": 0,
+            "selectedChunks": 3,
+            "totalTokens": 729
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, **Internet of Things (IoT)** adalah suatu konsep di mana berbagai perangkat—seperti sensor, aktuator, perangkat elektronik, dan berbagai objek lainnya—terhubung dan saling berkomunikasi serta bertukar data melalui jaringan internet [Sumber 1]. \n\nDengan menggunakan IoT, pengguna dapat terkoneksi untuk melakukan berbagai aktivitas secara otomatis (tanpa perlu campur tangan manusia), mulai dari pencarian informasi, pengolahan data, mengontrol peralatan, hingga menganalisis data secara cerdas dan mudah [Sumber 1].\n\nSecara lebih rinci, IoT melibatkan beberapa komponen utama seperti perangkat fisik, konektivitas, platform IoT (website dan aplikasi), serta sensor dan aktuator [Sumber 1]. Sistem IoT bekerja melalui empat elemen inti yang saling terhubung, yaitu:\n1. **Sensor dan Aktuator:** Berfungsi sebagai \"indera\" dan \"otot\" sistem yang berinteraksi langsung dengan dunia fisik untuk mengumpulkan data dari lingkungan serta melakukan tindakan nyata berdasarkan data tersebut [Sumber 2].\n2. **Konektivitas:** Jaringan yang digunakan untuk mengirimkan data yang telah dikumpulkan oleh sensor ke tempat di mana data tersebut bisa diproses [Sumber 2].\n3. **Pemrosesan data** [Sumber 1].\n4. **Antarmuka pengguna** [Sumber 1].\n\nSelain itu, istilah \"The Internet of Things\" sendiri pertama kali diperkenalkan oleh Kevin Ashton pada tahun 1999 [Sumber 3].\n\nApakah ada bagian dari materi IoT ini yang ingin Anda diskusikan lebih lanjut, atau Anda ingin mencoba kuis latihan terkait topik ini?",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 3,
+            "adjacentChunks": 1,
+            "selectedChunks": 4,
+            "totalTokens": 958
+          }
+        }
+      }
+    },
+    {
+      "queryId": 2,
+      "query": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+      "intent": "COMPONENTS",
+      "expectedRelevantChunkIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran dengan lebih mudah.\n\nBerdasarkan materi yang tersedia, sistem IoT bekerja melalui empat elemen inti yang saling terhubung, yaitu:\n\n1. **Sensor dan Aktuator**\n   * **Sensor** berfungsi sebagai \"indera\" dari sistem IoT yang mengumpulkan data dari lingkungan (seperti suhu, kelembaban, tekanan, cahaya, atau gerakan) [Sumber 1] [Sumber 2].\n   * **Aktuator** berfungsi sebagai \"otot\" sistem yang menerima perintah dan melakukan tindakan fisik (seperti menyalakan lampu, membuka katup air, atau menggerakkan motor) [Sumber 2].\n\n2. **Konektivitas**\n   * Setelah data dikumpulkan oleh sensor, dibutuhkan jaringan atau teknologi konektivitas untuk mengirimkannya ke tempat yang bisa diproses [Sumber 2] [Sumber 3]. Contohnya meliputi teknologi jarak pendek (seperti Wi-Fi, Bluetooth, dan Zigbee) serta teknologi jarak jauh (seperti jaringan seluler 4G/5G dan LPWAN) [Sumber 3].\n\n3. **Pemrosesan Data**\n   * Setelah data sensor dikirim, data tersebut perlu dianalisis [Sumber 3]. Proses ini dapat dilakukan melalui dua cara, yaitu *Edge Computing* (pemrosesan langsung pada perangkat atau server lokal) atau *Cloud Computing* (pengiriman data ke server pusat di internet untuk penyimpanan dan analisis skala besar) [Sumber 3] [Sumber 4].\n\n4. **Antarmuka / Platform Pengguna (User Interface - UI)**\n   * Elemen terakhir adalah platform yang memungkinkan manusia untuk berinteraksi dengan sistem IoT [Sumber 4]. UI ini bisa berupa aplikasi di smartphone, dashboard di komputer, atau platform suara, di mana pengguna dapat melihat data, mengontrol perangkat, serta menerima notifikasi [Sumber 4].\n\nSemoga penjelasan ini membantu Anda memahami elemen inti dalam sistem IoT dengan lebih mudah! Jika ada bagian lain yang ingin didiskusikan, silakan tanyakan ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1186
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, sistem IoT bekerja melalui empat elemen inti yang saling terhubung [Sumber 1]. Berikut adalah penjelasannya secara sistematis:\n\n1. **Sensor dan Aktuator**\n   * **Sensor** berfungsi sebagai \"indera\" dari sistem IoT yang bertugas mengumpulkan data dari lingkungan, seperti suhu, kelembaban, tekanan, cahaya, atau gerakan [Sumber 2].\n   * **Aktuator** berfungsi sebagai \"otot\" dari sistem yang bertugas menerima perintah dan melakukan tindakan fisik, seperti menyalakan lampu, membuka katup air, atau menggerakkan motor [Sumber 2].\n\n2. **Konektivitas**\n   * Setelah data dikumpulkan oleh sensor, dibutuhkan jaringan agar data tersebut dapat dikirimkan ke tempat yang bisa diproses [Sumber 2] [Sumber 3]. Teknologi konektivitas ini terbagi menjadi jarak pendek (seperti Wi-Fi, Bluetooth, dan Zigbee) dan jarak jauh (seperti jaringan seluler 4G/5G serta LPWAN) [Sumber 3].\n\n3. **Pemrosesan Data**\n   * Setelah data sensor dikirimkan, data tersebut perlu dianalisis [Sumber 3]. Pemrosesan ini dapat dilakukan melalui *Edge Computing* (langsung pada perangkat atau server lokal untuk merespons dengan cepat) atau *Cloud Computing* (dikirim ke server pusat di internet untuk penyimpanan dan analisis berskala besar) [Sumber 3] [Sumber 4].\n\n4. **Antarmuka / Platform Pengguna (User Interface - UI)**\n   * Elemen terakhir ini merupakan platform yang memungkinkan manusia berinteraksi dengan sistem IoT, yang bisa berupa aplikasi di *smartphone*, *dashboard* di komputer, atau platform suara seperti Google Assistant dan Alexa [Sumber 4]. Melalui UI ini, pengguna dapat melihat data, mengontrol perangkat, serta menerima notifikasi [Sumber 4].\n\nJika ada bagian lain yang ingin kamu diskusikan atau tanyakan lebih lanjut terkait materi ini, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1186
+          }
+        }
+      }
+    },
+    {
+      "queryId": 3,
+      "query": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+      "intent": "COMPARISON",
+      "expectedRelevantChunkIds": [
+        2,
+        3
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan dokumen yang tersedia, berikut adalah perbedaan antara konektivitas jarak pendek dan jarak jauh dalam sistem Internet of Things (IoT):\n\n1. **Konektivitas Jarak Pendek**\n   * **Fungsi:** Digunakan untuk menghubungkan perangkat dalam area yang terbatas [Sumber 2].\n   * **Contoh Penerapan:** Digunakan pada sistem seperti rumah pintar (*smart home*) [Sumber 2].\n   * **Contoh Teknologi:** Wi-Fi, Bluetooth, dan Zigbee [Sumber 2].\n\n2. **Konektivitas Jarak Jauh**\n   * **Fungsi:** Digunakan untuk perangkat yang tersebar di area yang luas [Sumber 2].\n   * **Contoh Penerapan:** Digunakan pada sensor di ladang pertanian atau di kota [Sumber 2].\n   * **Contoh Teknologi:** Jaringan seluler (4G/5G) serta LPWAN (*Low-Power Wide-Area Networks*) seperti LoRaWAN dan NB-IoT [Sumber 2].\n\nJika ada hal lain dari materi ini yang ingin Anda tanyakan atau diskusikan, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1208
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini. \n\nBerdasarkan materi yang tersedia, berikut adalah penjelasan mengenai perbedaan antara konektivitas jarak pendek dan jarak jauh dalam sistem Internet of Things (IoT):\n\n1. **Konektivitas Jarak Pendek**\n   * **Fungsi:** Digunakan untuk menghubungkan perangkat di dalam area yang terbatas [Sumber 2].\n   * **Contoh Penerapan:** Biasanya digunakan pada lingkungan seperti rumah pintar (*smart home*) [Sumber 2].\n   * **Contoh Teknologi:** Wi-Fi, Bluetooth, dan Zigbee [Sumber 2].\n\n2. **Konektivitas Jarak Jauh**\n   * **Fungsi:** Digunakan untuk perangkat-perangkat yang tersebar di area yang luas [Sumber 2].\n   * **Contoh Penerapan:** Digunakan pada bidang yang memerlukan jangkauan luas, seperti sensor di ladang pertanian atau di dalam kota [Sumber 2].\n   * **Contoh Teknologi:** Jaringan seluler (4G/5G) serta *LPWAN* (*Low-Power Wide-Area Networks*) seperti LoRaWAN dan NB-IoT [Sumber 2].\n\nJika ada bagian lain dari materi IoT yang ingin didiskusikan atau dibuatkan kuis latihannya, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 29,
+              "chunkIndex": 28,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1456
+          }
+        }
+      }
+    },
+    {
+      "queryId": 4,
+      "query": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+      "intent": "COMPARISON",
+      "expectedRelevantChunkIds": [
+        3,
+        4
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, berikut adalah perbedaan antara **Edge Computing** dan **Cloud Computing** dalam sistem IoT (Internet of Things):\n\n1. **Edge Computing**\n   * **Definisi & Cara Kerja:** Pemrosesan data dilakukan secara langsung pada perangkat fisik itu sendiri atau pada server lokal [Sumber 2].\n   * **Karakteristik & Kegunaan:** Pendekatan ini dapat mengurangi latensi (waktu tunda) sehingga sangat penting untuk diaplikasikan pada sistem yang membutuhkan respons sangat cepat, seperti pada kendaraan otonom [Sumber 2] [Sumber 3].\n\n2. **Cloud Computing**\n   * **Definisi & Cara Kerja:** Data dikirimkan ke server pusat yang berada di internet (cloud) [Sumber 2] [Sumber 3].\n   * **Karakteristik & Kegunaan:** Digunakan untuk penyimpanan data, analisis berskala besar, serta visualisasi [Sumber 2] [Sumber 3]. Selain itu, teknologi *big data* dan *machine learning* sering digunakan di dalam cloud untuk menemukan pola serta membuat keputusan yang lebih cerdas [Sumber 3].\n\nJika ada bagian lain yang ingin Anda tanyakan atau diskusikan lebih lanjut, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 0,
+            "selectedChunks": 4,
+            "totalTokens": 955
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerdasarkan materi yang tersedia, berikut adalah perbedaan antara **Edge Computing** dan **Cloud Computing** dalam sistem pemrosesan data IoT:\n\n* **Edge Computing:**\n  Pemrosesan data dilakukan secara langsung pada perangkat fisik atau server lokal [Sumber 2]. Pendekatan ini berfungsi untuk mengurangi latensi (waktu tunda) sehingga sangat penting digunakan pada aplikasi yang membutuhkan respons cepat, seperti pada kendaraan otonom [Sumber 2] [Sumber 3].\n\n* **Cloud Computing:**\n  Data dikirimkan ke server pusat yang berada di internet (cloud) [Sumber 2] [Sumber 3]. Pemrosesan ini digunakan untuk kebutuhan penyimpanan, analisis berskala besar, serta visualisasi [Sumber 2] [Sumber 3]. Selain itu, teknologi *big data* dan *machine learning* sering digunakan di cloud untuk menemukan pola serta membuat keputusan yang lebih cerdas [Sumber 3].\n\nSemoga penjelasan ini membantu Anda memahami perbedaan kedua konsep tersebut dalam arsitektur IoT! Jika ada hal lain yang ingin ditanyakan, silakan sampaikan ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 0,
+            "selectedChunks": 4,
+            "totalTokens": 955
+          }
+        }
+      }
+    },
+    {
+      "queryId": 5,
+      "query": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+      "intent": "FUNCTION",
+      "expectedRelevantChunkIds": [
+        4
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerdasarkan materi yang tersedia, fungsi antarmuka pengguna atau *User Interface* (UI) / platform pengguna pada sistem IoT adalah sebagai elemen yang memungkinkan manusia untuk berinteraksi langsung dengan sistem IoT [Sumber 2]. Melalui antarmuka pengguna ini, pengguna dapat:\n1. Melihat data yang dikumpulkan oleh sistem [Sumber 2].\n2. Mengontrol perangkat IoT [Sumber 2].\n3. Menerima berbagai notifikasi [Sumber 2].\n\nBentuk dari antarmuka pengguna ini sendiri bisa sangat beragam, seperti aplikasi di *smartphone*, *dashboard* di komputer, hingga platform berbasis suara seperti Google Assistant atau Alexa [Sumber 2].\n\nApakah ada bagian lain dari materi IoT yang ingin Anda diskusikan atau pelajari lebih lanjut?",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 0,
+            "selectedChunks": 4,
+            "totalTokens": 977
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerdasarkan materi yang tersedia, fungsi antarmuka pengguna atau *User Interface* (UI) pada sistem IoT adalah sebagai platform yang memungkinkan manusia untuk berinteraksi langsung dengan sistem IoT [Sumber 4]. \n\nMelalui antarmuka pengguna ini, pengguna dapat melakukan beberapa hal berikut:\n1. Melihat data yang dikumpulkan atau diproses oleh sistem [Sumber 4].\n2. Mengontrol perangkat IoT [Sumber 4].\n3. Menerima notifikasi dari sistem [Sumber 4].\n\nBentuk dari antarmuka pengguna (UI) ini sendiri dapat berupa aplikasi di *smartphone*, *dashboard* di komputer, ataupun platform suara seperti Google Assistant atau Alexa [Sumber 4].\n\nJika ada hal lain dari materi IoT yang ingin Anda tanyakan atau diskusikan lebih lanjut, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 3,
+              "chunkIndex": 2,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 2,
+            "selectedChunks": 6,
+            "totalTokens": 1439
+          }
+        }
+      }
+    },
+    {
+      "queryId": 6,
+      "query": "Apa karakteristik utama perangkat Internet of Things?",
+      "intent": "COMPONENTS",
+      "expectedRelevantChunkIds": [
+        5,
+        6
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, karakteristik utama dari perangkat dan sistem Internet of Things (IoT) meliputi:\n\n1. **Dinamis dan Beradaptasi**\n   Perangkat dan sistem IoT memiliki kemampuan untuk menyesuaikan diri secara dinamis dengan perubahan konteks [Sumber 4]. Selain itu, sistem ini dapat mengambil tindakan berdasarkan kondisi, konteks pengguna, atau lingkungan yang terdeteksi [Sumber 4].\n\n2. **Protokol Komunikasi yang *Interoperable***\n   IoT mendukung beberapa protokol komunikasi yang dapat dioperasikan bersama-sama [Sumber 4]. Hal ini memungkinkan perangkat untuk dapat berkomunikasi tidak hanya dengan sesama perangkat IoT, tetapi juga dengan infrastruktur jaringan yang lebih besar [Sumber 4].\n\nJika ada hal lain dari materi ini yang ingin Anda diskusikan atau tanyakan lebih lanjut, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1203
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, karakteristik utama dari perangkat dan sistem Internet of Things (IoT) meliputi:\n\n1. **Dinamis dan Beradaptasi**\n   Perangkat dan sistem IoT mampu menyesuaikan diri secara dinamis dengan perubahan konteks, serta mengambil tindakan berdasarkan kondisi, konteks pengguna, atau lingkungan yang terdeteksi [Sumber 4].\n2. **Protokol Komunikasi yang Interoperable**\n   IoT mendukung berbagai protokol komunikasi yang dapat dioperasikan bersama-sama, sehingga memungkinkan perangkat untuk berkomunikasi tidak hanya antarperangkat saja, tetapi juga dengan infrastruktur jaringan yang lebih besar [Sumber 4] [Sumber 5].\n3. **Konfigurasi Mandiri**\n   IoT memungkinkan banyak perangkat untuk bekerja sama secara otomatis guna menyediakan fungsi tertentu tanpa memerlukan intervensi manusia secara terus-menerus [Sumber 5].\n4. **Identitas Unik**\n   Setiap perangkat IoT memiliki identitas unik berupa alamat IP (*IP Address*) yang memungkinkan pengenalan serta komunikasi yang tepat di antara perangkat-perangkat IoT [Sumber 5].\n5. **Terintegrasi ke Jaringan Informasi**\n   Perangkat IoT dapat terhubung ke jaringan informasi yang lebih besar, memungkinkan terjadinya komunikasi dan pertukaran data dengan perangkat serta sistem lain [Sumber 5].\n\nSelain karakteristik di atas, sistem IoT juga didukung oleh elemen inti yang bekerja bersama, yaitu sensor dan aktuator (yang berinteraksi langsung dengan dunia fisik), konektivitas, pemrosesan data, serta antarmuka pengguna [Sumber 1] [Sumber 2] [Sumber 3]. \n\nApakah ada bagian dari materi IoT ini yang ingin Anda diskusikan lebih lanjut atau dibuatkan kuis latihannya?",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 5,
+              "chunkIndex": 4,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 6,
+              "chunkIndex": 5,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1452
+          }
+        }
+      }
+    },
+    {
+      "queryId": 7,
+      "query": "Apa perbedaan sensor analog dan sensor digital?",
+      "intent": "COMPARISON",
+      "expectedRelevantChunkIds": [
+        7,
+        8
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu kamu memahami perbedaan antara sensor analog dan sensor digital berdasarkan materi yang tersedia.\n\nBerikut adalah penjelasan mengenai perbedaan keduanya:\n\n**1. Sensor Analog**\n* **Pengertian & Cara Kerja:** Sensor analog memberikan sinyal kontinu yang merepresentasikan besaran fisik (seperti suhu, cahaya, atau tekanan) dalam bentuk tegangan atau arus [Sumber 1]. \n* **Karakteristik Nilai:** Nilai dari sensor analog dapat berfluktuasi di antara rentang tertentu, misalnya pada rentang 0-5V [Sumber 1].\n* **Contoh:** Sensor suhu, sensor kelembapan, *potentiometer*, sensor kelembapan tanah, sensor suara, dan *proximity sensor* [Sumber 1] [Sumber 2].\n\n**2. Sensor Digital**\n* **Pengertian & Cara Kerja:** Sensor digital memberikan output dalam bentuk sinyal biner (angka 0 dan 1), atau dalam format data serial seperti I2C atau SPI [Sumber 2].\n* **Karakteristik Komponen:** Sensor jenis ini biasanya sudah dilengkapi dengan *Analog-to-Digital Converter* (ADC) di dalamnya [Sumber 2].\n* **Contoh:** *Accelerometer* dan *gyroscope* [Sumber 2].\n\nSemoga penjelasan di atas membantu kamu memahami perbedaan mendasar antara sensor analog dan digital! Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 13,
+              "chunkIndex": 12,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 14,
+              "chunkIndex": 13,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1247
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu kamu memahami perbedaan antara sensor analog dan sensor digital berdasarkan materi yang tersedia.\n\nBerdasarkan jenis output keluarannya, berikut adalah perbedaan utama antara sensor analog dan sensor digital:\n\n1. **Sensor Analog**\n   * **Definisi & Cara Kerja:** Memberikan sinyal kontinyu yang merepresentasikan besaran fisik (seperti suhu, cahaya, atau tekanan) dalam bentuk tegangan atau arus [Sumber 1].\n   * **Karakteristik Nilai:** Nilainya dapat berfluktuasi di antara rentang tertentu, contohnya pada rentang 0-5V [Sumber 1].\n   * **Contoh:** Sensor suhu, kelembapan, potentiometer, sensor kelembapan tanah, sensor suara, dan proximity sensor [Sumber 1].\n\n2. **Sensor Digital**\n   * **Definisi & Cara Kerja:** Memberikan output dalam bentuk sinyal biner (0 dan 1), atau dalam format data serial seperti I2C atau SPI [Sumber 2].\n   * **Karakteristik Komponen:** Sensor digital biasanya sudah dilengkapi dengan *Analog-to-Digital Converter* (ADC) di dalamnya [Sumber 2].\n   * **Contoh:** Accelerometer dan gyroscope [Sumber 2].\n\nJika ada bagian lain yang ingin kamu tanyakan atau diskusikan, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 13,
+              "chunkIndex": 12,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 14,
+              "chunkIndex": 13,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 15,
+              "chunkIndex": 14,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1490
+          }
+        }
+      }
+    },
+    {
+      "queryId": 8,
+      "query": "Apa perbedaan sensor skalar dan sensor vektor?",
+      "intent": "COMPARISON",
+      "expectedRelevantChunkIds": [
+        8,
+        9,
+        10
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerikut adalah penjelasan mengenai perbedaan antara sensor skalar dan sensor vektor berdasarkan materi yang tersedia:\n\n1. **Sensor Skalar**\n   * **Definisi & Cara Kerja:** Sensor skalar adalah sensor yang menghasilkan sinyal atau tegangan keluaran yang sebanding dengan besaran dari kuantitas yang diukur [Sumber 2]. Sensor ini hanya menunjukkan nilai besarnya saja tanpa memperdulikan arah [Sumber 2].\n   * **Contoh:** Sensor suhu, sensor warna, sensor tekanan, dan *strain sensor* [Sumber 2].\n   * **Contoh Kasus:** Pengukuran suhu ruangan menggunakan termometer atau termokopel, di mana sensor mengukur perubahan suhu tanpa memerhatikan arah [Sumber 2].\n\n2. **Sensor Vektor**\n   * **Definisi & Cara Kerja:** Berbeda dengan sensor skalar, sensor vektor menghasilkan informasi yang mencakup besaran (magnitude) sekaligus arah dari suatu kuantitas pada sumbu koordinat tertentu [Sumber 3].\n   * **Contoh Penerapan:**\n     * *Accelerometer (Sensor Akselerasi):* Mengukur komponen percepatan suatu benda terhadap sumbu koordinat x, y, dan z (misalnya memberikan informasi perubahan kecepatan di sepanjang sumbu yang berbeda seperti 2 m/s², 3 m/s², -1 m/s²) [Sumber 3].\n     * *Sensor Medan Magnet:* Mengukur kekuatan dan arah medan magnet pada lokasi tertentu, dengan output yang mencakup besaran dan arah (misalnya 30 μT north) [Sumber 3].\n     * *Gyroscope:* Mengukur laju rotasi di sekitar sumbu yang berbeda dan menyediakan kecepatan sudut sebagai vektor (misalnya 50 derajat per detik di sekitar sumbu-z) [Sumber 3].\n\nJika ada bagian lain yang ingin kamu tanyakan atau didiskusikan terkait materi ini, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 13,
+              "chunkIndex": 12,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 14,
+              "chunkIndex": 13,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1247
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami perbedaan antara sensor skalar dan sensor vektor berdasarkan materi yang tersedia.\n\nBerikut adalah penjelasan mengenai perbedaan keduanya:\n\n**1. Sensor Skalar (Scalar Sensor)**\n* **Definisi:** Sensor yang menghasilkan sinyal keluaran atau tegangan yang proporsional dengan besaran (magnitude) dari kuantitas yang diukur, tanpa memperdulikan arah [Sumber 2].\n* **Karakteristik:** Hanya menunjukkan nilai besarnya saja [Sumber 2].\n* **Contoh Sensor:** Sensor suhu, sensor warna, sensor tekanan, dan *strain sensor* [Sumber 2].\n* **Contoh Penerapan:** \n  * Termometer atau termokopel yang mengukur perubahan suhu ruangan (misalnya menghasilkan nilai 25 derajat Celsius) tanpa memperdulikan orientasi sensor [Sumber 2] [Sumber 3].\n  * Sensor tekanan yang mengukur tekanan fluida dan menghasilkan nilai skalar seperti 101.3 kPa [Sumber 3].\n  * Sensor cahaya yang mengukur intensitas cahaya, misalnya 500 lux [Sumber 3].\n\n**2. Sensor Vektor (Vector Sensor)**\n* **Definisi:** Sensor yang menghasilkan sinyal keluaran atau tegangan yang proporsional dengan besaran (magnitude), arah (direction), dan orientasi dari kuantitas yang diukur [Sumber 3].\n* **Karakteristik:** Menunjukkan informasi gabungan antara besar serta arah atau orientasi [Sumber 3].\n* **Contoh Sensor:** Sensor suara, *image sensor*, sensor kecepatan (*velocity sensor*), dan sensor akselerasi (*acceleration sensor*) [Sumber 3].\n* **Contoh Penerapan:**\n  * Akselerometer yang mengukur komponen akselerasi suatu benda terhadap sumbu koordinat x, y, dan z (misalnya laju perubahan kecepatan along different axes seperti 2 m/s², 3 m/s², dan -1 m/s²) [Sumber 4].\n  * Sensor medan magnet yang mengukur kekuatan dan arah medan magnet pada lokasi tertentu, seperti 30 μT north [Sumber 4].\n  * Gyroscope yang mengukur tingkat rotasi di sekitar sumbu yang berbeda dan menghasilkan kecepatan sudut sebagai vektor, seperti 50 derajat per detik di sekitar sumbu z [Sumber 4].\n\nSemoga penjelasan ini membantumu memahami perbedaan antara sensor skalar dan sensor vektor dengan lebih mudah! Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 9,
+              "chunkIndex": 8,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 13,
+              "chunkIndex": 12,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 7,
+              "chunkId": 14,
+              "chunkIndex": 13,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 2,
+            "selectedChunks": 7,
+            "totalTokens": 1745
+          }
+        }
+      }
+    },
+    {
+      "queryId": 9,
+      "query": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+      "intent": "EXPLANATION",
+      "expectedRelevantChunkIds": [
+        10,
+        11
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu menjelaskan materi pembelajaran Anda.\n\nBerikut adalah penjelasan mengenai cara kerja sensor suhu dan kelembapan berdasarkan materi yang tersedia:\n\n1. **Prinsip Kerja Utama:**\n   * **Sensor Suhu:** Bekerja dengan mendeteksi perubahan resistansi menggunakan komponen seperti termistor *Negative Temperature Coefficient* (NTC) atau *Positive Temperature Coefficient* (PTC) [Sumber 4].\n   * **Sensor Kelembapan:** Bekerja dengan mendeteksi perubahan kapasitansi [Sumber 4].\n\n2. **Penggabungan dan Output:**\n   * Beberapa perangkat, seperti sensor DHT11, menggabungkan kedua fungsi pengindraan suhu dan kelembapan tersebut menjadi satu [Sumber 4].\n   * Secara umum, sensor suhu dan kelembapan ini memberikan *output* digital ke mikrokontroler melalui protokol serial [Sumber 5].\n\nSebagai tambahan dari pengetahuan umum, sensor ini biasanya mengubah perubahan fisik tersebut menjadi sinyal listrik agar dapat diolah lebih lanjut oleh sistem pemroses data atau mikrokontroler. \n\nJika ada hal lain dari materi ini yang ingin Anda diskusikan atau tanyakan, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1229
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, berikut adalah penjelasan mengenai cara kerja sensor suhu dan kelembapan:\n\nSecara umum, sensor bekerja sebagai \"indera\" dalam sistem IoT untuk mengumpulkan data dari lingkungan fisik, seperti suhu dan kelembapan, dengan cara merasakan perubahan fisik atau kimia yang kemudian diubah menjadi sinyal listrik [Sumber 1] [Sumber 3]. \n\nSecara lebih rinci, cara kerja sensor suhu dan kelembapan adalah sebagai berikut:\n* **Pengukuran Suhu:** Sensor suhu bekerja dengan mendeteksi perubahan resistansi menggunakan *thermistor* (NTC/PTC) [Sumber 5].\n* **Pengukuran Kelembapan:** Sensor kelembapan bekerja dengan mendeteksi perubahan kapasitansi [Sumber 5].\n* **Contoh Perangkat:** Sensor seperti DHT11 menggabungkan kedua kemampuan ini (suhu dan kelembapan) dalam satu perangkat, di mana sensor jenis ini umumnya memberikan output digital ke mikrokontroler melalui protokol serial [Sumber 5] [Sumber 6].\n\nSelain itu, berdasarkan jenis keluarannya, sensor suhu dan kelembapan dapat diklasifikasikan sebagai sensor analog yang memberikan sinyal kontinyu (seperti tegangan atau arus) [Sumber 3], serta termasuk dalam tipe data skalar yang mengukur besaran nilai tanpa memperdulikan arah [Sumber 4] [Sumber 5].\n\nSemoga penjelasan ini membantu Anda memahami cara kerja sensor suhu dan kelembapan! Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 6,
+              "chunkIndex": 5,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 8,
+              "chunkIndex": 7,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1478
+          }
+        }
+      }
+    },
+    {
+      "queryId": 10,
+      "query": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+      "intent": "EXAMPLES",
+      "expectedRelevantChunkIds": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini.\n\nBerdasarkan materi yang tersedia, berikut adalah beberapa contoh sensor yang umum digunakan dalam aplikasi IoT beserta penjelasan singkatnya:\n\n1. **Sensor Suhu dan Kelembapan**\n   * Sensor suhu bekerja dengan mendeteksi perubahan resistansi (seperti menggunakan NTC/PTC thermistor) [Sumber 2]. Salah satu contohnya adalah thermistor, yang memiliki hubungan resistansi dan suhu yang bersifat eksponensial (non-linear) [Sumber 4].\n   * Sensor kelembapan bekerja dengan mendeteksi perubahan kapasitansi [Sumber 2].\n   * Terdapat juga sensor seperti DHT11 yang menggabungkan sensor suhu dan kelembapan sekaligus [Sumber 2].\n\n2. **Proximity Sensor (Sensor Jarak/Kedekatan)** [Sumber 1]\n   * Digunakan untuk mendeteksi keberadaan objek di sekitar sensor tanpa kontak fisik.\n\n3. **Sensor Kelembapan Tanah** [Sumber 1]\n   * Digunakan untuk mengukur kadar air di dalam tanah.\n\n4. **Sensor Suara (Mikrofon)**\n   * Berfungsi mengubah gelombang suara menjadi sinyal elektrik [Sumber 3]. Dalam IoT, sensor ini dapat dimanfaatkan untuk aplikasi pengenalan suara atau pemantauan kebisingan lingkungan [Sumber 3].\n\n5. **Acceleration Sensor (Accelerometer)**\n   * Digunakan untuk mengukur komponen percepatan suatu objek terhadap sumbu koordinat x, y, dan z [Sumber 2].\n\n6. **Magnetic Field Sensor (Sensor Medan Magnet)**\n   * Berfungsi untuk mengukur kekuatan dan arah medan magnet pada lokasi tertentu [Sumber 2].\n\n7. **Gyroscope (Giroskop)**\n   * Mengukur tingkat rotasi di sekitar sumbu yang berbeda untuk menghasilkan kecepatan sudut [Sumber 2].\n\n8. **Sensor Tekanan**\n   * Digunakan untuk mengukur tekanan udara atau cairan dalam berbagai aplikasi seperti pemantauan cuaca, otomasi industri, dan perangkat kesehatan [Sumber 3].\n\n9. **Sensor Gas**\n   * Menggunakan material seperti timah dioksida ($\\text{SnO}_2$) yang resistansinya berubah saat terpapar gas tertentu [Sumber 3]. Contoh umumnya adalah sensor dari *MQ-series* [Sumber 3].\n\n10. **Sensor Getaran**\n    * Digunakan untuk mendeteksi getaran atau perubahan dalam gerakan, yang sangat penting dalam pemeliharaan prediktif mesin [Sumber 3].\n\n11. **Potentiometer** [Sumber 1]\n    * Perangkat elektrik yang dapat berfungsi sebagai sensor posisi atau sudut.\n\nJika ada bagian materi lain yang ingin Anda pelajari atau tanyakan lebih lanjut, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 12,
+              "chunkIndex": 11,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 18,
+              "chunkIndex": 17,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1232
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI yang siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan dokumen referensi yang tersedia, berikut adalah beberapa contoh sensor yang umum digunakan dalam aplikasi IoT beserta penjelasannya:\n\n1. **Sensor Suhu dan Kelembapan**\n   * **Sensor Suhu:** Berfungsi untuk mendeteksi perubahan suhu [Sumber 3]. Contohnya adalah thermistor yang memiliki hubungan resistansi dan suhu yang bersifat eksponensial (non-linear) [Sumber 6].\n   * **Sensor Kelembapan:** Berfungsi mendeteksi kelembapan melalui perubahan kapasitansi [Sumber 3]. \n   * Terdapat juga sensor seperti **DHT11** yang menggabungkan sensor suhu dan kelembapan sekaligus [Sumber 2] [Sumber 3].\n\n2. **Proximity Sensor & Sensor Gerak**\n   * **Sensor Gerak:** Berguna untuk mengukur perubahan radiasi inframerah pasif (PIR) yang dipancarkan oleh objek hangat (seperti tubuh manusia) guna mendeteksi kehadiran secara efisien [Sumber 3].\n\n3. **Sensor Cahaya**\n   * Mampu mendeteksi tingkat pencahayaan di lingkungan sekitar, yang penting untuk aplikasi seperti sistem pencahayaan pintar untuk mengoptimalkan energi [Sumber 3].\n\n4. **Sensor Tekanan**\n   * Digunakan untuk mengukur tekanan udara atau cairan dalam pemantauan cuaca, otomasi industri, dan perangkat kesehatan [Sumber 3] [Sumber 4].\n\n5. **Sensor Gas**\n   * Menggunakan material seperti $\\text{SnO}_2$ (timah dioksida) yang resistansinya berubah saat terpapar gas tertentu (contoh umumnya adalah sensor **MQ-series**) [Sumber 4].\n\n6. **Sensor Suara**\n   * Berfungsi seperti mikrofon untuk mengubah gelombang suara menjadi sinyal elektrik, yang dapat digunakan untuk pengenalan suara atau pemantauan kebisingan lingkungan [Sumber 4].\n\n7. **Sensor Getaran**\n   * Digunakan untuk mendeteksi getaran atau perubahan gerakan, seperti pada sensor piezoelektrik, yang penting dalam pemeliharaan prediktif mesin untuk mendeteksi keausan atau kerusakan awal [Sumber 5].\n\n8. **Sensor pH**\n   * Mampu mengukur tingkat keasaman atau kebasaan suatu larutan menggunakan elektroda kaca sensitif ion $\\text{H}^+$ dan elektroda referensi, yang krusial untuk industri makanan, minuman, pertanian, dan pengolahan air [Sumber 5].\n\n9. **Accelerometer (Sensor Akselerasi) & Gyroscope**\n   * **Accelerometer:** Mengukur komponen percepatan suatu benda terhadap sumbu koordinat x, y, dan z sebagai besaran vektor [Sumber 2].\n   * **Gyroscope:** Mengukur laju rotasi di sekitar sumbu yang berbeda untuk memberikan kecepatan sudut [Sumber 2].\n\n10. **Magnetic Field Sensor (Sensor Medan Magnet)**\n    * Mengukur kekuatan dan arah medan magnet pada lokasi tertentu dengan output berupa magnitudo dan arah [Sumber 2].\n\n11. **Potentiometer**\n    * Merupakan salah satu contoh sensor atau komponen analog yang masuk dalam kategori sensor berdasarkan jenis output keluarannya [Sumber 1].\n\nJika Anda ingin memperdalam materi tertentu atau membuat kuis latihan seputar sensor IoT ini, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 10,
+              "chunkIndex": 9,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 11,
+              "chunkIndex": 10,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 12,
+              "chunkIndex": 11,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 13,
+              "chunkIndex": 12,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 18,
+              "chunkIndex": 17,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 7,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 2,
+            "selectedChunks": 7,
+            "totalTokens": 1731
+          }
+        }
+      }
+    },
+    {
+      "queryId": 11,
+      "query": "Apa yang dimaksud dengan sensitivitas sensor?",
+      "intent": "DEFINITION",
+      "expectedRelevantChunkIds": [
+        15,
+        16
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini.\n\nBerdasarkan materi yang tersedia, **sensitivitas sensor** adalah kemampuan sensor untuk mendeteksi perubahan terkecil pada besaran fisik yang diukur (input) dan mengubahnya menjadi perubahan yang proporsional pada sinyal keluaran (output) [Sumber 1]. \n\nSecara sederhana, sensitivitas menunjukkan seberapa besar respons output sensor terhadap perubahan inputnya [Sumber 1]. Selain itu, sensitivitas juga dapat dilihat sebagai kemiringan (*slope*) dari kurva karakteristik sensor tersebut [Sumber 1].\n\nJika ada bagian lain yang ingin Anda tanyakan atau diskusikan, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 15,
+              "chunkIndex": 14,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 3,
+            "adjacentChunks": 0,
+            "selectedChunks": 3,
+            "totalTokens": 743
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, **sensitivitas sensor** adalah kemampuan sensor untuk mendeteksi perubahan terkecil pada besaran fisik yang diukur (sebagai input) dan mengubahnya menjadi perubahan yang proporsional pada sinyal keluaran (output) [Sumber 2]. Secara sederhana, sensitivitas menunjukkan seberapa besar respons output sensor terhadap perubahan pada inputnya [Sumber 2] [Sumber 3].\n\nBerikut adalah beberapa poin penting mengenai sensitivitas sensor:\n\n1. **Kemiringan Kurva Karakteristik:** \n   Sensitivitas juga dapat dilihat sebagai kemiringan (*slope*) dari kurva karakteristik antara input dan output sensor [Sumber 2] [Sumber 3]. \n   * Jika kurva tersebut linier (berupa garis lurus), maka sensitivitasnya akan konstan di seluruh rentang pengukuran [Sumber 3].\n   * Jika kurvanya non-linier, maka sensitivitasnya akan bervariasi tergantung pada nilai inputnya [Sumber 3].\n\n2. **Pentingnya Sensitivitas:**\n   * Sensitivitas yang tepat dan linier merupakan faktor yang sangat penting untuk mencapai tingkat akurasi yang tinggi [Sumber 3].\n   * Sensitivitas yang tinggi berarti sensor dapat memberikan respons yang signifikan meskipun input yang diterima sangat kecil, sehingga bermanfaat untuk mengukur besaran yang memiliki variasi halus [Sumber 3].\n   * Namun, sensitivitas yang terlalu tinggi juga memiliki kekurangan, yaitu dapat membuat sensor lebih rentan terhadap *noise* (gangguan) serta mempersempit rentang pengukurannya [Sumber 3].\n\nJika ada bagian lain dari materi yang ingin Anda tanyakan atau diskusikan lebih lanjut, silakan beri tahu saya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 14,
+              "chunkIndex": 13,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 15,
+              "chunkIndex": 14,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 16,
+              "chunkIndex": 15,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 3,
+            "adjacentChunks": 2,
+            "selectedChunks": 5,
+            "totalTokens": 1237
+          }
+        }
+      }
+    },
+    {
+      "queryId": 12,
+      "query": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+      "intent": "EXPLANATION",
+      "expectedRelevantChunkIds": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran ini dengan lebih mudah. \n\nBerikut adalah penjelasan mengenai penyebab non-linearitas pada sensor beserta cara mengatasinya berdasarkan materi yang tersedia:\n\n### 1. Penyebab Non-Linearitas pada Sensor\nNon-linearitas pada sensor terjadi ketika hubungan antara input (besaran fisik yang diukur) dan output (sinyal listrik yang dihasilkan) bukanlah garis lurus yang sempurna [Sumber 1]. Hal ini berarti sensitivitas sensor tidak konstan di seluruh rentang pengukurannya [Sumber 1]. \n\nBeberapa penyebab atau karakteristik non-linearitas berdasarkan jenis sensornya meliputi:\n* **Sensor Suhu:** \n  * *Thermistor:* Hubungan antara resistansi dan suhu bersifat eksponensial, bukan linear [Sumber 2].\n  * *Termokopel (Thermocouple):* Memiliki kurva respons dengan non-linearitas yang signifikan pada rentang yang lebih luas, terutama pada suhu ekstrim [Sumber 3].\n* **Sensor Cahaya dan Optik (Fotodioda):** Respons terhadap intensitas cahaya cenderung logaritmik, di mana sensitivitasnya tinggi pada cahaya redup dan menurun saat cahaya semakin terang [Sumber 3].\n* **Sensor Gas dan Kimia (Sensor Gas Oksida Logam / MOS):** Respons resistansinya terhadap konsentrasi gas bersifat non-linear dan dipengaruhi oleh faktor lain seperti suhu dan kelembaban [Sumber 4].\n* **Sensor Tekanan dan Regangan (Strain - Piezoresistif):** Non-linearitas melekat pada desainnya karena deformasi *non-uniform* pada elemen sensor saat tekanan meningkat [Sumber 4].\n\nAkibat dari non-linearitas ini, akurasi sensor akan menurun terutama di ujung-ujung rentang pengukuran, sehingga membuat proses kalibrasi menjadi lebih rumit [Sumber 1].\n\n---\n\n### 2. Cara Mengatasi Non-Linearitas\nUntuk mengatasi masalah non-linearitas, produsen atau pengguna dapat menggunakan teknik linierisasi [Sumber 1]. Dalam lingkungan IoT, non-linearitas ini biasanya diatasi melalui pemrosesan data secara *software* karena menawarkan fleksibilitas dan biaya yang lebih rendah dibandingkan sirkuit *hardware* [Sumber 4] [Sumber 5]. \n\nTeknik penanganan yang umum digunakan meliputi:\n1. **Teknik Hardware:** Menambahkan sirkuit kompensasi [Sumber 1].\n2. **Teknik Software:** Menggunakan algoritma atau kurva kalibrasi yang kompleks untuk mengubah pembacaan non-linear menjadi nilai yang akurat [Sumber 1], yang meliputi:\n   * **Look-up Table (Tabel Pencarian):** Nilai sensor dikalibrasi di berbagai titik dan disimpan dalam tabel. Saat sensor memberikan output, perangkat IoT akan mencari nilai terdekat di dalam tabel untuk menentukan pembacaan yang benar [Sumber 5].\n   * **Persamaan Polinomial:** Digunakan untuk membuat model matematis dari kurva non-linear, yang kemudian dipakai untuk mengonversi data sensor menjadi nilai yang linear dan akurat [Sumber 5].\n   * **Machine Learning:** Pada sistem IoT yang lebih kompleks, model *machine learning* dapat dilatih untuk mengoreksi non-linearitas secara adaptif, bahkan dengan adanya variabel lingkungan lain seperti suhu atau kelembaban [Sumber 5].\n\nSemoga penjelasan ini membantu Anda memahami konsep non-linearitas pada sensor dengan lebih baik! Jika ada hal lain yang ingin ditanyakan, silakan sampaikan ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 17,
+              "chunkIndex": 16,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 18,
+              "chunkIndex": 17,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 19,
+              "chunkIndex": 18,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 20,
+              "chunkIndex": 19,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1225
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini. \n\nBerikut adalah penjelasan mengenai penyebab non-linearitas pada sensor beserta cara mengatasinya berdasarkan materi yang tersedia:\n\n### 1. Penyebab Non-Linearitas pada Sensor\nNon-linearitas pada sensor terjadi ketika hubungan antara input (besaran fisik yang diukur) dan output (sinyal listrik yang dihasilkan) bukanlah garis lurus yang sempurna, sehingga sensitivitas sensor tidak konstan di seluruh rentang pengukuran [Sumber 1]. Hal ini menyebabkan deviasi atau penyimpangan dari hubungan linear ideal [Sumber 1] [Sumber 2].\n\nBeberapa karakteristik atau desain fisik dari berbagai jenis sensor yang menyebabkan non-linearitas meliputi:\n* **Sensor Suhu (Thermistor & Termokopel):** Pada thermistor, hubungan antara resistansi dan suhu bersifat eksponensial, bukan linear [Sumber 2]. Sementara itu, termokopel memiliki kurva respons dengan non-linearitas yang signifikan pada rentang pengukuran yang lebih luas, terutama pada suhu ekstrim [Sumber 3].\n* **Sensor Cahaya dan Optik (Fotodioda):** Respons fotodioda terhadap intensitas cahaya cenderung logaritmik, di mana sensitivitasnya tinggi pada cahaya redup dan menurun saat cahaya semakin terang [Sumber 3].\n* **Sensor Gas dan Kimia (Sensor Gas Oksida Logam / MOS):** Respons resistansi sensor MOS terhadap konsentrasi gas bersifat non-linear dan dipengaruhi oleh faktor lingkungan lain seperti suhu dan kelembaban [Sumber 4].\n* **Sensor Tekanan dan Regangan (Piezoresistif):** Beberapa sensor jenis ini menunjukkan non-linearitas yang melekat pada desainnya karena deformasi non-uniform pada elemen sensor saat tekanan meningkat [Sumber 4].\n\n### 2. Cara Mengatasi Non-Linearitas\nUntuk mengatasi masalah non-linearitas dan membuat pembacaan sensor menjadi akurat, terdapat teknik linierisasi yang dapat dilakukan secara *hardware* (menambahkan sirkuit kompensasi) maupun secara *software* (menggunakan algoritma atau kurva kalibrasi) [Sumber 1]. \n\nKhusus di lingkungan IoT, non-linearitas umumnya diatasi melalui pemrosesan data secara *software* karena menawarkan fleksibilitas yang lebih tinggi dan biaya yang lebih rendah [Sumber 4] [Sumber 5]. Teknik pemrosesan data tersebut meliputi:\n1. **Look-up Table (Tabel Pencarian):** Nilai sensor dikalibrasi di berbagai titik dan disimpan dalam tabel. Saat sensor memberikan output, perangkat IoT akan mencari nilai terdekat di dalam tabel untuk menentukan pembacaan yang benar [Sumber 5].\n2. **Persamaan Polinomial:** Digunakan untuk membuat model matematis dari kurva non-linear, yang kemudian dipakai untuk mengonversi data sensor menjadi nilai yang linear dan akurat [Sumber 5].\n3. **Machine Learning:** Pada sistem IoT yang lebih kompleks, model *machine learning* dapat dilatih untuk mengoreksi non-linearitas secara adaptif, bahkan dengan adanya variabel lingkungan lain seperti suhu atau kelembaban [Sumber 5].\n\nSemoga penjelasan ini membantu Anda memahami konsep non-linearitas pada sensor dengan lebih baik! Jika ada hal lain yang ingin ditanyakan, silakan sampaikan ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 17,
+              "chunkIndex": 16,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 18,
+              "chunkIndex": 17,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 19,
+              "chunkIndex": 18,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 20,
+              "chunkIndex": 19,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1475
+          }
+        }
+      }
+    },
+    {
+      "queryId": 13,
+      "query": "Apa fungsi aktuator dalam ekosistem IoT?",
+      "intent": "FUNCTION",
+      "expectedRelevantChunkIds": [
+        2,
+        22
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerikut adalah penjelasan mengenai fungsi aktuator dalam ekosistem IoT berdasarkan materi yang tersedia:\n\nDalam ekosistem IoT, aktuator sering dianalogikan sebagai \"otot\" atau \"tangan\" dari sistem [Sumber 1] [Sumber 4]. Fungsi utama dari aktuator meliputi:\n\n1. **Pelaksana Aksi Fisik:** Aktuator merupakan perangkat yang menerima perintah dan melakukan tindakan atau aksi fisik nyata berdasarkan data yang telah dikumpulkan [Sumber 1] [Sumber 4]. Perangkat ini juga berfungsi mengubah sinyal listrik menjadi gerakan atau aksi fisik [Sumber 3]. Contoh tindakan fisik yang dilakukan meliputi menyalakan lampu, membuka katup air, menggerakkan motor [Sumber 1], atau menyalakan AC untuk mendinginkan ruangan [Sumber 4].\n2. **Memungkinkan Otomatisasi:** Aktuator berperan penting dalam mewujudkan otomatisasi dalam sistem IoT. Mereka menerima perintah dari mikrokontroler atau *cloud* (yang memproses data dari sensor) untuk menjalankan tugas tertentu secara otomatis tanpa memerlukan campur tangan manusia [Sumber 4].\n\nSemoga penjelasan ini membantu Anda memahami peran aktuator dalam IoT dengan lebih mudah! Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 0,
+            "selectedChunks": 4,
+            "totalTokens": 979
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nDalam ekosistem Internet of Things (IoT), aktuator memiliki fungsi dan peran yang sangat penting. Berikut adalah penjelasan mengenai fungsi aktuator berdasarkan materi yang tersedia:\n\n1. **Sebagai \"Otot\" atau \"Tangan\" Sistem IoT**\n   Aktuator berfungsi sebagai perangkat yang menerima perintah dan melakukan tindakan fisik secara nyata berdasarkan data yang dikumpulkan oleh sensor [Sumber 1] [Sumber 4]. Perangkat ini bertugas untuk mengubah sinyal listrik menjadi gerakan atau aksi fisik [Sumber 3]. Contoh tindakan fisiknya meliputi menyalakan lampu, membuka katup air, menggerakkan motor [Sumber 1], atau menyalakan AC untuk mendinginkan ruangan [Sumber 4].\n\n2. **Memungkinkan Terjadinya Otomatisasi**\n   Peran lain dari aktuator adalah mendukung proses otomatisasi di dalam sistem IoT [Sumber 4]. Aktuator menerima perintah dari mikrokontroler atau *cloud* (yang telah memproses data dari sensor) untuk melakukan tugas-tugas tertentu secara otomatis tanpa memerlukan campur tangan manusia secara langsung [Sumber 4].\n\nDemikian penjelasan mengenai fungsi aktuator dalam ekosistem IoT. Jika ada hal lain yang ingin Anda tanyakan atau diskusikan, silakan sampaikan ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 23,
+              "chunkIndex": 22,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 4,
+            "adjacentChunks": 1,
+            "selectedChunks": 5,
+            "totalTokens": 1228
+          }
+        }
+      }
+    },
+    {
+      "queryId": 14,
+      "query": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+      "intent": "COMPONENTS",
+      "expectedRelevantChunkIds": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerdasarkan materi yang tersedia, aktuator dalam sistem IoT berfungsi sebagai \"otot\" atau \"tangan\" yang menerima perintah dan melakukan tindakan fisik atau aksi nyata dengan mengubah sinyal listrik menjadi gerakan atau aksi fisik [Sumber 2] [Sumber 4] [Sumber 5]. \n\nBerdasarkan dokumen yang ada, jenis aktuator yang disebutkan adalah:\n* **Aktuator Hidrolik:** Memanfaatkan tekanan fluida untuk menggerakkan perangkat, yang sering digunakan dalam aplikasi yang memerlukan daya besar seperti sistem hidrolik pada alat berat, sistem penggerak kendaraan, atau sistem kontrol pintu otomatis [Sumber 5].\n\n**Keterbatasan Informasi:**\nMateri yang tersedia saat ini hanya menyebutkan dan menjelaskan jenis aktuator hidrolik secara spesifik. Informasi mengenai jenis aktuator lainnya (seperti pneumatik atau elektrik) tidak ditemukan di dalam dokumen referensi yang tersedia. \n\nJika ada hal lain yang ingin ditanyakan seputar materi ini, silakan tanyakan ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1210
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran.\n\nBerdasarkan materi yang tersedia, aktuator dalam sistem IoT bertindak sebagai \"otot\" atau \"tangan\" dari sistem yang berfungsi untuk mengubah sinyal listrik menjadi gerakan atau aksi fisik berdasarkan perintah IoT [Sumber 2] [Sumber 4] [Sumber 5]. \n\nBerikut adalah jenis-jenis aktuator yang digunakan dalam IoT beserta penjelasannya:\n\n1. **Aktuator Hidrolik**\n   * **Cara kerja:** Memanfaatkan tekanan fluida untuk menggerakkan perangkat [Sumber 5].\n   * **Karakteristik:** Mampu menghasilkan daya yang tinggi dengan respons yang cepat [Sumber 6].\n   * **Penggunaan:** Sering digunakan dalam aplikasi yang memerlukan daya besar, seperti sistem hidrolik pada alat berat, sistem penggerak kendaraan, sistem kontrol pintu otomatis, atau dalam industri manufaktur yang memerlukan gerakan kuat dan akurat [Sumber 5] [Sumber 6].\n\n2. **Aktuator Pneumatik**\n   * **Cara kerja:** Beroperasi dengan memanfaatkan tekanan udara untuk menghasilkan gerakan [Sumber 6].\n   * **Karakteristik:** Sangat andal dan memiliki kecepatan respons yang tinggi [Sumber 6].\n   * **Penggunaan:** Cocok untuk aplikasi di lingkungan industri seperti mesin pengemasan, sistem pengangkut (konveyor), sistem kontrol industri, dan mesin-mesin pneumatik yang menggunakan piston [Sumber 6].\n\n3. **Aktuator Elektrik**\n   * **Cara kerja:** Menggunakan energi listrik untuk mengontrol aliran listrik atau air [Sumber 6].\n   * **Contoh:** Relai dan katup listrik [Sumber 6].\n   * **Penggunaan:** Memungkinkan kendali jarak jauh pada sistem aliran listrik dan air dalam aplikasi seperti kontrol sistem HVAC (penghangat, ventilasi, dan pendingin udara) serta sistem irigasi otomatis [Sumber 6].\n\n4. **Aktuator Thermal / Magnetik**\n   * **Cara kerja:** Berdasarkan informasi yang tersedia dalam dokumen, jenis ini disebutkan menggunakan panas atau magnet (thermal/magnetik) [Sumber 6]. *Catatan: Rincian lebih mendalam mengenai cara kerja dan contoh spesifik untuk jenis thermal/magnetik ini tidak dijelaskan lebih lanjut dalam teks dokumen [Sumber 6].*\n\nJika ada hal lain dari materi ini yang ingin Anda tanyakan atau diskusikan lebih lanjut, silakan beri tahu ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 1,
+              "chunkIndex": 0,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 2,
+              "chunkIndex": 1,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 7,
+              "chunkIndex": 6,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 21,
+              "chunkIndex": 20,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 22,
+              "chunkIndex": 21,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 6,
+              "chunkId": 23,
+              "chunkIndex": 22,
+              "sourceRole": "ADJACENT",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 1,
+            "selectedChunks": 6,
+            "totalTokens": 1459
+          }
+        }
+      }
+    },
+    {
+      "queryId": 15,
+      "query": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+      "intent": "COMPARISON",
+      "expectedRelevantChunkIds": [
+        31,
+        32
+      ],
+      "scenarios": {
+        "A_WITHOUT_EXPANSION": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini. \n\nBerikut adalah penjelasan mengenai perbedaan antara *Machine to Machine* (M2M), *Cyber-Physical System* (CPS), and *Web of Things* (WoT) berdasarkan materi yang tersedia:\n\n1. **Machine to Machine (M2M)**\n   * **Definisi:** Merupakan teknologi dasar IoT berupa komunikasi atau jaringan antar dua atau lebih perangkat fisik (mesin) secara langsung untuk pemantauan, pengendalian jarak jauh, dan pertukaran data tanpa memerlukan campur tangan manusia [Sumber 3] [Sumber 4] [Sumber 5]. \n   * **Protokol:** Dapat menggunakan protokol komunikasi untuk jaringan area lokal seperti Zigbee, Bluetooth, M-bus nirkabel, dan lainnya [Sumber 4].\n\n2. **Cyber-Physical System (CPS)**\n   * **Definisi:** Merupakan sistem di mana komponen komputasi (seperti komputer dan jaringan yang tertanam) terintegrasi secara erat dengan proses fisik [Sumber 4] [Sumber 5]. \n   * **Cara Kerja:** Sistem komputer dan jaringan ini memantau serta mengendalikan proses fisik melalui *loop* (lingkar) umpan balik, di mana proses fisik dapat memengaruhi komputasi dan sebaliknya [Sumber 4].\n\n3. **Web of Things (WoT)**\n   * **Definisi:** Merupakan salah satu aplikasi dari IoT yang menggunakan *web* untuk menghubungkan perangkat fisik [Sumber 4] [Sumber 5].\n   * **Pendekatan:** Istilah ini juga digunakan untuk menggambarkan pendekatan, gaya arsitektur perangkat lunak, dan pola pemrograman yang memungkinkan objek di dunia nyata dapat menjadi bagian dari *World Wide Web* (WWW) [Sumber 4].\n\nSemoga penjelasan di atas membantu Anda memahami perbedaan dari ketiga teknologi tersebut dengan lebih mudah! Jika ada bagian lain yang ingin ditanyakan, silakan beri tahu saya ya.",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 32,
+              "chunkIndex": 31,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1055
+          }
+        },
+        "B_EXPANSION_1": {
+          "status": "COMPLETED",
+          "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran hari ini. \n\nBerdasarkan dokumen yang tersedia, berikut adalah penjelasan mengenai perbedaan antara *Machine to Machine* (M2M), *Cyber-Physical System* (CPS), dan *Web of Things* (WoT) sebagai bagian dari teknologi dasar IoT [Sumber 4]:\n\n1. **Machine to Machine (M2M)**\n   * **Definisi:** Merupakan jaringan antar mesin untuk pemantauan, pengendalian jarak jauh, serta pertukaran data [Sumber 3]. \n   * **Karakteristik:** Terjadi komunikasi secara langsung antara 2 atau lebih perangkat fisik (mesin) tanpa adanya campur tangan manusia [Sumber 4] [Sumber 5]. Protokol komunikasi yang digunakan untuk jaringan area lokal dapat berupa Zigbee, Bluetooth, M-bus nirkabel, dan lain-lain [Sumber 3].\n\n2. **Cyber-Physical System (CPS)**\n   * **Definisi & Karakteristik:** Merupakan sistem di mana komponen komputasi (seperti komputer dan jaringan yang tertanam) terintegrasi dengan erat bersama proses fisik [Sumber 4] [Sumber 5]. Komputer dan jaringan ini memantau serta mengendalikan proses fisik melalui *loop* umpan balik, di mana proses fisik dapat mempengaruhi komputasi, dan sebaliknya [Sumber 4].\n\n3. **Web of Things (WoT)**\n   * **Definisi & Karakteristik:** Merupakan istilah yang digunakan untuk menggambarkan pendekatan, gaya arsitektur perangkat lunak, dan pola pemrograman yang memungkinkan objek dunia nyata untuk menjadi bagian dari *World Wide Web* (WWW) [Sumber 4]. Secara sederhana, WoT adalah aplikasi dari IoT yang menggunakan web untuk menghubungkan perangkat fisik [Sumber 4] [Sumber 5].\n\nJika ada bagian lain yang ingin Anda diskusikan atau tanyakan terkait materi ini, silakan beri tahu saya ya!",
+          "error": null,
+          "sources": [
+            {
+              "sourceNumber": 1,
+              "chunkId": 4,
+              "chunkIndex": 3,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 2,
+              "chunkId": 28,
+              "chunkIndex": 27,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 3,
+              "chunkId": 30,
+              "chunkIndex": 29,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 4,
+              "chunkId": 31,
+              "chunkIndex": 30,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            },
+            {
+              "sourceNumber": 5,
+              "chunkId": 32,
+              "chunkIndex": 31,
+              "sourceRole": "PRIMARY",
+              "documentName": "test-material.pdf"
+            }
+          ],
+          "metrics": {
+            "primaryChunks": 5,
+            "adjacentChunks": 0,
+            "selectedChunks": 5,
+            "totalTokens": 1055
+          }
+        }
+      }
+    }
+  ]
+}

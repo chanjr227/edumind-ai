@@ -1,0 +1,953 @@
+{
+  "configuration": {
+    "evaluationUserId": 1,
+    "model": "gemini-3.5-flash-lite",
+    "semanticTopK": 20,
+    "finalTopK": 5,
+    "tokenBudget": 3000,
+    "expansionLimit": 1,
+    "similarityThreshold": 0.65
+  },
+  "metrics": {
+    "totalQuestions": 15,
+    "completed": 8,
+    "failed": 7,
+    "faithfulness": 1,
+    "answerRelevance": 1,
+    "completeness": 0.96875,
+    "citationAccuracy": 1,
+    "overallScore": 0.99375
+  },
+  "results": [
+    {
+      "id": 1,
+      "question": "Apa yang dimaksud dengan Internet of Things?",
+      "intent": "DEFINITION",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, berikut adalah penjelasan mengenai **Internet of Things (IoT)**:\n\n**Definisi Internet of Things (IoT)**\nIoT adalah sebuah konsep di mana berbagai perangkat—seperti sensor, aktuator, perangkat elektronik, dan objek lainnya—terhubung dan saling berkomunikasi serta bertukar data melalui jaringan internet [Sumber 1]. Dengan adanya IoT, pengguna dapat terhubung untuk melakukan berbagai aktivitas, mulai dari pencarian informasi hingga pengolahan data, secara otomatis tanpa perlu campur tangan manusia [Sumber 1].\n\n**Tujuan dan Manfaat IoT**\nSecara umum, alasan diterapkannya IoT antara lain karena keinginan kita untuk:\n* Menerima lebih banyak data [Sumber 1].\n* Mengontrol sesuatu [Sumber 1] [Sumber 2].\n* Mengotomatisasi proses [Sumber 1].\n* Membuat segalanya menjadi lebih cepat [Sumber 1].\n* Menganalisis data secara cerdas dan mudah [Sumber 1] [Sumber 2].\n\n**Elemen Inti Sistem IoT**\nSebuah sistem IoT bekerja melalui empat elemen inti yang saling terhubung, yaitu:\n1. **Sensor dan Aktuator:** Sensor berfungsi sebagai \"indera\" sistem untuk mengumpulkan data dari lingkungan (seperti suhu, kelembapan, tekanan, cahaya, atau gerakan), sedangkan aktuator berfungsi sebagai \"otot\" yang menerima perintah untuk melakukan tindakan fisik nyata berdasarkan data tersebut [Sumber 2].\n2. **Konektivitas:** Jaringan yang dibutuhkan untuk mengirimkan data yang telah dikumpulkan oleh sensor ke tempat di mana data tersebut bisa diproses [Sumber 2].\n3. **Pemrosesan Data** [Sumber 1] [Sumber 2].\n4. **Antarmuka Pengguna** (seperti platform IoT berupa website dan aplikasi) [Sumber 1] [Sumber 2].\n\nApakah ada bagian dari materi IoT ini yang ingin Anda diskusikan lebih lanjut, atau Anda ingin mencoba latihan soal/kuis tentang topik ini?",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 1,
+          "chunkIndex": 0,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 2,
+          "chunkIndex": 1,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 28,
+          "chunkIndex": 27,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 30,
+          "chunkIndex": 29,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 13,
+        "primaryChunks": 3,
+        "adjacentChunks": 1,
+        "selectedChunks": 4,
+        "totalTokens": 958,
+        "intent": "DEFINITION"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual yang disajikan dalam jawaban didukung sepenuhnya oleh konteks dokumen yang diberikan.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban sangat relevan dan langsung menjawab pertanyaan mengenai definisi dan konsep dasar Internet of Things.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup seluruh poin penting yang diharapkan, yaitu pengertian IoT, koneksi perangkat/objek fisik melalui jaringan, serta kemampuan pengumpulan dan pertukaran data.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi yang digunakan valid, merujuk pada nomor sumber yang tersedia, dan mendukung klaim faktual yang ditempelinya.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "usedSources": [
+            1,
+            2
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat akurat, relevan, lengkap sesuai dengan poin penting yang diharapkan, serta memiliki tingkat keandalan sitasi yang sempurna berdasarkan dokumen referensi yang diberikan."
+      }
+    },
+    {
+      "id": 2,
+      "question": "Apa saja empat elemen inti yang membentuk sistem IoT?",
+      "intent": "COMPONENTS",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran dengan lebih mudah.\n\nBerdasarkan materi yang tersedia, sistem IoT bekerja melalui empat elemen inti yang saling terhubung, yaitu:\n\n1. **Sensor dan Aktuator**\n   Sensor berfungsi sebagai \"indera\" sistem IoT untuk mengumpulkan data dari lingkungan (seperti suhu, kelembapan, tekanan, cahaya, atau gerakan), sedangkan aktuator bertindak sebagai \"otot\" yang menerima perintah untuk melakukan tindakan fisik (seperti menyalakan lampu atau menggerakkan motor) [Sumber 1] [Sumber 2].\n\n2. **Konektivitas**\n   Setelah data dikumpulkan oleh sensor, dibutuhkan jaringan atau teknologi konektivitas (seperti jarak pendek dengan Wi-Fi/Bluetooth maupun jarak jauh dengan seluler/LPWAN) untuk mengirimkan data tersebut ke tempat yang bisa diproses [Sumber 2] [Sumber 3].\n\n3. **Pemrosesan Data**\n   Setelah data sensor dikirim, data tersebut perlu dianalisis [Sumber 3]. Pemrosesan ini dapat dilakukan melalui *Edge Computing* (langsung pada perangkat atau server lokal) atau *Cloud Computing* (dikirim ke server pusat di internet untuk analisis berskala besar) [Sumber 3] [Sumber 4].\n\n4. **Antarmuka / Platform Pengguna (User Interface - UI)**\n   Elemen terakhir ini merupakan platform yang memungkinkan manusia untuk berinteraksi dengan sistem IoT—bisa berupa aplikasi di smartphone, dashboard di komputer, atau platform suara—sehingga pengguna dapat melihat data, mengontrol perangkat, dan menerima notifikasi [Sumber 4].\n\nJika ada bagian materi lain yang ingin kamu tanyakan atau diskusikan lebih lanjut, silakan beri tahu ya!",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 1,
+          "chunkIndex": 0,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 2,
+          "chunkIndex": 1,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 3,
+          "chunkIndex": 2,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 4,
+          "chunkIndex": 3,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 5,
+          "chunkId": 5,
+          "chunkIndex": 4,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 13,
+        "primaryChunks": 5,
+        "adjacentChunks": 0,
+        "selectedChunks": 5,
+        "totalTokens": 1186,
+        "intent": "COMPONENTS"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban didukung secara akurat oleh konteks dokumen yang diberikan.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung dan sepenuhnya menjawab pertanyaan mengenai empat elemen inti sistem IoT.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup seluruh poin penting yang diharapkan: menyebutkan 4 elemen inti, menjelaskan fungsinya, dan menguraikan alur kerja antar elemen.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi menggunakan nomor sumber yang valid dan akurat sesuai dengan materi teks yang dirujuk.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "usedSources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat akurat, relevan, lengkap, serta didukung oleh sitasi dan konteks dokumen yang tepat tanpa adanya informasi fiktif."
+      }
+    },
+    {
+      "id": 3,
+      "question": "Apa perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT?",
+      "intent": "COMPARISON",
+      "status": "COMPLETED",
+      "answer": "Halo! Sebagai EduMind AI, saya siap membantu menjelaskan materi pembelajaran Anda dengan sistematis dan mudah dipahami.\n\nBerdasarkan materi yang tersedia, berikut adalah perbedaan antara konektivitas jarak pendek dan jarak jauh dalam sistem Internet of Things (IoT):\n\n1. **Konektivitas Jarak Pendek**\n   * **Fungsi:** Digunakan untuk menghubungkan perangkat dalam area yang terbatas, seperti pada lingkungan rumah pintar [Sumber 2].\n   * **Contoh Teknologi:** Wi-Fi, Bluetooth, dan Zigbee [Sumber 2].\n\n2. **Konektivitas Jarak Jauh**\n   * **Fungsi:** Digunakan untuk perangkat-perangkat yang tersebar di area yang luas, seperti pada sensor di ladang pertanian atau di dalam kota [Sumber 2].\n   * **Contoh Teknologi:** Jaringan seluler (4G/5G) serta LPWAN (*Low-Power Wide-Area Networks*) seperti LoRaWAN dan NB-IoT [Sumber 2].\n\nApakah ada bagian lain dari materi IoT ini yang ingin kamu diskusikan atau pelajari lebih lanjut?",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 2,
+          "chunkIndex": 1,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 3,
+          "chunkIndex": 2,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 28,
+          "chunkIndex": 27,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 29,
+          "chunkIndex": 28,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 5,
+          "chunkId": 30,
+          "chunkIndex": 29,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 6,
+          "chunkId": 31,
+          "chunkIndex": 30,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 12,
+        "primaryChunks": 5,
+        "adjacentChunks": 1,
+        "selectedChunks": 6,
+        "totalTokens": 1456,
+        "intent": "COMPARISON"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban sepenuhnya didukung oleh konteks yang diberikan pada Sumber 2.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung, tepat, dan sepenuhnya menjawab pertanyaan mengenai perbedaan konektivitas jarak pendek dan jarak jauh dalam IoT.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup seluruh poin penting yang diharapkan, yaitu jangkauan komunikasi, karakteristik jarak pendek, karakteristik jarak jauh, serta contoh teknologi dari dokumen.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi menggunakan nomor sumber yang valid dan secara akurat mendukung klaim yang menyertainya.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "usedSources": [
+            2
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat berkualitas, akurat, relevan dengan pertanyaan, didukung sepenuhnya oleh dokumen referensi yang tersedia, serta menggunakan sitasi dengan benar tanpa informasi yang terlewat."
+      }
+    },
+    {
+      "id": 4,
+      "question": "Apa perbedaan Edge Computing dan Cloud Computing dalam IoT?",
+      "intent": "COMPARISON",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, berikut adalah perbedaan antara **Edge Computing** dan **Cloud Computing** dalam sistem pemrosesan data IoT:\n\n1. **Edge Computing**\n   * **Definisi & Cara Kerja:** Pemrosesan data dilakukan secara langsung pada perangkat fisik itu sendiri atau pada server lokal [Sumber 2].\n   * **Karakteristik & Kegunaan:** Pendekatan ini dapat mengurangi latensi (waktu tunda) sehingga sangat penting untuk diaplikasikan pada sistem yang membutuhkan respons cepat, contohnya seperti pada kendaraan otonom [Sumber 2] [Sumber 3].\n\n2. **Cloud Computing**\n   * **Definisi & Cara Kerja:** Data dikirimkan ke server pusat yang berada di internet (*cloud*) [Sumber 2] [Sumber 3].\n   * **Karakteristik & Kegunaan:** Digunakan untuk keperluan penyimpanan, analisis data berskala besar, serta visualisasi [Sumber 2] [Sumber 3]. Selain itu, teknologi *big data* dan *machine learning* sering digunakan di dalam *cloud* untuk menemukan pola serta membuat keputusan yang lebih cerdas [Sumber 3].\n\nJika ada bagian lain dari materi IoT yang ingin Anda diskusikan atau tanyakan lebih lanjut, silakan beri tahu saya ya!",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 2,
+          "chunkIndex": 1,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 3,
+          "chunkIndex": 2,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 4,
+          "chunkIndex": 3,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 5,
+          "chunkIndex": 4,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 4,
+        "primaryChunks": 4,
+        "adjacentChunks": 0,
+        "selectedChunks": 4,
+        "totalTokens": 955,
+        "intent": "COMPARISON"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 0.75,
+          "citationAccuracy": 1
+        },
+        "overallScore": 0.95,
+        "overallPercentage": 95,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban sepenuhnya didukung oleh konteks dokumen yang diberikan.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung dan akurat menjawab pertanyaan tentang perbedaan Edge Computing dan Cloud Computing dalam IoT.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Sebagian besar poin penting telah dijelaskan dengan baik, namun poin mengenai perbedaan kebutuhan konektivitas atau pengiriman data (seperti pengiriman data ke internet/cloud dibandingkan pemrosesan lokal) tidak secara eksplisit diuraikan sebagai perbandingan konektivitas.",
+            "issues": [],
+            "missingPoints": [
+              "Menjelaskan perbedaan kebutuhan konektivitas atau pengiriman data secara spesifik."
+            ]
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi yang digunakan valid, tersedia, dan secara akurat mendukung klaim yang menyertainya.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "usedSources": [
+            2,
+            3
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban EduMind AI berkualitas tinggi, akurat berdasarkan konteks, relevan, serta menggunakan sitasi yang valid. Hanya saja ada satu poin kecil terkait perbandingan konektivitas yang kurang dieksplisitkan."
+      }
+    },
+    {
+      "id": 5,
+      "question": "Apa fungsi antarmuka pengguna atau User Interface pada sistem IoT?",
+      "intent": "FUNCTION",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan materi yang tersedia, **Antarmuka Pengguna (User Interface - UI)** merupakan salah satu elemen inti (elemen keempat) dalam sistem IoT [Sumber 1] [Sumber 4]. \n\nFungsi utama dari Antarmuka Pengguna atau UI pada sistem IoT adalah:\n1. **Sebagai sarana interaksi manusia:** Menjadi platform yang memungkinkan manusia untuk berinteraksi secara langsung dengan sistem IoT [Sumber 4].\n2. **Sebagai wadah visualisasi data:** Memungkinkan pengguna untuk melihat dan memantau data yang dikumpulkan oleh sistem [Sumber 4].\n3. **Sebagai alat kontrol perangkat:** Memungkinkan pengguna untuk mengontrol berbagai peralatan yang terhubung dalam sistem IoT [Sumber 4].\n4. **Sebagai pusat penerima notifikasi:** Memungkinkan pengguna untuk menerima berbagai pemberitahuan dari sistem [Sumber 4].\n\nAdapun bentuk atau wujud dari UI ini sendiri dapat berupa aplikasi di *smartphone*, *dashboard* di komputer, atau bahkan platform berbasis suara seperti Google Assistant atau Alexa [Sumber 4].\n\nApakah ada hal lain dari materi IoT ini yang ingin Anda tanyakan?",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 1,
+          "chunkIndex": 0,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 2,
+          "chunkIndex": 1,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 3,
+          "chunkIndex": 2,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 4,
+          "chunkIndex": 3,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 5,
+          "chunkId": 22,
+          "chunkIndex": 21,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 6,
+          "chunkId": 31,
+          "chunkIndex": 30,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 11,
+        "primaryChunks": 4,
+        "adjacentChunks": 2,
+        "selectedChunks": 6,
+        "totalTokens": 1439,
+        "intent": "FUNCTION"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual didukung sepenuhnya oleh konteks dokumen.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung dan akurat menjawab pertanyaan tentang fungsi antarmuka pengguna pada sistem IoT.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup seluruh poin penting yang diharapkan, termasuk fungsi interaksi, pemantauan data, dan pengendalian sistem.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi yang digunakan valid dan merujuk secara tepat pada sumber dokumen yang sesuai.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "usedSources": [
+            1,
+            4
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban sistem EduMind AI sangat akurat, relevan, lengkap, serta didukung oleh sitasi yang valid dan sesuai dengan konteks yang diberikan."
+      }
+    },
+    {
+      "id": 6,
+      "question": "Apa karakteristik utama perangkat Internet of Things?",
+      "intent": "COMPONENTS",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan dokumen yang tersedia, karakteristik utama dari perangkat dan sistem Internet of Things (IoT) meliputi:\n\n1. **Dinamis dan Beradaptasi**\n   Perangkat dan sistem IoT dapat menyesuaikan diri secara dinamis dengan perubahan konteks, serta mengambil tindakan berdasarkan kondisi, konteks pengguna, atau lingkungan yang terdeteksi [Sumber 3].\n\n2. **Protokol Komunikasi yang Interoperable**\n   IoT mendukung beberapa protokol komunikasi yang dapat dioperasikan bersama. Hal ini memungkinkan perangkat untuk berkomunikasi tidak hanya satu sama lain, tetapi juga dengan infrastruktur jaringan yang lebih besar [Sumber 3] [Sumber 4].\n\n3. **Konfigurasi Mandiri**\n   IoT memungkinkan banyak perangkat untuk bekerja sama secara otomatis guna menyediakan fungsi tertentu tanpa memerlukan intervensi manusia yang terus-menerus [Sumber 4].\n\n4. **Identitas Unik**\n   Setiap perangkat IoT memiliki identitas unik berupa alamat IP (*IP Address*), yang memungkinkan pengenalan dan komunikasi yang tepat di antara perangkat IoT [Sumber 4].\n\n5. **Terintegrasi ke Jaringan Informasi**\n   Perangkat IoT dapat terhubung ke jaringan informasi yang lebih besar, yang memungkinkan untuk berkomunikasi dan bertukar data dengan perangkat dan sistem lain [Sumber 4].\n\nSelain karakteristik di atas, sistem IoT juga didukung oleh komponen kunci seperti *Sensing* (untuk mengkoleksi data dengan konsumsi daya yang rendah) dan *Actuation* (sebagai output untuk menggerakkan atau mengendalikan komponen atau sistem) [Sumber 4]. \n\nApakah ada bagian dari materi IoT ini yang ingin Anda diskusikan lebih lanjut?",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 1,
+          "chunkIndex": 0,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 4,
+          "chunkIndex": 3,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 5,
+          "chunkIndex": 4,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 6,
+          "chunkIndex": 5,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 19,
+        "primaryChunks": 4,
+        "adjacentChunks": 0,
+        "selectedChunks": 4,
+        "totalTokens": 975,
+        "intent": "GENERAL"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban didukung sepenuhnya oleh konteks dokumen yang diberikan.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung, lengkap, dan relevan menjawab pertanyaan tentang karakteristik utama perangkat Internet of Things.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup seluruh poin penting yang diharapkan, termasuk karakteristik, identifikasi perangkat, komunikasi, dan integrasi sistem.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi menggunakan nomor sumber yang valid dan akurat sesuai dengan isi dokumen yang dikutip.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "usedSources": [
+            3,
+            4
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat akurat, relevan, lengkap berdasarkan konteks dokumen, serta menggunakan sitasi yang tepat tanpa menyertakan informasi eksternal."
+      }
+    },
+    {
+      "id": 7,
+      "question": "Apa perbedaan sensor analog dan sensor digital?",
+      "intent": "COMPARISON",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu kamu memahami perbedaan antara sensor analog dan sensor digital berdasarkan materi yang tersedia.\n\nBerdasarkan jenis output keluarannya, berikut adalah perbedaan utama antara sensor analog dan sensor digital:\n\n1. **Sensor Analog**\n   * Memberikan sinyal kontinu yang merepresentasikan besaran fisik (seperti suhu, cahaya, atau tekanan) dalam bentuk tegangan atau arus [Sumber 1].\n   * Nilainya dapat berfluktuasi di antara rentang tertentu, misalnya pada rentang 0-5V [Sumber 1] [Sumber 2].\n   * Contoh dari sensor analog meliputi: sensor suhu, sensor kelembapan, *potentiometer*, sensor kelembapan tanah, sensor suara, dan *proximity sensor* [Sumber 1] [Sumber 2].\n\n2. **Sensor Digital**\n   * Memberikan output dalam bentuk sinyal biner (angka 0 dan 1), atau menggunakan format data serial seperti I2C atau SPI [Sumber 2].\n   * Sensor jenis ini biasanya sudah dilengkapi dengan komponen ADC (*Analog-to-Digital Converter*) di dalamnya [Sumber 2].\n   * Contoh dari sensor digital meliputi: *accelerometer* dan *gyroscope* [Sumber 2].\n\nJika ada bagian lain dari materi yang ingin kamu diskusikan atau tanyakan lebih lanjut, silakan beri tahu ya!",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 7,
+          "chunkIndex": 6,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 8,
+          "chunkIndex": 7,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 11,
+          "chunkIndex": 10,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 13,
+          "chunkIndex": 12,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 5,
+          "chunkId": 14,
+          "chunkIndex": 13,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 6,
+          "chunkId": 15,
+          "chunkIndex": 14,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 15,
+        "primaryChunks": 5,
+        "adjacentChunks": 1,
+        "selectedChunks": 6,
+        "totalTokens": 1490,
+        "intent": "COMPARISON"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban sepenuhnya didukung oleh konteks dokumen yang tersedia.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung dan sepenuhnya menjawab pertanyaan mengenai perbedaan sensor analog dan digital.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Semua poin penting yang diharapkan (karakteristik sinyal analog, karakteristik sinyal digital, dan perbandingan bentuk keluaran) telah dijelaskan dengan baik.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi yang digunakan valid, merujuk pada nomor sumber yang tersedia, dan mendukung klaim dengan akurat.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "usedSources": [
+            1,
+            2
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat berkualitas, akurat berdasarkan konteks, relevan, lengkap sesuai poin yang diharapkan, serta memiliki sitasi yang tepat tanpa ada informasi eksternal yang tidak didukung."
+      }
+    },
+    {
+      "id": 8,
+      "question": "Apa perbedaan sensor skalar dan sensor vektor?",
+      "intent": "COMPARISON",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14.930038362s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"14s\"}]}}"
+    },
+    {
+      "id": 9,
+      "question": "Bagaimana cara kerja sensor suhu dan kelembapan?",
+      "intent": "EXPLANATION",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13.095354221s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"13s\"}]}}"
+    },
+    {
+      "id": 10,
+      "question": "Apa saja contoh sensor yang digunakan dalam aplikasi IoT?",
+      "intent": "EXAMPLES",
+      "status": "COMPLETED",
+      "answer": "Halo! Saya EduMind AI, siap membantu Anda memahami materi pembelajaran. \n\nBerdasarkan dokumen referensi yang tersedia, berikut adalah beberapa contoh sensor yang umum digunakan dalam aplikasi IoT beserta fungsinya:\n\n1. **Sensor Suhu dan Kelembapan**\n   * **Sensor Suhu:** Berfungsi untuk mendeteksi perubahan suhu (misalnya menggunakan thermistor NTC/PTC yang mengubah resistansinya secara eksponensial terhadap suhu) [Sumber 2] [Sumber 6]. Contoh sensor suhu yang umum ditemukan adalah sensor suhu analog [Sumber 1] [Sumber 6].\n   * **Sensor Kelembapan:** Berfungsi mendeteksi kelembapan melalui perubahan kapasitansi [Sumber 2].\n   * *Contoh gabungan:* Sensor **DHT11** menggabungkan sensor suhu dan kelembapan, di mana umumnya memberikan output digital ke mikrokontroler via protokol serial [Sumber 2] [Sumber 3].\n\n2. **Proximity Sensor (Sensor Jarak)**\n   * Berfungsi untuk mendeteksi keberadaan objek di sekitar sensor [Sumber 1].\n\n3. **Sensor Suara**\n   * Berfungsi mengubah gelombang suara menjadi sinyal elektrik (seperti mikrofon yang tertancap pada benda) [Sumber 4]. Dalam IoT, sensor ini dapat digunakan untuk pemantauan kebisingan lingkungan atau pengenalan suara [Sumber 4].\n\n4. **Sensor Gerak**\n   * Berguna untuk mengukur perubahan radiasi inframerah pasif (PIR) yang dipancarkan oleh objek hangat seperti tubuh manusia untuk mendeteksi kehadiran [Sumber 3].\n\n5. **Sensor Cahaya**\n   * Mampu mendeteksi tingkat pencahayaan di lingkungan sekitar [Sumber 3]. Sensor ini penting untuk aplikasi sistem pencahayaan pintar agar dapat mengoptimalkan konsumsi energi [Sumber 3].\n\n6. **Sensor Tekanan**\n   * Digunakan untuk mengukur tekanan udara atau cairan dalam berbagai aplikasi seperti pemantauan cuaca, automasi industri, dan perangkat kesehatan [Sumber 4].\n\n7. **Sensor Gas**\n   * Menggunakan material seperti timah dioksida ($\\text{SnO}_2$) yang resistansinya berubah saat terpapar gas tertentu [Sumber 4]. Contoh umumnya adalah **sensor MQ-series** [Sumber 4].\n\n8. **Sensor Getaran**\n   * Digunakan untuk mendeteksi getaran atau perubahan gerakan, yang penting dalam pemeliharaan prediktif mesin dan struktur untuk mendeteksi tanda-tanda awal keausan atau kerusakan [Sumber 5]. Contohnya adalah **sensor piezoelektrik** yang menghasilkan tegangan saat bergetar [Sumber 5].\n\n9. **Sensor pH**\n   * Mampu mengukur tingkat keasaman atau kebasaan suatu larutan menggunakan elektroda kaca sensitif ion $\\text{H}^+$ dan elektroda referensi [Sumber 5]. Sensor ini krusial dalam industri makanan dan minuman, pertanian, serta pengolahan air [Sumber 5].\n\n10. **Acceleration Sensor (Sensor Akselerasi / Accelerometer) & Gyroscope**\n    * **Accelerometer:** Mengukur komponen percepatan suatu benda terhadap sumbu koordinat x, y, dan z sebagai besaran vektor [Sumber 2].\n    * **Gyroscope:** Mengukur tingkat rotasi di sekitar sumbu yang berbeda untuk menghasilkan kecepatan sudut sebagai vektor [Sumber 2].\n\n11. **Magnetic Field Sensor (Sensor Medan Magnet)**\n    * Mengukur kekuatan dan arah medan magnet pada lokasi tertentu dengan output berupa magnitudo dan arah [Sumber 2].\n\n12. **Potensiometer**\n    * Termasuk sebagai salah satu jenis sensor analog [Sumber 1].\n\nJika ada bagian materi lain yang ingin didiskusikan atau ingin dibuatkan kuis latihan, silakan beri tahu saya ya!",
+      "sources": [
+        {
+          "sourceNumber": 1,
+          "chunkId": 7,
+          "chunkIndex": 6,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 2,
+          "chunkId": 10,
+          "chunkIndex": 9,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 3,
+          "chunkId": 11,
+          "chunkIndex": 10,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 4,
+          "chunkId": 12,
+          "chunkIndex": 11,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 5,
+          "chunkId": 13,
+          "chunkIndex": 12,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "ADJACENT"
+        },
+        {
+          "sourceNumber": 6,
+          "chunkId": 18,
+          "chunkIndex": 17,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        },
+        {
+          "sourceNumber": 7,
+          "chunkId": 22,
+          "chunkIndex": 21,
+          "documentId": 1,
+          "documentName": "test-material.pdf",
+          "sourceRole": "PRIMARY"
+        }
+      ],
+      "retrieval": {
+        "totalChunks": 32,
+        "semanticCandidates": 20,
+        "relevantCandidates": 20,
+        "primaryChunks": 5,
+        "adjacentChunks": 2,
+        "selectedChunks": 7,
+        "totalTokens": 1731,
+        "intent": "EXAMPLES"
+      },
+      "evaluation": {
+        "model": "gemini-3.5-flash-lite",
+        "scores": {
+          "faithfulness": 1,
+          "answerRelevance": 1,
+          "completeness": 1,
+          "citationAccuracy": 1
+        },
+        "overallScore": 1,
+        "overallPercentage": 100,
+        "details": {
+          "faithfulness": {
+            "reason": "Semua klaim faktual dalam jawaban didukung dengan baik oleh dokumen referensi yang disediakan tanpa ada penambahan informasi eksternal yang melanggar aturan.",
+            "issues": []
+          },
+          "answerRelevance": {
+            "reason": "Jawaban secara langsung, komprehensif, dan sepenuhnya menjawab pertanyaan pengguna mengenai contoh-contoh sensor yang digunakan dalam aplikasi IoT.",
+            "issues": []
+          },
+          "completeness": {
+            "reason": "Jawaban mencakup semua poin penting yang diharapkan, yaitu menyebutkan berbagai contoh sensor dari dokumen, menjelaskan fungsinya, dan menghubungkannya dengan aplikasi IoT.",
+            "issues": [],
+            "missingPoints": []
+          },
+          "citationAccuracy": {
+            "reason": "Semua sitasi yang digunakan valid, merujuk pada nomor sumber yang tersedia, dan secara akurat mendukung klaim yang disajikan pada setiap poin.",
+            "issues": []
+          }
+        },
+        "citationAudit": {
+          "availableSources": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "usedSources": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "invalidSources": [],
+          "hasAvailableSources": true,
+          "hasCitations": true,
+          "hasInvalidCitations": false
+        },
+        "overallAssessment": "Jawaban AI sangat berkualitas, akurat, relevan, lengkap, serta mematuhi seluruh aturan sitasi dan pembatasan konteks dokumen yang diberikan."
+      }
+    },
+    {
+      "id": 11,
+      "question": "Apa yang dimaksud dengan sensitivitas sensor?",
+      "intent": "DEFINITION",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 8.381183857s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"8s\"}]}}"
+    },
+    {
+      "id": 12,
+      "question": "Apa penyebab non-linearitas pada sensor dan bagaimana cara mengatasinya?",
+      "intent": "EXPLANATION",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7.856081325s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"7s\"}]}}"
+    },
+    {
+      "id": 13,
+      "question": "Apa fungsi aktuator dalam ekosistem IoT?",
+      "intent": "FUNCTION",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7.326662767s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"7s\"}]}}"
+    },
+    {
+      "id": 14,
+      "question": "Apa saja jenis aktuator yang digunakan dalam IoT?",
+      "intent": "COMPONENTS",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.832960303s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"6s\"}]}}"
+    },
+    {
+      "id": 15,
+      "question": "Apa perbedaan Machine to Machine, Cyber-Physical System, dan Web of Things?",
+      "intent": "COMPARISON",
+      "status": "FAILED",
+      "error": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.40400349s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"6s\"}]}}"
+    }
+  ]
+}
