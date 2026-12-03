@@ -18,6 +18,22 @@ enum ChatMessageRole {
   ASSISTANT
 }
 
+enum ExamStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum ExamQuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum ExamAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
 enum CourseLevel {
   BEGINNER
   INTERMEDIATE
@@ -60,6 +76,9 @@ model User {
 
   ragDocuments RagDocument[]
 
+  createdExams Exam[] @relation("ExamCreator")
+  examAttempts ExamAttempt[] @relation("ExamStudentAttempts")
+
   @@map("users")
 }
 
@@ -87,6 +106,7 @@ model Course {
 
   sections    CourseSection[]
   enrollments CourseEnrollment[]
+  exams Exam[]
 
   @@index([createdById])
   @@index([status])
@@ -359,4 +379,87 @@ model RagChunk {
   @@unique([documentId, chunkIndex])
   @@index([documentId])
   @@map("rag_chunks")
+}
+
+model Exam {
+  id                Int              @id @default(autoincrement())
+  courseId          Int
+  createdById       Int
+  title             String           @db.VarChar(200)
+  description       String?          @db.Text
+  status            ExamStatus       @default(DRAFT)
+  durationMinutes   Int
+  passingScore      Int              @default(70)
+  startAt           DateTime?
+  endAt             DateTime?
+  shuffleQuestions  Boolean          @default(false)
+  shuffleOptions    Boolean          @default(false)
+
+  course            Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  creator           User             @relation("ExamCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  questions         ExamQuestion[]
+  attempts          ExamAttempt[]
+
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([courseId])
+  @@index([createdById])
+  @@index([status])
+  @@map("exams")
+}
+
+model ExamQuestion {
+  id          Int              @id @default(autoincrement())
+  examId      Int
+  type        ExamQuestionType @default(MULTIPLE_CHOICE)
+  prompt      String           @db.Text
+  options     Json?
+  correctAnswer String         @db.VarChar(500)
+  points      Int              @default(1)
+  order       Int              @default(0)
+
+  exam        Exam             @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers     ExamAnswer[]
+
+  @@unique([examId, order])
+  @@index([examId])
+  @@map("exam_questions")
+}
+
+model ExamAttempt {
+  id          Int               @id @default(autoincrement())
+  examId      Int
+  studentId   Int
+  status      ExamAttemptStatus @default(IN_PROGRESS)
+  score       Float?
+  startedAt   DateTime          @default(now())
+  submittedAt DateTime?
+
+  exam        Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student     User              @relation("ExamStudentAttempts", fields: [studentId], references: [id], onDelete: Cascade)
+  answers     ExamAnswer[]
+
+  @@unique([examId, studentId])
+  @@index([examId])
+  @@index([studentId])
+  @@index([status])
+  @@map("exam_attempts")
+}
+
+model ExamAnswer {
+  id          Int         @id @default(autoincrement())
+  attemptId   Int
+  questionId  Int
+  answer      String      @db.VarChar(500)
+  isCorrect   Boolean     @default(false)
+  pointsAwarded Float      @default(0)
+
+  attempt     ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question    ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+  @@index([questionId])
+  @@map("exam_answers")
 }

@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 
 import {
   Activity,
@@ -10,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Award,
+  ClipboardCheck,
 } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
@@ -18,10 +20,31 @@ import "../styles/Dashboard.css";
 function DashboardLayout() {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const [isExamTaking, setIsExamTaking] = useState(
+    () => sessionStorage.getItem("activeExamAttempt") !== null,
+  );
+
+  useEffect(() => {
+    const syncExamState = () => {
+      setIsExamTaking(sessionStorage.getItem("activeExamAttempt") !== null);
+    };
+
+    window.addEventListener("exam-taking-state", syncExamState);
+    window.addEventListener("storage", syncExamState);
+
+    return () => {
+      window.removeEventListener("exam-taking-state", syncExamState);
+      window.removeEventListener("storage", syncExamState);
+    };
+  }, []);
 
   const role = user?.role ?? "STUDENT";
   const isStudent = role === "STUDENT";
   const isAdmin = role === "SUPER_ADMIN" || role === "ADMIN";
+
+  if (isExamTaking && location.pathname !== "/exams") {
+    return <Navigate to="/exams" replace />;
+  }
 
   const menuItems = [
     {
@@ -57,6 +80,11 @@ function DashboardLayout() {
     ...(isStudent
       ? [
           {
+            label: "My Exams",
+            icon: <ClipboardCheck size={18} />,
+            path: "/exams",
+          },
+          {
             label: "Certificates",
             icon: <Award size={18} />,
             path: "/certificates",
@@ -65,6 +93,11 @@ function DashboardLayout() {
       : []),
     ...(isAdmin
       ? [
+          {
+            label: "Exam Management",
+            icon: <ClipboardCheck size={18} />,
+            path: "/exam-management",
+          },
           {
             label: "RAG Evaluation",
             icon: <Activity size={18} />,
@@ -84,14 +117,17 @@ function DashboardLayout() {
     "/document-search": "Semantic Search",
     "/certificates": "Certificates",
     "/rag-evaluation": "RAG Evaluation",
+    "/exam-management": "Exam Management",
+    "/exams": "My Exams",
   };
 
   const currentTitle = pageTitles[location.pathname] ?? "EduMind AI";
 
   return (
-    <div className="dashboard-layout">
+    <div className={`dashboard-layout${isExamTaking ? " exam-taking-lock" : ""}`}>
       {/* SIDEBAR */}
 
+      {!isExamTaking && (
       <aside className="dashboard-sidebar">
         <NavLink to="/dashboard" className="dashboard-brand">
           <span className="dashboard-brand-icon">E</span>
@@ -152,10 +188,12 @@ function DashboardLayout() {
           </button>
         </div>
       </aside>
+      )}
 
       {/* MAIN CONTENT */}
 
-      <main className="dashboard-main">
+      <main className={`dashboard-main${isExamTaking ? " exam-taking-main" : ""}`}>
+        {!isExamTaking && (
         <header className="dashboard-topbar">
           <div>
             <div className="breadcrumb">Workspace / {currentTitle}</div>
@@ -182,6 +220,7 @@ function DashboardLayout() {
             </div>
           </div>
         </header>
+        )}
 
         <div className="dashboard-page-content">
           <Outlet />

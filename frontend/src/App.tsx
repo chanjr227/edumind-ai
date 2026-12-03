@@ -14,6 +14,8 @@ import AIAssistant from "./pages/AIAssistant";
 import Documents from "./pages/Documents";
 import DocumentSearch from "./pages/DocumentSearch";
 import RAGEvaluation from "./pages/RAGEvaluation";
+import ExamManagement from "./pages/ExamManagement";
+import StudentExams from "./pages/StudentExams";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -80,6 +82,7 @@ function App() {
             <Route path="/my-courses" element={<MyCourses />} />
             <Route path="/learn/:courseId" element={<LearningPlayer />} />
             <Route path="/certificates" element={<Certificates />} />
+            <Route path="/exams" element={<StudentExams />} />
           </Route>
 
           {/* COURSE MANAGEMENT */}
@@ -100,6 +103,7 @@ function App() {
             element={<ProtectedRoute allowedRoles={["SUPER_ADMIN", "ADMIN"]} />}
           >
             <Route path="/rag-evaluation" element={<RAGEvaluation />} />
+            <Route path="/exam-management" element={<ExamManagement />} />
           </Route>
         </Route>
       </Route>

@@ -1,12 +1,10 @@
 const fs = require("fs/promises");
 
-const { optimizeContext } = require("../services/rag/contextOptimizer");
-
 const prisma = require("../config/prisma");
 const { extractPDFText } = require("../services/rag/pdfService");
 const { splitTextIntoChunks } = require("../services/rag/textChunker");
 const { generateEmbeddings } = require("../services/rag/embeddingService");
-const { searchBM25 } = require("../services/rag/bm25Service");
+const { retrieveHybridContext } = require("../services/rag/retrievalService");
 
 // ========================================
 // UPLOAD PDF DOCUMENT
@@ -209,7 +207,6 @@ const getDocumentDetail = async (req, res) => {
       });
     }
 
-    // Pastikan dokumen merupakan milik pengguna yang login.
     const document = await prisma.ragDocument.findFirst({
       where: {
         id: documentId,
@@ -293,7 +290,6 @@ const deleteUserDocument = async (req, res) => {
       });
     }
 
-    // Chunks ikut terhapus karena onDelete: Cascade.
     return res.status(200).json({
       success: true,
       message: "Document deleted successfully.",
@@ -309,204 +305,7 @@ const deleteUserDocument = async (req, res) => {
 };
 
 // ========================================
-// COSINE SIMILARITY
-// ========================================
-
-const cosineSimilarity = (vectorA, vectorB) => {
-  if (
-    !Array.isArray(vectorA) ||
-    !Array.isArray(vectorB) ||
-    vectorA.length !== vectorB.length ||
-    vectorA.length === 0
-  ) {
-    return 0;
-  }
-
-  let dotProduct = 0;
-  let magnitudeA = 0;
-  let magnitudeB = 0;
-
-  for (let i = 0; i < vectorA.length; i++) {
-    dotProduct += vectorA[i] * vectorB[i];
-    magnitudeA += vectorA[i] * vectorA[i];
-    magnitudeB += vectorB[i] * vectorB[i];
-  }
-
-  if (magnitudeA === 0 || magnitudeB === 0) {
-    return 0;
-  }
-
-  return dotProduct / (Math.sqrt(magnitudeA) * Math.sqrt(magnitudeB));
-};
-
-// ========================================
-// HYBRID RETRIEVAL HELPERS
-// ========================================
-
-const STOPWORDS = new Set([
-  "apa",
-  "itu",
-  "yang",
-  "dan",
-  "atau",
-  "di",
-  "ke",
-  "dari",
-  "untuk",
-  "dengan",
-  "pada",
-  "adalah",
-  "merupakan",
-  "bagaimana",
-  "mengapa",
-  "jelaskan",
-  "sebutkan",
-  "tentang",
-  "dalam",
-  "secara",
-  "sebuah",
-  "suatu",
-  "the",
-  "is",
-  "of",
-  "a",
-  "an",
-  "and",
-  "to",
-]);
-
-const normalizeText = (text) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const tokenize = (text) => {
-  return [
-    ...new Set(
-      normalizeText(text)
-        .split(" ")
-        .filter((word) => word.length > 1 && !STOPWORDS.has(word)),
-    ),
-  ];
-};
-
-// Mengidentifikasi maksud pertanyaan.
-const detectSearchIntent = (query) => {
-  const normalized = normalizeText(query);
-
-  if (/\b(apa itu|pengertian|definisi|jelaskan)\b/.test(normalized)) {
-    return "DEFINITION";
-  }
-
-  if (/\b(komponen|elemen|unsur|bagian|terdiri)\b/.test(normalized)) {
-    return "COMPONENTS";
-  }
-
-  if (/\b(contoh|penerapan|aplikasi|implementasi)\b/.test(normalized)) {
-    return "EXAMPLES";
-  }
-
-  if (/\b(manfaat|keuntungan|kelebihan|fungsi)\b/.test(normalized)) {
-    return "BENEFITS";
-  }
-
-  return "GENERAL";
-};
-
-// Mengukur kecocokan kata kunci.
-const calculateKeywordScore = (query, content) => {
-  const queryTokens = tokenize(query);
-  const contentTokens = new Set(tokenize(content));
-
-  if (queryTokens.length === 0) return 0;
-
-  const matchedTokens = queryTokens.filter((token) => contentTokens.has(token));
-
-  return matchedTokens.length / queryTokens.length;
-};
-
-// Mengukur kecocokan isi dengan maksud pertanyaan.
-
-const calculateIntentScore = (intent, content) => {
-  const normalized = normalizeText(content);
-
-  const intentKeywords = {
-    DEFINITION: [
-      "definisi internet of things",
-      "definisi iot",
-      "pengertian internet of things",
-      "pengertian iot",
-      "konsep dimana",
-      "iot adalah",
-      "iot merupakan",
-    ],
-
-    COMPONENTS: [
-      "komponen utama",
-      "elemen inti",
-      "sensor dan aktuator",
-      "pemrosesan data",
-      "antarmuka pengguna",
-      "konektivitas",
-      "arsitektur iot",
-    ],
-
-    EXAMPLES: [
-      "smart cities",
-      "smart city",
-      "smart homes",
-      "smart home",
-      "healthcare",
-      "manufacturing",
-      "smart retail",
-      "smart agriculture",
-      "pertanian pintar",
-      "kendaraan otonom",
-      "smart transportation",
-      "wearable devices",
-      "perangkat wearable",
-      "industrial iot",
-      "smart factory",
-    ],
-
-    BENEFITS: [
-      "efisiensi operasional",
-      "menghemat energi",
-      "penghematan biaya",
-      "otomatisasi proses",
-      "pemantauan jarak jauh",
-    ],
-
-    GENERAL: [],
-  };
-
-  const keywords = intentKeywords[intent] || [];
-
-  if (keywords.length === 0) return 0;
-
-  const matchedKeywords = keywords.filter((keyword) =>
-    normalized.includes(normalizeText(keyword)),
-  );
-
-  // Satu kecocokan tidak langsung mendapatkan nilai penuh.
-  return Math.min(matchedKeywords.length / 2, 1);
-};
-
-// Menggabungkan semantic score dan keyword score.
-const calculateRerankScore = ({ semanticScore, keywordScore, intentScore }) => {
-  return semanticScore * 0.65 + keywordScore * 0.25 + intentScore * 0.1;
-};
-
-// ========================================
-// SEMANTIC SEARCH
-// ========================================
-
-// ========================================
-// HYBRID SEARCH + RERANKING
+// SEMANTIC SEARCH - SHARED HYBRID RETRIEVAL
 // ========================================
 
 const searchDocuments = async (req, res) => {
@@ -514,10 +313,7 @@ const searchDocuments = async (req, res) => {
     const userId = Number(req.user.id);
     const { query } = req.body;
 
-    // ========================================
-    // 1. VALIDATE QUERY
-    // ========================================
-
+    // 1. Validate query
     if (typeof query !== "string" || !query.trim()) {
       return res.status(400).json({
         success: false,
@@ -534,25 +330,7 @@ const searchDocuments = async (req, res) => {
 
     const cleanQuery = query.trim();
 
-    // ========================================
-    // 2. GENERATE QUERY EMBEDDING
-    // ========================================
-
-    const queryEmbeddings = await generateEmbeddings(
-      [cleanQuery],
-      "RETRIEVAL_QUERY",
-    );
-
-    const queryVector = queryEmbeddings[0];
-
-    if (!Array.isArray(queryVector) || queryVector.length === 0) {
-      throw new Error("Failed to generate query embedding.");
-    }
-
-    // ========================================
-    // 3. RETRIEVE USER DOCUMENT CHUNKS
-    // ========================================
-
+    // 2. Retrieve user's READY document chunks
     const chunks = await prisma.ragChunk.findMany({
       where: {
         document: {
@@ -572,6 +350,7 @@ const searchDocuments = async (req, res) => {
       },
     });
 
+    // 3. Handle empty knowledge base
     if (chunks.length === 0) {
       return res.status(200).json({
         success: true,
@@ -579,9 +358,13 @@ const searchDocuments = async (req, res) => {
         data: {
           query: cleanQuery,
           searchMode: "HYBRID_BM25_RRF",
-          detectedIntent: detectSearchIntent(cleanQuery),
+          detectedIntent: "GENERAL",
           totalChunks: 0,
+          semanticCandidates: 0,
+          bm25Candidates: 0,
           totalCandidates: 0,
+          fusionMethod: "RECIPROCAL_RANK_FUSION",
+          rerankingMethod: "INTENT_AWARE_RERANKING",
           results: [],
           contextOptimization: null,
           context: [],
@@ -589,204 +372,63 @@ const searchDocuments = async (req, res) => {
       });
     }
 
-    // ========================================
-    // 4. DETECT SEARCH INTENT
-    // ========================================
-
-    const intent = detectSearchIntent(cleanQuery);
-
-    // ========================================
-    // 5. DENSE RETRIEVAL
-    // ========================================
-
-    const scoredChunks = chunks.map((chunk) => {
-      const semanticScore = cosineSimilarity(queryVector, chunk.embedding);
-
-      return {
-        chunkId: chunk.id,
-        chunkIndex: chunk.chunkIndex,
-        content: chunk.content,
-        document: chunk.document,
-        score: semanticScore,
-        keywordScore: calculateKeywordScore(cleanQuery, chunk.content),
-      };
+    // 4. Execute shared hybrid retrieval pipeline
+    const retrieval = await retrieveHybridContext(chunks, cleanQuery, {
+      semanticTopK: 20,
+      bm25TopK: 20,
+      finalTopK: 5,
+      tokenBudget: 3000,
+      expansionLimit: 2,
     });
 
-    const semanticCandidates = [...scoredChunks]
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 20);
+    const optimizedContext = retrieval.optimizedContext;
 
-    // Simpan ranking semantic.
-    const semanticRankMap = new Map(
-      semanticCandidates.map((chunk, index) => [chunk.chunkId, index + 1]),
-    );
-
-    // ========================================
-    // 6. SPARSE RETRIEVAL WITH BM25
-    // ========================================
-
-    const bm25Candidates = searchBM25(
-      cleanQuery,
-      chunks.map((chunk) => ({
-        id: chunk.id,
-        chunkIndex: chunk.chunkIndex,
-        content: chunk.content,
-        document: chunk.document,
-      })),
-      {
-        k1: 1.5,
-        b: 0.75,
-        limit: 20,
-      },
-    );
-
-    const bm25RankMap = new Map(
-      bm25Candidates.map((chunk, index) => [chunk.id, index + 1]),
-    );
-
-    const bm25ScoreMap = new Map(
-      bm25Candidates.map((chunk) => [chunk.id, chunk.bm25Score]),
-    );
-
-    // ========================================
-    // 7. CANDIDATE FUSION
-    // ========================================
-
-    const candidateIds = new Set([
-      ...semanticRankMap.keys(),
-      ...bm25RankMap.keys(),
-    ]);
-
-    const chunkMap = new Map(
-      scoredChunks.map((chunk) => [chunk.chunkId, chunk]),
-    );
-
-    const RRF_K = 60;
-
-    const candidates = [...candidateIds].map((chunkId) => {
-      const chunk = chunkMap.get(chunkId);
-
-      const semanticRank = semanticRankMap.get(chunkId) || null;
-
-      const bm25Rank = bm25RankMap.get(chunkId) || null;
-
-      const semanticRRF = semanticRank ? 1 / (RRF_K + semanticRank) : 0;
-
-      const bm25RRF = bm25Rank ? 1 / (RRF_K + bm25Rank) : 0;
-
-      const rrfScore = semanticRRF + bm25RRF;
-
-      return {
-        ...chunk,
-        semanticRank,
-        bm25Rank,
-        bm25Score: bm25ScoreMap.get(chunkId) || 0,
-        rrfScore,
-      };
-    });
-
-    // ========================================
-    // 8. NORMALIZE RRF SCORE
-    // ========================================
-
-    const maxRRFScore = Math.max(
-      ...candidates.map((chunk) => chunk.rrfScore),
-      0,
-    );
-
-    // ========================================
-    // 9. INTENT-AWARE RERANKING
-    // ========================================
-
-    const rerankedResults = candidates
-      .map((chunk) => {
-        const intentScore = calculateIntentScore(intent, chunk.content);
-
-        const normalizedRRFScore =
-          maxRRFScore > 0 ? chunk.rrfScore / maxRRFScore : 0;
-
-        // RRF is the primary relevance signal.
-        // Intent score provides an additional boost.
-        const rerankScore = normalizedRRFScore * 0.9 + intentScore * 0.1;
-
-        return {
-          ...chunk,
-          normalizedRRFScore,
-          intentScore,
-          rerankScore,
-        };
-      })
-      .sort((a, b) => b.rerankScore - a.rerankScore)
-      .slice(0, 5);
-
-    // ========================================
-    // 10. CONTEXT OPTIMIZATION
-    // ========================================
-
-    const optimizedContext = optimizeContext(
-      rerankedResults,
-      chunks.map((chunk) => ({
-        id: chunk.id,
-        documentId: chunk.documentId,
-        chunkIndex: chunk.chunkIndex,
-        content: chunk.content,
-        document: chunk.document,
-      })),
-      {
-        intent,
-        tokenBudget: 3000,
-        maxTopK: 5,
-        expansionLimit: 2,
-      },
-    );
-
-    // ========================================
-    // 11. RETURN SEARCH RESULTS
-    // ========================================
-
+    // 5. Return search response
     return res.status(200).json({
       success: true,
       message:
         "Hybrid search with context optimization completed successfully.",
       data: {
         query: cleanQuery,
-        searchMode: "HYBRID_BM25_RRF",
-        detectedIntent: intent,
+        searchMode: retrieval.retrievalMethod,
+        detectedIntent: retrieval.intent,
 
-        totalChunks: chunks.length,
-        semanticCandidates: semanticCandidates.length,
-        bm25Candidates: bm25Candidates.length,
-        totalCandidates: candidates.length,
+        totalChunks: retrieval.totalChunks,
+        semanticCandidates: retrieval.semanticCandidates.length,
+        bm25Candidates: retrieval.bm25Candidates.length,
+        totalCandidates: retrieval.candidates.length,
 
-        fusionMethod: "RECIPROCAL_RANK_FUSION",
+        fusionMethod: retrieval.fusionMethod,
         rerankingMethod: "INTENT_AWARE_RERANKING",
 
-        // Original relevance-ranked search results.
-        results: rerankedResults,
+        results: retrieval.rankedResults,
 
-        // Optimized context for downstream AI usage.
-        contextOptimization: {
-          dynamicTopK: optimizedContext.dynamicTopK,
-          originalCandidates: optimizedContext.originalCandidates,
-          primaryChunks: optimizedContext.primaryChunks,
-          expandedChunks: optimizedContext.expandedChunks,
-          uniqueChunks: optimizedContext.uniqueChunks,
-          selectedChunks: optimizedContext.selectedChunks,
-          totalTokens: optimizedContext.totalTokens,
-          tokenBudget: optimizedContext.tokenBudget,
-          remainingTokens: optimizedContext.remainingTokens,
-        },
+        contextOptimization: optimizedContext
+          ? {
+              dynamicTopK: optimizedContext.dynamicTopK,
+              originalCandidates: optimizedContext.originalCandidates,
+              primaryChunks: optimizedContext.primaryChunks,
+              expandedChunks: optimizedContext.expandedChunks,
+              uniqueChunks: optimizedContext.uniqueChunks,
+              selectedChunks: optimizedContext.selectedChunks,
+              totalTokens: optimizedContext.totalTokens,
+              tokenBudget: optimizedContext.tokenBudget,
+              remainingTokens: optimizedContext.remainingTokens,
+            }
+          : null,
 
-        // Context chunks, including adjacent chunks.
-        context: optimizedContext.chunks,
+        context: optimizedContext?.chunks ?? [],
       },
     });
   } catch (error) {
-    console.error("RAG Hybrid Search Error:", error.message);
+    console.error("RAG Hybrid Search Error:", error);
 
     return res.status(500).json({
       success: false,
       message: "Failed to search documents.",
+      ...(process.env.NODE_ENV === "development" && {
+        error: error.message,
+      }),
     });
   }
 };

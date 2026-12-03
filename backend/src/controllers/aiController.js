@@ -1,177 +1,88 @@
 const prisma = require("../config/prisma");
-const { generateAIResponse } = require("../services/aiService");
-const { generateEmbeddings } = require("../services/rag/embeddingService");
-const { optimizeContext } = require("../services/rag/contextOptimizer");
-const { rerankCandidates } = require("../services/rag/rerankingService");
+const {
+  generateAIResponse,
+  extractSourceLabels,
+} = require("../services/aiService");
+
+const {
+  detectSearchIntent,
+  retrieveHybridContext,
+} = require("../services/rag/retrievalService");
 
 // ========================================
 // CONFIGURATION
 // ========================================
 
-const SEMANTIC_TOP_K = 20;
 const FINAL_TOP_K = 5;
 
 const CONTEXT_TOKEN_BUDGET = 3000;
 const CONTEXT_EXPANSION_LIMIT = 1;
-
-const MIN_SIMILARITY_THRESHOLD = 0.65;
-
-const NO_RELEVANT_CONTEXT_MESSAGE =
-  "Maaf, informasi untuk menjawab pertanyaan tersebut tidak ditemukan atau belum memiliki relevansi yang cukup dalam dokumen pembelajaran yang tersedia. Silakan ajukan pertanyaan berdasarkan materi yang sudah diunggah.";
+const PDF_RELEVANCE_THRESHOLD = 0.65;
 
 // ========================================
-// COSINE SIMILARITY
-// ========================================
-
-const cosineSimilarity = (vectorA, vectorB) => {
-  if (
-    !Array.isArray(vectorA) ||
-    !Array.isArray(vectorB) ||
-    vectorA.length !== vectorB.length ||
-    vectorA.length === 0
-  ) {
-    return 0;
-  }
-
-  let dotProduct = 0;
-  let magnitudeA = 0;
-  let magnitudeB = 0;
-
-  for (let i = 0; i < vectorA.length; i++) {
-    const valueA = vectorA[i];
-    const valueB = vectorB[i];
-
-    if (
-      typeof valueA !== "number" ||
-      typeof valueB !== "number" ||
-      !Number.isFinite(valueA) ||
-      !Number.isFinite(valueB)
-    ) {
-      return 0;
-    }
-
-    dotProduct += valueA * valueB;
-    magnitudeA += valueA * valueA;
-    magnitudeB += valueB * valueB;
-  }
-
-  if (magnitudeA === 0 || magnitudeB === 0) {
-    return 0;
-  }
-
-  const similarity =
-    dotProduct / (Math.sqrt(magnitudeA) * Math.sqrt(magnitudeB));
-
-  return Math.max(-1, Math.min(1, similarity));
-};
-
-// ========================================
-// SEARCH INTENT DETECTION
-// ========================================
-
-const detectSearchIntent = (query) => {
-  const normalizedQuery = query.toLowerCase().replace(/\s+/g, " ").trim();
-
-  // COMPARISON
-  if (
-    /\b(perbedaan|beda antara|bandingkan|dibandingkan|perbandingan|persamaan dan perbedaan|lebih baik|mana yang lebih)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "COMPARISON";
-  }
-
-  // DEFINITION
-  if (
-    /\b(apa itu|apa yang dimaksud|pengertian|definisi|arti dari|maksud dari|jelaskan arti|what is)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "DEFINITION";
-  }
-
-  // FUNCTION
-  if (
-    /\b(fungsi|kegunaan|peran|digunakan untuk|bertugas untuk|berfungsi sebagai)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "FUNCTION";
-  }
-
-  // EXAMPLES
-  if (
-    /\b(contoh|penerapan|implementasi|dalam kehidupan|misalnya|aplikasi|studi kasus)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "EXAMPLES";
-  }
-
-  // COMPONENTS
-  if (
-    /\b(komponen|bagian|elemen|unsur|struktur|terdiri dari|jenis jenis|jenis-jenis)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "COMPONENTS";
-  }
-
-  // BENEFITS
-  if (
-    /\b(manfaat|keuntungan|kelebihan|benefit|advantages|dampak positif)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "BENEFITS";
-  }
-
-  // EXPLANATION
-  if (
-    /\b(bagaimana|mengapa|kenapa|cara kerja|proses kerja|penyebab|alasan|jelaskan proses)\b/i.test(
-      normalizedQuery,
-    )
-  ) {
-    return "EXPLANATION";
-  }
-
-  return "GENERAL";
-};
-
-// ========================================
-// RETRIEVAL DIAGNOSTICS
+// HYBRID RETRIEVAL DIAGNOSTICS
 // ========================================
 
 const buildRetrievalDiagnostics = (
-  semanticResults = [],
-  rerankedResults = [],
+  semanticCandidates = [],
+  rankedResults = [],
   passedThreshold = false,
 ) => ({
-  topSimilarityScore: semanticResults[0]?.semanticScore ?? 0,
+  topSimilarityScore: semanticCandidates[0]?.semanticScore ?? 0,
 
-  topCandidates: semanticResults.slice(0, 5).map((chunk) => ({
+  topCandidates: semanticCandidates.slice(0, 5).map((chunk) => ({
     chunkId: chunk.chunkId,
     chunkIndex: chunk.chunkIndex,
-    similarityScore: Number(chunk.semanticScore.toFixed(4)),
+
+    similarityScore:
+      typeof chunk.semanticScore === "number"
+        ? Number(chunk.semanticScore.toFixed(4))
+        : 0,
   })),
 
-  rerankedCandidates: rerankedResults.slice(0, 5).map((chunk) => ({
+  rerankedCandidates: rankedResults.slice(0, 5).map((chunk) => ({
     chunkId: chunk.chunkId,
     chunkIndex: chunk.chunkIndex,
-    semanticScore: Number(chunk.semanticScore.toFixed(4)),
-    keywordScore: Number(chunk.keywordScore.toFixed(4)),
-    intentScore: chunk.intentScore,
-    rerankScore: Number(chunk.rerankScore.toFixed(4)),
+
+    semanticScore:
+      typeof chunk.semanticScore === "number"
+        ? Number(chunk.semanticScore.toFixed(4))
+        : 0,
+
+    keywordScore:
+      typeof chunk.keywordScore === "number"
+        ? Number(chunk.keywordScore.toFixed(4))
+        : 0,
+
+    intentScore: chunk.intentScore ?? 0,
+
+    rrfScore:
+      typeof chunk.rrfScore === "number"
+        ? Number(chunk.rrfScore.toFixed(6))
+        : 0,
+
+    normalizedRRFScore:
+      typeof chunk.normalizedRRFScore === "number"
+        ? Number(chunk.normalizedRRFScore.toFixed(4))
+        : 0,
+
+    rerankScore:
+      typeof chunk.rerankScore === "number"
+        ? Number(chunk.rerankScore.toFixed(4))
+        : 0,
+
     relevanceRank: chunk.relevanceRank,
   })),
 
-  relevanceThreshold: MIN_SIMILARITY_THRESHOLD,
+  // RRF does not use the previous cosine threshold of 0.65.
+  relevanceThreshold: PDF_RELEVANCE_THRESHOLD,
+
   passedThreshold,
 });
 
 // ========================================
 // RETRIEVE RELEVANT PDF CONTEXT
-// SEMANTIC SEARCH + INTENT-AWARE RERANKING
+// SHARED HYBRID RAG RETRIEVAL
 // ========================================
 
 const retrieveRelevantContext = async (userId, message) => {
@@ -186,6 +97,7 @@ const retrieveRelevantContext = async (userId, message) => {
         },
       },
     },
+
     include: {
       document: {
         select: {
@@ -209,16 +121,18 @@ const retrieveRelevantContext = async (userId, message) => {
       hasRelevantContext: false,
 
       metadata: {
-        searchMode: "SEMANTIC_COSINE",
+        searchMode: "HYBRID_BM25_RRF",
         detectedIntent: intent,
 
         totalChunks: 0,
         semanticCandidates: 0,
+        bm25Candidates: 0,
         relevantCandidates: 0,
         totalCandidates: 0,
 
-        retrievalMethod: "COSINE_SIMILARITY",
-        rankingMethod: "SEMANTIC_KEYWORD_INTENT_RERANKING",
+        retrievalMethod: "HYBRID_BM25_RRF",
+        fusionMethod: "RECIPROCAL_RANK_FUSION",
+        rankingMethod: "RRF_INTENT_AWARE_RERANKING",
 
         retrievalDiagnostics: buildRetrievalDiagnostics([], [], false),
 
@@ -227,85 +141,70 @@ const retrieveRelevantContext = async (userId, message) => {
     };
   }
 
-  // 4. Generate query embedding.
+  // 4. Execute the shared hybrid retrieval pipeline.
 
-  const queryEmbeddings = await generateEmbeddings(
-    [message],
-    "RETRIEVAL_QUERY",
-  );
+  const retrieval = await retrieveHybridContext(chunks, message, {
+    semanticTopK: 20,
+    bm25TopK: 20,
+    finalTopK: FINAL_TOP_K,
 
-  const queryVector = queryEmbeddings[0];
+    tokenBudget: CONTEXT_TOKEN_BUDGET,
 
-  if (
-    !Array.isArray(queryVector) ||
-    queryVector.length === 0 ||
-    !queryVector.every(
-      (value) => typeof value === "number" && Number.isFinite(value),
-    )
-  ) {
-    throw new Error("Failed to generate a valid query embedding.");
-  }
+    // Preserve the existing AI Assistant expansion behavior.
+    expansionLimit: CONTEXT_EXPANSION_LIMIT,
+  });
 
-  // 5. Calculate semantic similarity for every chunk.
+  const {
+    intent: detectedIntent,
+    semanticCandidates,
+    bm25Candidates,
+    candidates,
+    rankedResults,
+    optimizedContext,
+    retrievalMethod,
+    fusionMethod,
+    rankingMethod,
+  } = retrieval;
 
-  const semanticResults = chunks
-    .map((chunk) => {
-      const semanticScore = cosineSimilarity(queryVector, chunk.embedding);
+  const topSimilarityScore =
+    typeof semanticCandidates[0]?.semanticScore === "number"
+      ? semanticCandidates[0].semanticScore
+      : 0;
 
-      return {
-        id: chunk.id,
-        chunkId: chunk.id,
-        documentId: chunk.documentId,
-        chunkIndex: chunk.chunkIndex,
-        content: chunk.content,
-        document: chunk.document,
-
-        semanticScore,
-        score: semanticScore,
-      };
-    })
-    .sort((a, b) => b.semanticScore - a.semanticScore)
-    .slice(0, SEMANTIC_TOP_K);
-
-  // 6. Apply semantic similarity threshold.
-
-  const relevantResults = semanticResults.filter(
-    (chunk) => chunk.semanticScore >= MIN_SIMILARITY_THRESHOLD,
-  );
-
-  // 7. Apply intent-aware reranking.
-
-  const rerankedResults = rerankCandidates(relevantResults, message, intent);
-
-  // 8. Select final primary candidates.
-
-  const rankedResults = rerankedResults.slice(0, FINAL_TOP_K);
+  // 5. Build retrieval diagnostics.
 
   const retrievalDiagnostics = buildRetrievalDiagnostics(
-    semanticResults,
-    rerankedResults,
-    rankedResults.length > 0,
+    semanticCandidates,
+    rankedResults,
+    topSimilarityScore >= PDF_RELEVANCE_THRESHOLD,
   );
 
-  // 9. Handle no relevant context.
-
-  if (rankedResults.length === 0) {
+  // 6. Handle queries below the PDF relevance threshold.
+  if (
+    !optimizedContext ||
+    rankedResults.length === 0 ||
+    topSimilarityScore < PDF_RELEVANCE_THRESHOLD
+  ) {
     return {
       context: "",
       sources: [],
       hasRelevantContext: false,
 
       metadata: {
-        searchMode: "SEMANTIC_COSINE",
-        detectedIntent: intent,
+        searchMode: retrievalMethod,
+        detectedIntent: detectedIntent ?? intent,
 
         totalChunks: chunks.length,
-        semanticCandidates: semanticResults.length,
-        relevantCandidates: relevantResults.length,
-        totalCandidates: 0,
 
-        retrievalMethod: "COSINE_SIMILARITY",
-        rankingMethod: "SEMANTIC_KEYWORD_INTENT_RERANKING",
+        semanticCandidates: semanticCandidates.length,
+        bm25Candidates: bm25Candidates.length,
+
+        relevantCandidates: candidates.length,
+        totalCandidates: rankedResults.length,
+
+        retrievalMethod,
+        fusionMethod,
+        rankingMethod,
 
         retrievalDiagnostics,
 
@@ -314,39 +213,25 @@ const retrieveRelevantContext = async (userId, message) => {
     };
   }
 
-  // 10. Prepare all chunks for adjacent chunk expansion.
-
-  const allChunks = chunks.map((chunk) => ({
-    id: chunk.id,
-    documentId: chunk.documentId,
-    chunkIndex: chunk.chunkIndex,
-    content: chunk.content,
-    document: chunk.document,
-  }));
-
-  // 11. Optimize retrieved context.
-
-  const optimizedContext = optimizeContext(rankedResults, allChunks, {
-    intent,
-    tokenBudget: CONTEXT_TOKEN_BUDGET,
-    maxTopK: FINAL_TOP_K,
-    expansionLimit: CONTEXT_EXPANSION_LIMIT,
-  });
-
-  // 12. Build source attribution.
+  // 7. Extract optimized chunks.
 
   const selectedChunks = optimizedContext.chunks;
 
+  // 8. Build source attribution.
+
   const sources = selectedChunks.map((chunk, index) => ({
     sourceNumber: index + 1,
-    documentId: chunk.document.id,
-    documentName: chunk.document.originalName,
+
+    documentId: chunk.document?.id ?? chunk.documentId,
+    documentName: chunk.document?.originalName ?? "Unknown document",
+
     chunkId: chunk.id,
     chunkIndex: chunk.chunkIndex,
 
-    sourceRole: chunk.sourceRole,
+    sourceRole: chunk.sourceRole ?? "PRIMARY",
     parentChunkId: chunk.parentChunkId || null,
 
+    // Preserve the original score field for frontend compatibility.
     score: typeof chunk.score === "number" ? Number(chunk.score.toFixed(4)) : 0,
 
     semanticScore:
@@ -365,9 +250,28 @@ const retrieveRelevantContext = async (userId, message) => {
       typeof chunk.rerankScore === "number"
         ? Number(chunk.rerankScore.toFixed(4))
         : null,
+
+    rrfScore:
+      typeof chunk.rrfScore === "number"
+        ? Number(chunk.rrfScore.toFixed(6))
+        : null,
+
+    normalizedRRFScore:
+      typeof chunk.normalizedRRFScore === "number"
+        ? Number(chunk.normalizedRRFScore.toFixed(4))
+        : null,
+
+    bm25Score:
+      typeof chunk.bm25Score === "number"
+        ? Number(chunk.bm25Score.toFixed(4))
+        : null,
+
+    semanticRank: chunk.semanticRank ?? null,
+    bm25Rank: chunk.bm25Rank ?? null,
+    relevanceRank: chunk.relevanceRank ?? null,
   }));
 
-  // 13. Build context for Gemini.
+  // 9. Build context for Gemini.
 
   const context = selectedChunks
     .map((chunk, index) => {
@@ -385,24 +289,28 @@ ${chunk.content}
     })
     .join("\n");
 
-  // 14. Return retrieval results and metadata.
+  // 10. Return retrieval results and metadata.
 
   return {
     context,
     sources,
-    hasRelevantContext: true,
+    hasRelevantContext: selectedChunks.length > 0,
 
     metadata: {
-      searchMode: "SEMANTIC_COSINE",
-      detectedIntent: intent,
+      searchMode: retrievalMethod,
+      detectedIntent: detectedIntent ?? intent,
 
       totalChunks: chunks.length,
-      semanticCandidates: semanticResults.length,
-      relevantCandidates: relevantResults.length,
+
+      semanticCandidates: semanticCandidates.length,
+      bm25Candidates: bm25Candidates.length,
+
+      relevantCandidates: candidates.length,
       totalCandidates: rankedResults.length,
 
-      retrievalMethod: "COSINE_SIMILARITY",
-      rankingMethod: "SEMANTIC_KEYWORD_INTENT_RERANKING",
+      retrievalMethod,
+      fusionMethod,
+      rankingMethod,
 
       retrievalDiagnostics,
 
@@ -482,10 +390,13 @@ const chatWithAI = async (req, res) => {
       where: {
         sessionId: parsedSessionId,
       },
+
       orderBy: {
         createdAt: "desc",
       },
+
       take: 12,
+
       select: {
         role: true,
         content: true,
@@ -494,7 +405,7 @@ const chatWithAI = async (req, res) => {
 
     const history = previousMessages.reverse();
 
-    // 5. Retrieve semantic RAG context.
+    // 5. Retrieve hybrid RAG context.
 
     const { context, sources, metadata, hasRelevantContext } =
       await retrieveRelevantContext(userId, message.trim());
@@ -511,13 +422,18 @@ const chatWithAI = async (req, res) => {
 
     // 7. Generate response.
 
-    const answer = hasRelevantContext
-      ? await generateAIResponse({
-          message: message.trim(),
-          history,
-          context,
-        })
-      : NO_RELEVANT_CONTEXT_MESSAGE;
+    const answer = await generateAIResponse({
+      message: message.trim(),
+      history,
+      context: hasRelevantContext ? context : "",
+    });
+
+    // Only show PDF references that are explicitly cited in the final answer.
+    const citedSourceLabels = extractSourceLabels(answer);
+    const citedSourceNumbers = new Set(citedSourceLabels);
+    const displayedSources = citedSourceLabels.length > 0
+      ? sources.filter((source) => citedSourceNumbers.has(source.sourceNumber))
+      : [];
 
     // 8. Save AI response.
 
@@ -540,8 +456,10 @@ const chatWithAI = async (req, res) => {
       where: {
         id: parsedSessionId,
       },
+
       data: {
         updatedAt: new Date(),
+
         ...(session.title === "New Chat" ? { title: generatedTitle } : {}),
       },
     });
@@ -555,7 +473,7 @@ const chatWithAI = async (req, res) => {
       data: {
         sessionId: parsedSessionId,
         answer,
-        sources,
+        sources: displayedSources,
         retrieval: metadata,
         userMessage: savedUserMessage,
         assistantMessage,

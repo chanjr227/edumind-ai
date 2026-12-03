@@ -1,0 +1,511 @@
+.exam-page {
+  width: 100%;
+  color: #e8edf8;
+}
+
+.exam-page-header,
+.exam-taking-header,
+.exam-modal-header,
+.exam-modal-footer,
+.exam-question-heading,
+.exam-question-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exam-page-header {
+  margin-bottom: 26px;
+}
+
+.exam-eyebrow {
+  color: #79a7ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.exam-page-header h1,
+.exam-taking-header h1 {
+  margin: 7px 0 5px;
+  font-size: 28px;
+}
+
+.exam-page-header p {
+  margin: 0;
+  color: #91a0ba;
+}
+
+.exam-primary-button,
+.exam-actions button,
+.exam-toolbar select,
+.exam-question-heading button,
+.exam-question-card-header button,
+.student-exam-card button,
+.exam-submit-bar button {
+  border: 1px solid #315073;
+  border-radius: 8px;
+  background: #172944;
+  color: #dbeafe;
+  cursor: pointer;
+}
+
+.exam-primary-button {
+  border: 0;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #3478f6, #6257e8);
+  color: white;
+  font-weight: 700;
+}
+
+.exam-alert {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.exam-alert.success {
+  border: 1px solid #287a6255;
+  background: #123c354d;
+  color: #8de5c1;
+}
+
+.exam-alert.error {
+  border: 1px solid #a33d5055;
+  background: #49232c55;
+  color: #ff9eaa;
+}
+
+.exam-toolbar {
+  margin-bottom: 16px;
+}
+
+.exam-toolbar select {
+  padding: 10px 12px;
+}
+
+.exam-table-card,
+.student-exam-card,
+.exam-modal,
+.exam-taking {
+  border: 1px solid #26334c;
+  border-radius: 13px;
+  background: #111c30;
+}
+
+.exam-table-card {
+  overflow: hidden;
+}
+
+.exam-table-wrap {
+  overflow-x: auto;
+}
+
+.exam-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.exam-table th,
+.exam-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #26334c;
+  text-align: left;
+  font-size: 13px;
+}
+
+.exam-table td small {
+  display: block;
+  margin-top: 5px;
+  color: #7f91ad;
+}
+
+.exam-status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.exam-status.draft {
+  background: #554719;
+  color: #fde68a;
+}
+
+.exam-status.published {
+  background: #183c2d;
+  color: #86efac;
+}
+
+.exam-status.closed {
+  background: #4a2631;
+  color: #fda4af;
+}
+
+.exam-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.exam-actions button {
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+.exam-actions button.danger {
+  border-color: #713341;
+  color: #fda4af;
+}
+
+.exam-empty {
+  padding: 60px 20px;
+  color: #8293ae;
+  text-align: center;
+}
+
+.exam-modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #050914cc;
+}
+
+.exam-modal {
+  width: min(880px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.exam-modal-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 18px 20px;
+  border-bottom: 1px solid #26334c;
+  background: #111c30;
+}
+
+.exam-modal-header h2 {
+  margin: 0;
+}
+
+.exam-modal-header button {
+  border: 0;
+  background: transparent;
+  color: #9eb0cb;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.exam-form {
+  padding: 20px;
+}
+
+.exam-form-grid,
+.exam-check-grid,
+.exam-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.exam-form label,
+.exam-question-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #aab8ce;
+  font-size: 12px;
+}
+
+.exam-form input,
+.exam-form textarea,
+.exam-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #304160;
+  border-radius: 7px;
+  background: #0b1527;
+  color: #e8edf8;
+}
+
+.exam-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.exam-description-field {
+  margin-top: 14px;
+}
+
+.exam-check-grid {
+  grid-template-columns: repeat(2, max-content);
+  margin-top: 14px;
+}
+
+.exam-check-grid label {
+  flex-direction: row;
+  align-items: center;
+}
+
+.exam-check-grid input {
+  width: auto;
+}
+
+.exam-question-editor {
+  margin-top: 20px;
+}
+
+.exam-ai-generator {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #2d4f7d;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #102845, #111c30);
+}
+
+.exam-ai-generator-heading h3 {
+  margin: 6px 0 14px;
+  font-size: 16px;
+}
+
+.exam-generator-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.exam-generator-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #aab8ce;
+  font-size: 12px;
+}
+
+.exam-generator-grid select[multiple] {
+  min-height: 82px;
+}
+
+.exam-selected-pdf-count {
+  color: #93c5fd;
+  font-size: 11px;
+}
+
+.exam-pdf-checkbox-list {
+  display: grid;
+  max-height: 130px;
+  gap: 6px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #304160;
+  border-radius: 7px;
+  background: #0b1527;
+}
+
+.exam-pdf-checkbox-list label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.exam-pdf-checkbox-list input {
+  width: auto;
+  margin: 0;
+}
+
+.exam-generator-note {
+  margin: 0 0 12px;
+  color: #f6c35b;
+  font-size: 12px;
+}
+
+.exam-question-heading {
+  margin-bottom: 10px;
+}
+
+.exam-question-heading h3 {
+  margin: 0;
+}
+
+.exam-question-heading button,
+.exam-question-card-header button {
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+.exam-question-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid #2b3a54;
+  border-radius: 9px;
+  background: #0d182a;
+}
+
+.exam-question-card-header {
+  grid-column: 1 / -1;
+  color: #cbd9ef;
+}
+
+.exam-option-grid {
+  grid-column: 1 / -1;
+}
+
+.exam-modal-footer {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.exam-modal-footer .secondary,
+.exam-submit-bar button {
+  border: 1px solid #315073;
+  border-radius: 8px;
+  padding: 11px 15px;
+  background: #172944;
+  color: #dbeafe;
+  cursor: pointer;
+}
+
+.student-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.student-exam-card {
+  padding: 20px;
+}
+
+.student-exam-card h2 {
+  margin: 14px 0 8px;
+  font-size: 18px;
+}
+
+.student-exam-card p {
+  min-height: 38px;
+  color: #91a0ba;
+  font-size: 13px;
+}
+
+.student-exam-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.student-exam-meta span {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #19283f;
+  color: #9eb0cb;
+  font-size: 10px;
+}
+
+.student-exam-card button {
+  width: 100%;
+  padding: 10px;
+}
+
+.exam-submitted {
+  padding: 10px;
+  border-radius: 8px;
+  background: #183c2d;
+  color: #86efac;
+  text-align: center;
+  font-size: 12px;
+}
+
+.exam-taking {
+  padding: 22px;
+}
+
+.exam-deadline {
+  color: #91a0ba;
+  text-align: right;
+  font-size: 11px;
+}
+
+.exam-deadline strong {
+  display: block;
+  margin-top: 4px;
+  color: #93c5fd;
+  font-size: 16px;
+}
+
+.exam-taking-content {
+  display: grid;
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.student-question {
+  padding: 16px;
+  border: 1px solid #2b3a54;
+  border-radius: 9px;
+  background: #0d182a;
+}
+
+.student-question-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.student-question-title span {
+  color: #79a7ff;
+  font-size: 11px;
+}
+
+.student-options {
+  display: grid;
+  gap: 8px;
+}
+
+.student-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #26334c;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.exam-submit-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .exam-generator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-form-grid,
+  .exam-question-card,
+  .exam-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-table th:nth-child(3),
+  .exam-table td:nth-child(3) {
+    display: none;
+  }
+}
