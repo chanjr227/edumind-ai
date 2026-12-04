@@ -27,6 +27,7 @@ const ragRoutes = require("./routes/ragRoutes");
 const evaluationRoutes = require("./routes/evaluationRoutes");
 const examRoutes = require("./routes/examRoutes");
 const questionBankRoutes = require("./routes/questionBankRoutes");
+const teacherAnalyticsRoutes = require("./routes/teacherAnalyticsRoutes");
 
 // Initialize Express
 const app = express();
@@ -77,6 +78,7 @@ app.use("/api/rag", ragRoutes);
 app.use("/api/evaluations", evaluationRoutes);
 app.use("/api/exams", examRoutes);
 app.use("/api/question-bank", questionBankRoutes);
+app.use("/api/teacher-analytics", teacherAnalyticsRoutes);
 
 // ========================================
 // HEALTH CHECK

@@ -157,7 +157,7 @@ const createUser = async (req, res) => {
     // Validate email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailRegex.test(normalizedEmail)) {
+    if (normalizedEmail.length > 191 || !emailRegex.test(normalizedEmail)) {
       return res.status(400).json({
         success: false,
         message: "Invalid email format",
@@ -470,6 +470,13 @@ const updateUserStatus = async (req, res) => {
       });
     }
 
+    if (Number(req.user.id) === id && !isActive) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot deactivate your own account",
+      });
+    }
+
     // Check whether user exists
     const existingUser = await prisma.user.findUnique({
       where: { id },
@@ -562,10 +569,61 @@ const deleteUser = async (req, res) => {
       });
     }
 
-    // Delete user
-    await prisma.user.delete({
-      where: { id },
-    });
+    const deletion = await prisma.$transaction(
+      async (transaction) => {
+        const [
+          courses,
+          enrollments,
+          lessonProgress,
+          reviews,
+          certificates,
+          chatSessions,
+          ragDocuments,
+          exams,
+          examAttempts,
+          questionBankItems,
+        ] = await Promise.all([
+          transaction.course.count({ where: { createdById: id } }),
+          transaction.courseEnrollment.count({ where: { studentId: id } }),
+          transaction.lessonProgress.count({ where: { studentId: id } }),
+          transaction.courseReview.count({ where: { studentId: id } }),
+          transaction.courseCertificate.count({ where: { studentId: id } }),
+          transaction.chatSession.count({ where: { userId: id } }),
+          transaction.ragDocument.count({ where: { userId: id } }),
+          transaction.exam.count({ where: { createdById: id } }),
+          transaction.examAttempt.count({ where: { studentId: id } }),
+          transaction.questionBankItem.count({ where: { createdById: id } }),
+        ]);
+
+        const linkedData = [
+          courses && `${courses} course(s)`,
+          enrollments && `${enrollments} enrollment(s)`,
+          lessonProgress && `${lessonProgress} lesson progress record(s)`,
+          reviews && `${reviews} review(s)`,
+          certificates && `${certificates} certificate(s)`,
+          chatSessions && `${chatSessions} chat session(s)`,
+          ragDocuments && `${ragDocuments} document(s)`,
+          exams && `${exams} exam(s)`,
+          examAttempts && `${examAttempts} exam attempt(s)`,
+          questionBankItems && `${questionBankItems} question bank item(s)`,
+        ].filter(Boolean);
+
+        if (linkedData.length > 0) {
+          return { linkedData };
+        }
+
+        await transaction.user.delete({ where: { id } });
+        return { linkedData: [] };
+      },
+      { isolationLevel: "Serializable" },
+    );
+
+    if (deletion.linkedData.length > 0) {
+      return res.status(409).json({
+        success: false,
+        message: `Cannot delete account because related data still exists: ${deletion.linkedData.join(", ")}`,
+      });
+    }
 
     return res.status(200).json({
       success: true,
@@ -587,6 +645,20 @@ const deleteUser = async (req, res) => {
       return res.status(409).json({
         success: false,
         message: "Cannot delete user because related data still exists",
+      });
+    }
+
+    if (error.code === "P2034") {
+      return res.status(409).json({
+        success: false,
+        message: "Account data changed during deletion. Refresh the list and try again.",
+      });
+    }
+
+    if (error.code === "P2025") {
+      return res.status(404).json({
+        success: false,
+        message: "User no longer exists",
       });
     }
 

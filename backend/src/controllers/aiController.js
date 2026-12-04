@@ -2,7 +2,12 @@ const prisma = require("../config/prisma");
 const {
   generateAIResponse,
   extractSourceLabels,
+  generateTeacherPerformanceInsights,
 } = require("../services/aiService");
+const {
+  createPrivacySafeAnalysisData,
+  getTeacherAnalytics,
+} = require("../services/teacherAnalyticsService");
 
 const {
   detectSearchIntent,
@@ -675,10 +680,74 @@ const chatWithAI = async (req, res) => {
   }
 };
 
+const analyzeTeacherPerformance = async (req, res) => {
+  try {
+    if (req.body?.courseId === undefined) {
+      return res.status(400).json({
+        success: false,
+        message: "Course ID wajib diisi.",
+      });
+    }
+
+    const analytics = await getTeacherAnalytics(req.user, req.body?.courseId);
+
+    if (analytics.error) {
+      return res.status(analytics.error.status).json({
+        success: false,
+        message: analytics.error.message,
+      });
+    }
+
+    const aggregateData = createPrivacySafeAnalysisData(analytics);
+
+    if (aggregateData.error) {
+      return res.status(aggregateData.error.status).json({
+        success: false,
+        message: aggregateData.error.message,
+      });
+    }
+
+    const analysis = await generateTeacherPerformanceInsights(aggregateData);
+
+    return res.status(200).json({
+      success: true,
+      message: "Student performance analysis generated successfully.",
+      data: {
+        analysis,
+        privacyNotice:
+          "AI hanya menerima ringkasan agregat kelas, bukan nama atau nilai individual murid.",
+      },
+    });
+  } catch (error) {
+    console.error("Teacher performance analysis error:", error);
+
+    const status = error.status || error.statusCode;
+    if (status === 429) {
+      return res.status(429).json({
+        success: false,
+        message: "Gemini API quota exceeded. Please try again later.",
+      });
+    }
+
+    if (status === 503) {
+      return res.status(503).json({
+        success: false,
+        message: "AI service is temporarily unavailable. Please try again.",
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to analyze student performance.",
+    });
+  }
+};
+
 // ========================================
 // EXPORTS
 // ========================================
 
 module.exports = {
   chatWithAI,
+  analyzeTeacherPerformance,
 };

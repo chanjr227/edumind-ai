@@ -12,6 +12,8 @@ import {
   LogOut,
   Award,
   ClipboardCheck,
+  Users,
+  UserRound,
 } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
@@ -91,6 +93,15 @@ function DashboardLayout() {
           },
         ]
       : []),
+    ...(role === "TEACHER" || isAdmin
+      ? [
+          {
+            label: "Student Performance",
+            icon: <Users size={18} />,
+            path: "/teacher-analytics",
+          },
+        ]
+      : []),
     ...(isAdmin
       ? [
           {
@@ -102,6 +113,15 @@ function DashboardLayout() {
             label: "RAG Evaluation",
             icon: <Activity size={18} />,
             path: "/rag-evaluation",
+          },
+        ]
+      : []),
+    ...(role === "SUPER_ADMIN"
+      ? [
+          {
+            label: "Manajemen Akun",
+            icon: <UserRound size={18} />,
+            path: "/account-management",
           },
         ]
       : []),
@@ -119,6 +139,8 @@ function DashboardLayout() {
     "/rag-evaluation": "RAG Evaluation",
     "/exam-management": "Exam Management",
     "/exams": "My Exams",
+    "/teacher-analytics": "Student Performance",
+    "/account-management": "Manajemen Akun",
   };
 
   const currentTitle = pageTitles[location.pathname] ?? "EduMind AI";

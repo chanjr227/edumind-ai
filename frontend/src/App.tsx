@@ -16,6 +16,8 @@ import DocumentSearch from "./pages/DocumentSearch";
 import RAGEvaluation from "./pages/RAGEvaluation";
 import ExamManagement from "./pages/ExamManagement";
 import StudentExams from "./pages/StudentExams";
+import TeacherAnalytics from "./pages/TeacherAnalytics";
+import AccountManagement from "./pages/AccountManagement";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -95,6 +97,10 @@ function App() {
             }
           >
             <Route path="/courses" element={<CourseManagement />} />
+            <Route
+              path="/teacher-analytics"
+              element={<TeacherAnalytics />}
+            />
           </Route>
 
           {/* RAG EVALUATION - ADMIN ONLY */}
@@ -104,6 +110,13 @@ function App() {
           >
             <Route path="/rag-evaluation" element={<RAGEvaluation />} />
             <Route path="/exam-management" element={<ExamManagement />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={["SUPER_ADMIN"]} />}>
+            <Route
+              path="/account-management"
+              element={<AccountManagement />}
+            />
           </Route>
         </Route>
       </Route>
