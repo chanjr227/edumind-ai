@@ -15,12 +15,20 @@ export interface AISource {
   score: number;
 }
 
+export interface AILessonSource {
+  sourceNumber: number;
+  lessonId: number;
+  lessonTitle: string;
+  courseTitle: string;
+}
+
 export interface AIMessage {
   id: string;
   role: AIMessageRole;
   content: string;
   createdAt: Date;
   sources?: AISource[];
+  lessonSource?: AILessonSource | null;
 }
 
 export interface ChatSession {
@@ -73,6 +81,7 @@ interface ChatResponseData {
   sessionId: number;
   answer: string;
   sources?: AISource[];
+  lessonSource?: AILessonSource | null;
 }
 
 // ========================================
@@ -183,10 +192,12 @@ export const aiService = {
   async sendMessage(
     sessionId: number,
     message: string,
+    lessonId?: number,
   ): Promise<ChatResponseData> {
     const response = await api.post<ApiResponse<ChatResponseData>>("/ai/chat", {
       sessionId,
       message,
+      ...(lessonId !== undefined ? { lessonId } : {}),
     });
 
     const result = response.data;
@@ -200,6 +211,7 @@ export const aiService = {
       sessionId: data.sessionId,
       answer: data.answer,
       sources: Array.isArray(data.sources) ? data.sources : [],
+      lessonSource: data.lessonSource ?? null,
     };
   },
 

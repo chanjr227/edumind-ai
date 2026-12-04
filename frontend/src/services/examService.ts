@@ -70,6 +70,32 @@ export interface ExamPdfSource {
   name: string;
 }
 
+export interface QuestionBankPreviewRow {
+  rowNumber: number;
+  valid: boolean;
+  errors: string[];
+  question: {
+    type: QuestionType;
+    prompt: string;
+    options: string[] | null;
+    correctAnswer: string;
+    points: number;
+    difficulty: "mudah" | "sedang" | "sulit";
+    source: "EXCEL";
+  };
+}
+
+export interface QuestionBankItem {
+  id: number;
+  type: QuestionType;
+  prompt: string;
+  options: string[] | null;
+  correctAnswer: string;
+  points: number;
+  difficulty: "mudah" | "sedang" | "sulit";
+  source: "EXCEL" | "AI_PDF";
+}
+
 interface ExamResponse {
   success: boolean;
   message?: string;
@@ -102,13 +128,67 @@ const getErrorMessage = (error: unknown, fallback: string) => {
       "message" in data &&
       typeof data.message === "string"
     ) {
-      return data.message;
+      const detail =
+        "error" in data && typeof data.error === "string" ? data.error : "";
+      return detail ? `${data.message}: ${detail}` : data.message;
     }
   }
   return fallback;
 };
 
 export const examService = {
+  async downloadQuestionTemplate() {
+    const response = await api.get("/question-bank/template", {
+      responseType: "blob",
+    });
+    const url = URL.createObjectURL(response.data);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "edumind-question-template.xlsx";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  },
+
+  async previewQuestionExcel(courseId: number, file: File) {
+    const formData = new FormData();
+    formData.append("courseId", String(courseId));
+    formData.append("file", file);
+    const response = await api.post<{
+      success: boolean;
+      message?: string;
+      data?: {
+        totalRows: number;
+        validCount: number;
+        invalidCount: number;
+        rows: QuestionBankPreviewRow[];
+      };
+    }>("/question-bank/preview", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return response.data;
+  },
+
+  async importQuestionBank(courseId: number, questions: QuestionBankPreviewRow[]) {
+    const response = await api.post<{
+      success: boolean;
+      message?: string;
+      data?: { importedCount: number };
+    }>("/question-bank/import", {
+      courseId,
+      questions: questions.map((row) => row.question),
+    });
+    return response.data;
+  },
+
+  async getQuestionBank(courseId: number) {
+    const response = await api.get<{
+      success: boolean;
+      message?: string;
+      data?: { total: number; questions: QuestionBankItem[] };
+    }>("/question-bank", { params: { courseId } });
+    return response.data;
+  },
+
   async getAdminExams(status?: ExamStatus) {
     const response = await api.get<ExamResponse>("/exams/admin", {
       params: status ? { status } : undefined,

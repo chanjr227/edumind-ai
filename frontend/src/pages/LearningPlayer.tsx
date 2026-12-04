@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import LessonAIChat from "../components/LessonAIChat";
 import api from "../services/api";
+import { sanitizeLessonHtml } from "../utils/sanitizeLessonHtml";
 import "../styles/LearningPlayer.css";
 
 interface LessonProgress {
@@ -15,6 +17,7 @@ interface Lesson {
   sectionId: number;
   title: string;
   content: string | null;
+  pdfUrl: string | null;
   videoUrl: string | null;
   durationMinutes: number | null;
   order: number;
@@ -68,6 +71,7 @@ interface LessonContentResponse {
       sectionId: number;
       title: string;
       content: string | null;
+      pdfUrl: string | null;
       videoUrl: string | null;
       durationMinutes: number | null;
       order: number;
@@ -96,6 +100,51 @@ interface CompleteLessonResponse {
   };
 }
 
+function LessonVideo({ videoUrl }: { videoUrl: string }) {
+  const [protectedSource, setProtectedSource] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const isProtectedAsset = videoUrl.startsWith("/lessons/assets/");
+
+  useEffect(() => {
+    if (!isProtectedAsset) return;
+
+    let active = true;
+    let objectUrl = "";
+
+    api
+      .get<Blob>(videoUrl, { responseType: "blob" })
+      .then((response) => {
+        objectUrl = URL.createObjectURL(response.data);
+        if (active) {
+          setProtectedSource(objectUrl);
+        } else {
+          URL.revokeObjectURL(objectUrl);
+        }
+      })
+      .catch(() => {
+        if (active) setError("Video lesson gagal dimuat.");
+      });
+
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isProtectedAsset, videoUrl]);
+
+  const src = isProtectedAsset ? protectedSource : videoUrl;
+
+  if (error) {
+    return <p className="learning-media-error" role="alert">{error}</p>;
+  }
+  if (!src) return <p className="learning-media-loading">Memuat video...</p>;
+
+  return (
+    <video src={src} controls preload="metadata">
+      Your browser does not support video playback.
+    </video>
+  );
+}
+
 function LearningPlayer() {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
@@ -114,6 +163,7 @@ function LearningPlayer() {
   const [isLoading, setIsLoading] = useState(true);
   const [isLessonLoading, setIsLessonLoading] = useState(false);
   const [isCompleting, setIsCompleting] = useState(false);
+  const [isPdfLoading, setIsPdfLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -272,6 +322,30 @@ function LearningPlayer() {
     }
   };
 
+  const handleDownloadPdf = async () => {
+    if (!selectedLesson?.pdfUrl || isPdfLoading) return;
+
+    try {
+      setIsPdfLoading(true);
+      setError("");
+
+      const response = await api.get<Blob>(selectedLesson.pdfUrl, {
+        responseType: "blob",
+      });
+      const objectUrl = URL.createObjectURL(response.data);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = `${selectedLesson.title}.pdf`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    } catch (downloadError) {
+      console.error("Download lesson PDF error:", downloadError);
+      setError("PDF lesson gagal diunduh.");
+    } finally {
+      setIsPdfLoading(false);
+    }
+  };
+
   // ========================================
   // LOADING STATE
   // ========================================
@@ -411,13 +485,10 @@ function LearningPlayer() {
 
               {selectedLesson.videoUrl && (
                 <div className="learning-video">
-                  <video
-                    src={selectedLesson.videoUrl}
-                    controls
-                    preload="metadata"
-                  >
-                    Your browser does not support video playback.
-                  </video>
+                  <LessonVideo
+                    key={selectedLesson.videoUrl}
+                    videoUrl={selectedLesson.videoUrl}
+                  />
                 </div>
               )}
 
@@ -425,13 +496,32 @@ function LearningPlayer() {
                 <h3>Lesson Material</h3>
 
                 {selectedLesson.content ? (
-                  <div className="learning-material-content">
-                    {selectedLesson.content}
-                  </div>
+                  <div
+                    className="learning-material-content"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeLessonHtml(selectedLesson.content),
+                    }}
+                  />
                 ) : (
                   <p>No lesson material available yet.</p>
                 )}
+                {selectedLesson.pdfUrl && (
+                  <button
+                    type="button"
+                    className="learning-pdf-button"
+                    onClick={() => void handleDownloadPdf()}
+                    disabled={isPdfLoading}
+                  >
+                    {isPdfLoading ? "Mengunduh PDF..." : "Unduh materi PDF"}
+                  </button>
+                )}
               </article>
+
+              <LessonAIChat
+                key={selectedLesson.id}
+                lessonId={selectedLesson.id}
+                lessonTitle={selectedLesson.title}
+              />
 
               <div className="learning-lesson-actions">
                 <div>

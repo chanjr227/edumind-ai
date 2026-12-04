@@ -26,6 +26,7 @@ const chatSessionRoutes = require("./routes/chatSessionRoutes");
 const ragRoutes = require("./routes/ragRoutes");
 const evaluationRoutes = require("./routes/evaluationRoutes");
 const examRoutes = require("./routes/examRoutes");
+const questionBankRoutes = require("./routes/questionBankRoutes");
 
 // Initialize Express
 const app = express();
@@ -75,6 +76,7 @@ app.use("/api/rag", ragRoutes);
 // Evaluation Dashboard
 app.use("/api/evaluations", evaluationRoutes);
 app.use("/api/exams", examRoutes);
+app.use("/api/question-bank", questionBankRoutes);
 
 // ========================================
 // HEALTH CHECK

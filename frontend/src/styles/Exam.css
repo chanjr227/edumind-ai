@@ -262,6 +262,169 @@
   margin-top: 20px;
 }
 
+.exam-excel-import {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #315d78;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #10243a, #111c30);
+}
+
+.exam-excel-heading,
+.exam-excel-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exam-excel-heading h3 {
+  margin: 6px 0 14px;
+  font-size: 16px;
+}
+
+.exam-excel-heading button,
+.exam-excel-preview button {
+  padding: 9px 12px;
+  border: 1px solid #315073;
+  border-radius: 8px;
+  background: #172944;
+  color: #dbeafe;
+  cursor: pointer;
+}
+
+.exam-excel-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #aab8ce;
+  font-size: 12px;
+}
+
+.exam-excel-upload input {
+  max-width: 480px;
+  padding: 8px;
+  border: 1px solid #304160;
+  border-radius: 7px;
+  background: #0b1527;
+  color: #e8edf8;
+}
+
+.exam-excel-preview {
+  margin-top: 14px;
+}
+
+.exam-excel-preview-list {
+  display: grid;
+  max-height: 220px;
+  gap: 7px;
+  margin: 10px 0 12px;
+  overflow-y: auto;
+}
+
+.exam-excel-preview-list > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.exam-excel-preview-list > div.valid {
+  border: 1px solid #287a6255;
+  background: #123c354d;
+  color: #b7f3d7;
+}
+
+.exam-excel-preview-list > div.invalid {
+  border: 1px solid #a33d5055;
+  background: #49232c55;
+  color: #ffc0c7;
+}
+
+.exam-excel-preview-list > div > div {
+  display: grid;
+  gap: 4px;
+}
+
+.exam-excel-preview-list small {
+  max-width: 45%;
+  text-align: right;
+}
+
+.exam-question-bank {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #3c5077;
+  border-radius: 10px;
+  background: #101d32;
+}
+
+.exam-question-bank-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.exam-question-bank-heading h3 {
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+
+.exam-question-bank-heading strong {
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+.exam-question-bank-list {
+  display: grid;
+  max-height: 260px;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.exam-question-bank-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #2b3a54;
+  border-radius: 8px;
+  background: #0d182a;
+}
+
+.exam-question-bank-item > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.exam-question-bank-item strong {
+  color: #e8edf8;
+  font-size: 12px;
+}
+
+.exam-question-bank-item span {
+  color: #8798b4;
+  font-size: 10px;
+}
+
+.exam-question-bank-item button {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border: 1px solid #315073;
+  border-radius: 7px;
+  background: #172944;
+  color: #dbeafe;
+  cursor: pointer;
+  font-size: 11px;
+}
+
 .exam-ai-generator {
   padding: 16px;
   margin-bottom: 16px;

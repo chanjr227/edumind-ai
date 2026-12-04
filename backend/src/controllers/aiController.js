@@ -18,6 +18,80 @@ const FINAL_TOP_K = 5;
 const CONTEXT_TOKEN_BUDGET = 3000;
 const CONTEXT_EXPANSION_LIMIT = 1;
 const PDF_RELEVANCE_THRESHOLD = 0.65;
+const MAX_LESSON_CONTEXT_CHARS = 8000;
+
+const extractLessonText = (content) =>
+  content
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const getAccessibleLesson = async (lessonId, user) => {
+  const lesson = await prisma.courseLesson.findUnique({
+    where: { id: lessonId },
+    include: {
+      section: {
+        include: {
+          course: {
+            select: {
+              id: true,
+              title: true,
+              createdById: true,
+              status: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!lesson) {
+    return { error: { status: 404, message: "Lesson not found." } };
+  }
+
+  const course = lesson.section.course;
+  const isCourseManager =
+    ["SUPER_ADMIN", "ADMIN"].includes(user.role) ||
+    (user.role === "TEACHER" && Number(user.id) === course.createdById);
+
+  if (isCourseManager) {
+    return { lesson, course };
+  }
+
+  if (user.role !== "STUDENT" || course.status !== "PUBLISHED") {
+    return {
+      error: { status: 403, message: "You cannot access this lesson." },
+    };
+  }
+
+  const enrollment = await prisma.courseEnrollment.findUnique({
+    where: {
+      studentId_courseId: {
+        studentId: Number(user.id),
+        courseId: course.id,
+      },
+    },
+    select: { id: true },
+  });
+
+  if (!enrollment && !lesson.isPreview) {
+    return {
+      error: {
+        status: 403,
+        message: "You must enroll in this course to use its lesson context.",
+      },
+    };
+  }
+
+  return { lesson, course };
+};
 
 // ========================================
 // HYBRID RETRIEVAL DIAGNOSTICS
@@ -339,7 +413,7 @@ const chatWithAI = async (req, res) => {
 
   try {
     const userId = Number(req.user.id);
-    const { message, sessionId } = req.body;
+    const { message, sessionId, lessonId } = req.body;
 
     // 1. Validate message.
 
@@ -384,6 +458,37 @@ const chatWithAI = async (req, res) => {
       });
     }
 
+    let lessonContext = null;
+
+    if (lessonId !== undefined) {
+      const parsedLessonId = Number(lessonId);
+
+      if (!Number.isSafeInteger(parsedLessonId) || parsedLessonId <= 0) {
+        return res.status(400).json({
+          success: false,
+          message: "A valid lessonId is required.",
+        });
+      }
+
+      const result = await getAccessibleLesson(parsedLessonId, req.user);
+
+      if (result.error) {
+        return res.status(result.error.status).json({
+          success: false,
+          message: result.error.message,
+        });
+      }
+
+      const lessonText = extractLessonText(result.lesson.content || "");
+      lessonContext = {
+        lessonId: result.lesson.id,
+        lessonTitle: result.lesson.title,
+        courseTitle: result.course.title,
+        content: lessonText.slice(0, MAX_LESSON_CONTEXT_CHARS),
+        truncated: lessonText.length > MAX_LESSON_CONTEXT_CHARS,
+      };
+    }
+
     // 4. Retrieve previous conversation messages.
 
     const previousMessages = await prisma.chatMessage.findMany({
@@ -407,8 +512,48 @@ const chatWithAI = async (req, res) => {
 
     // 5. Retrieve hybrid RAG context.
 
-    const { context, sources, metadata, hasRelevantContext } =
+    const { context: pdfContext, sources, metadata, hasRelevantContext } =
       await retrieveRelevantContext(userId, message.trim());
+
+    const hasLessonContext = Boolean(lessonContext?.content);
+    const lessonSource = hasLessonContext
+      ? {
+          sourceNumber: 1,
+          lessonId: lessonContext.lessonId,
+          lessonTitle: lessonContext.lessonTitle,
+          courseTitle: lessonContext.courseTitle,
+        }
+      : null;
+    const sourceOffset = lessonSource ? 1 : 0;
+    const contextualPdfSources = sources.map((source) => ({
+      ...source,
+      sourceNumber: source.sourceNumber + sourceOffset,
+    }));
+    const contextualPdfContext = sourceOffset
+      ? pdfContext.replace(/\[Sumber\s+(\d+)\]/g, (_, number) =>
+          `[Sumber ${Number(number) + sourceOffset}]`,
+        )
+      : pdfContext;
+    const context = [
+      lessonSource
+        ? [
+            "[Sumber 1]",
+            "Jenis materi: Lesson kursus",
+            `Kursus: ${lessonContext.courseTitle}`,
+            `Judul lesson: ${lessonContext.lessonTitle}`,
+            `Isi materi${lessonContext.truncated ? " (dipotong karena batas konteks)" : ""}:`,
+            lessonContext.content,
+          ].join("\n")
+        : "",
+      contextualPdfContext,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const hasContext = hasLessonContext || hasRelevantContext;
+    metadata.lessonContextIncluded = hasLessonContext;
+    metadata.lessonContextTruncated = Boolean(
+      hasLessonContext && lessonContext.truncated,
+    );
 
     // 6. Save user's message.
 
@@ -425,15 +570,22 @@ const chatWithAI = async (req, res) => {
     const answer = await generateAIResponse({
       message: message.trim(),
       history,
-      context: hasRelevantContext ? context : "",
+      context: hasContext ? context : "",
     });
 
-    // Only show PDF references that are explicitly cited in the final answer.
+    // Only show material references that are explicitly cited in the final answer.
     const citedSourceLabels = extractSourceLabels(answer);
     const citedSourceNumbers = new Set(citedSourceLabels);
-    const displayedSources = citedSourceLabels.length > 0
-      ? sources.filter((source) => citedSourceNumbers.has(source.sourceNumber))
-      : [];
+    const displayedSources =
+      citedSourceLabels.length > 0
+        ? contextualPdfSources.filter((source) =>
+            citedSourceNumbers.has(source.sourceNumber),
+          )
+        : [];
+    const displayedLessonSource =
+      lessonSource && citedSourceNumbers.has(lessonSource.sourceNumber)
+        ? lessonSource
+        : null;
 
     // 8. Save AI response.
 
@@ -474,6 +626,7 @@ const chatWithAI = async (req, res) => {
         sessionId: parsedSessionId,
         answer,
         sources: displayedSources,
+        lessonSource: displayedLessonSource,
         retrieval: metadata,
         userMessage: savedUserMessage,
         assistantMessage,

@@ -6,6 +6,8 @@ import {
   type ExamPayload,
   type ExamStatus,
   type QuestionType,
+  type QuestionBankPreviewRow,
+  type QuestionBankItem,
 } from "../services/examService";
 import { ragService, type RagDocument } from "../services/ragService";
 import "../styles/Exam.css";
@@ -54,6 +56,10 @@ function ExamManagement() {
   >("MIXED");
   const [generatedTopic, setGeneratedTopic] = useState("");
   const [generating, setGenerating] = useState(false);
+  const [excelPreview, setExcelPreview] = useState<QuestionBankPreviewRow[]>([]);
+  const [excelUploading, setExcelUploading] = useState(false);
+  const [excelImporting, setExcelImporting] = useState(false);
+  const [questionBank, setQuestionBank] = useState<QuestionBankItem[]>([]);
 
   const loadExams = async () => {
     try {
@@ -82,6 +88,24 @@ function ExamManagement() {
       .catch(() => setDocuments([]));
   }, []);
 
+  useEffect(() => {
+    if (!courseId) {
+      setQuestionBank([]);
+      return;
+    }
+
+    void examService
+      .getQuestionBank(Number(courseId))
+      .then((response) => {
+        setQuestionBank(
+          response.success && Array.isArray(response.data?.questions)
+            ? response.data.questions
+            : [],
+        );
+      })
+      .catch(() => setQuestionBank([]));
+  }, [courseId]);
+
   const resetForm = () => {
     setTitle("");
     setDescription("");
@@ -93,6 +117,7 @@ function ExamManagement() {
     setShuffleQuestions(false);
     setShuffleOptions(false);
     setQuestions([emptyQuestion()]);
+    setExcelPreview([]);
   };
 
   const updateQuestion = (
@@ -148,6 +173,90 @@ function ExamManagement() {
       setError(examService.getErrorMessage(err, "Gagal membuat soal dari PDF."));
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleExcelPreview = async (file: File) => {
+    if (!courseId) {
+      setError("Pilih kursus sebelum mengunggah Excel.");
+      return;
+    }
+
+    try {
+      setExcelUploading(true);
+      setError("");
+      const response = await examService.previewQuestionExcel(
+        Number(courseId),
+        file,
+      );
+      if (!response.success || !response.data) {
+        throw new Error(response.message || "Gagal memvalidasi Excel.");
+      }
+      setExcelPreview(response.data.rows);
+      setMessage(
+        `Preview: ${response.data.validCount} valid, ${response.data.invalidCount} perlu diperbaiki.`,
+      );
+    } catch (err) {
+      setExcelPreview([]);
+      setError(examService.getErrorMessage(err, "Gagal memproses Excel."));
+    } finally {
+      setExcelUploading(false);
+    }
+  };
+
+  const handleExcelImport = async () => {
+    if (!courseId) {
+      setError("Pilih kursus sebelum mengimpor soal.");
+      return;
+    }
+
+    const validRows = excelPreview.filter((row) => row.valid);
+    if (validRows.length === 0) {
+      setError("Tidak ada soal valid untuk diimpor.");
+      return;
+    }
+    if (
+      !window.confirm(
+        `Impor ${validRows.length} soal valid ke Question Bank? Baris tidak valid akan dilewati.`,
+      )
+    ) {
+      return;
+    }
+
+    try {
+      setExcelImporting(true);
+      setError("");
+      const response = await examService.importQuestionBank(
+        Number(courseId),
+        validRows,
+      );
+      if (!response.success) {
+        throw new Error(response.message || "Gagal mengimpor soal.");
+      }
+      setMessage(response.message || "Soal berhasil diimpor.");
+
+      setQuestions((current) => [
+        ...current.filter(
+          (question) =>
+            question.prompt.trim() ||
+            question.correctAnswer.trim() ||
+            question.options.some((option) => option.trim()),
+        ),
+        ...validRows.map((row) => ({
+          type: row.question.type,
+          prompt: row.question.prompt,
+          options:
+            row.question.type === "TRUE_FALSE"
+              ? ["true", "false"]
+              : row.question.options ?? [],
+          correctAnswer: row.question.correctAnswer,
+          points: row.question.points,
+        })),
+      ]);
+    } catch (err) {
+      setError(examService.getErrorMessage(err, "Gagal mengimpor Excel."));
+    } finally {
+      setExcelImporting(false);
     }
   };
 
@@ -388,6 +497,131 @@ function ExamManagement() {
               </div>
 
               <div className="exam-question-editor">
+                <div className="exam-excel-import">
+                  <div className="exam-excel-heading">
+                    <div>
+                      <span className="exam-eyebrow">QUESTION BANK</span>
+                      <h3>Import Soal dari Excel</h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void examService.downloadQuestionTemplate()}
+                    >
+                      Unduh Template Excel
+                    </button>
+                  </div>
+
+                  <label className="exam-excel-upload">
+                    Pilih File Excel (.xlsx)
+                    <input
+                      type="file"
+                      accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      disabled={excelUploading}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        if (file) void handleExcelPreview(file);
+                        event.target.value = "";
+                      }}
+                    />
+                  </label>
+
+                  {excelUploading && (
+                    <p className="exam-generator-note">Memvalidasi file Excel...</p>
+                  )}
+
+                  {excelPreview.length > 0 && (
+                    <div className="exam-excel-preview">
+                      <div className="exam-excel-preview-heading">
+                        <strong>
+                          Preview · {excelPreview.filter((row) => row.valid).length} valid ·{" "}
+                          {excelPreview.filter((row) => !row.valid).length} tidak valid
+                        </strong>
+                      </div>
+                      <div className="exam-excel-preview-list">
+                        {excelPreview.map((row) => (
+                          <div
+                            key={row.rowNumber}
+                            className={row.valid ? "valid" : "invalid"}
+                          >
+                            <div>
+                              <strong>Baris {row.rowNumber}</strong>
+                              <span>{row.question.prompt || "(Pertanyaan kosong)"}</span>
+                            </div>
+                            {!row.valid && (
+                              <small>{row.errors.join(" ")}</small>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        className="exam-primary-button"
+                        onClick={() => void handleExcelImport()}
+                        disabled={
+                          excelImporting ||
+                          excelPreview.every((row) => !row.valid)
+                        }
+                      >
+                        {excelImporting
+                          ? "Mengimpor..."
+                          : "Konfirmasi Import ke Question Bank"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="exam-question-bank">
+                  <div className="exam-question-bank-heading">
+                    <div>
+                      <span className="exam-eyebrow">QUESTION BANK</span>
+                      <h3>Pilih Soal yang Sudah Disimpan</h3>
+                    </div>
+                    <strong>{questionBank.length} soal</strong>
+                  </div>
+
+                  {questionBank.length === 0 ? (
+                    <p className="exam-generator-note">
+                      Belum ada soal pada Question Bank untuk kursus ini.
+                    </p>
+                  ) : (
+                    <div className="exam-question-bank-list">
+                      {questionBank.map((item) => (
+                        <div className="exam-question-bank-item" key={item.id}>
+                          <div>
+                            <strong>{item.prompt}</strong>
+                            <span>
+                              {item.type === "MULTIPLE_CHOICE"
+                                ? "Pilihan Ganda"
+                                : "Benar / Salah"}{" "}
+                              · {item.points} poin · {item.difficulty} · {item.source}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setQuestions((current) => [
+                                ...current,
+                                {
+                                  type: item.type,
+                                  prompt: item.prompt,
+                                  options:
+                                    item.type === "TRUE_FALSE"
+                                      ? ["true", "false"]
+                                      : item.options ?? [],
+                                  correctAnswer: item.correctAnswer,
+                                  points: item.points,
+                                },
+                              ])
+                            }
+                          >
+                            Tambah ke Ujian
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 <div className="exam-ai-generator">
                   <div className="exam-ai-generator-heading">
                     <div>

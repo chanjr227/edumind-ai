@@ -366,6 +366,11 @@
   border-color: #35558a !important;
 }
 
+.action-curriculum {
+  color: #b6a8ff;
+  border-color: #514783 !important;
+}
+
 .action-publish,
 .action-restore {
   color: #83dfb8;
@@ -490,6 +495,187 @@
   box-shadow: 0 25px 80px #0008;
 }
 
+.curriculum-modal {
+  max-width: 850px;
+}
+
+.lesson-editor-overlay {
+  z-index: 1100;
+}
+
+.curriculum-section-form {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px !important;
+  padding: 17px;
+  border: 1px solid #2b3a54;
+  border-radius: 10px;
+  background: #0c172966;
+}
+
+.curriculum-section-form h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #eef3ff;
+  font-size: 14px;
+}
+
+.curriculum-section-form label {
+  min-width: 0;
+}
+
+.curriculum-section-form button {
+  min-height: 39px;
+}
+
+.curriculum-section-list {
+  margin-top: 23px;
+}
+
+.curriculum-section-list > h3 {
+  margin: 0 0 13px;
+  color: #eef3ff;
+  font-size: 15px;
+}
+
+.curriculum-section-card {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid #2b3a54;
+  border-radius: 10px;
+  background: #0c172966;
+}
+
+.curriculum-section-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.curriculum-section-card-heading > div > span {
+  color: #83aaff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.curriculum-section-card-heading h4 {
+  margin: 5px 0;
+  color: #edf2ff;
+  font-size: 14px;
+}
+
+.curriculum-section-card-heading p,
+.curriculum-empty-message {
+  margin: 5px 0 0;
+  color: #8796af;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.course-secondary-btn {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid #35558a;
+  border-radius: 7px;
+  color: #a9c5ff;
+  background: #1b2c48;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.course-secondary-btn:hover {
+  background: #243b60;
+}
+
+.curriculum-editor-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curriculum-editor-lessons li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: #1a294166;
+}
+
+.curriculum-editor-order {
+  color: #8296b8;
+  font-size: 11px;
+}
+
+.curriculum-editor-lesson-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.curriculum-editor-lesson-info strong {
+  overflow: hidden;
+  color: #dce6f8;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.curriculum-editor-lesson-info small {
+  color: #8191ad;
+  font-size: 9px;
+}
+
+.curriculum-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.curriculum-editor-actions button {
+  min-width: 28px;
+  padding: 5px 7px;
+  border: 1px solid #34445f;
+  border-radius: 5px;
+  color: #b8c8e3;
+  background: #1a2941;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.curriculum-editor-actions button:disabled,
+.course-secondary-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.curriculum-editor-actions .action-edit {
+  color: #91b8ff;
+}
+
+.curriculum-editor-actions .action-delete {
+  color: #ff9ba8;
+}
+
+.curriculum-preview-toggle {
+  flex-direction: row !important;
+  align-items: center;
+  font-weight: 500 !important;
+}
+
+.curriculum-preview-toggle input {
+  width: auto;
+  accent-color: #5489f5;
+}
+
 .course-modal-header {
   display: flex;
   align-items: flex-start;
@@ -544,6 +730,129 @@
 .course-modal textarea {
   resize: vertical;
   line-height: 1.6;
+}
+
+.lesson-asset-label small {
+  color: #8293af;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.course-modal .lesson-asset-label input[type="file"] {
+  padding: 8px;
+  border: 1px dashed #3a4b67;
+  border-radius: 7px;
+  color: #b9c9e2;
+  background: #0c1729;
+  font-size: 11px;
+}
+
+.rich-lesson-editor {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.rich-lesson-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #344664;
+  border-radius: 8px 8px 0 0;
+  background: #0c1729;
+}
+
+.rich-lesson-toolbar button {
+  padding: 6px 9px;
+  border: 1px solid #34445f;
+  border-radius: 5px;
+  color: #cbd6e9;
+  background: #192941;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rich-lesson-toolbar button:hover:not(:disabled) {
+  border-color: #6289c9;
+  background: #243b60;
+}
+
+.rich-lesson-toolbar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rich-lesson-content-editor {
+  min-height: 230px;
+  max-height: 440px;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid #344664;
+  border-radius: 0 0 8px 8px;
+  outline: none;
+  color: #d7e1f1;
+  background: #0c1729;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.rich-lesson-content-editor:focus {
+  border-color: #6a8fd0;
+}
+
+.rich-lesson-content-editor:empty::before {
+  color: #657793;
+  content: "Tulis artikel pembelajaran di sini...";
+  pointer-events: none;
+}
+
+.rich-lesson-content-editor h2,
+.rich-lesson-content-editor h3 {
+  color: #edf2ff;
+}
+
+.rich-lesson-content-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+}
+
+.rich-lesson-content-editor table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rich-lesson-content-editor th,
+.rich-lesson-content-editor td {
+  min-width: 70px;
+  padding: 7px;
+  border: 1px solid #4b5c78;
+}
+
+.rich-lesson-content-editor pre {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 6px;
+  background: #080e19;
+  font-family: Consolas, monospace;
+}
+
+.rich-lesson-image-input {
+  display: none;
+}
+
+.rich-lesson-editor > small,
+.rich-lesson-editor-error {
+  color: #8293af;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.rich-lesson-editor-error {
+  color: #ff9ba8;
 }
 
 .course-modal input::placeholder,
@@ -632,6 +941,27 @@
 
   .course-modal {
     padding: 18px;
+  }
+
+  .curriculum-section-form {
+    grid-template-columns: 1fr;
+  }
+
+  .curriculum-section-form h3 {
+    grid-column: auto;
+  }
+
+  .curriculum-section-card-heading {
+    flex-direction: column;
+  }
+
+  .curriculum-editor-lessons li {
+    flex-wrap: wrap;
+  }
+
+  .curriculum-editor-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .course-modal-overlay {

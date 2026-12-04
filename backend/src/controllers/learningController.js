@@ -313,6 +313,7 @@ const getLessonContent = async (req, res) => {
           sectionId: lesson.sectionId,
           title: lesson.title,
           content: lesson.content,
+          pdfUrl: lesson.pdfUrl,
           videoUrl: lesson.videoUrl,
           durationMinutes: lesson.durationMinutes,
           order: lesson.order,

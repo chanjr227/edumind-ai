@@ -78,6 +78,7 @@ model User {
 
   createdExams Exam[] @relation("ExamCreator")
   examAttempts ExamAttempt[] @relation("ExamStudentAttempts")
+  questionBankItems QuestionBankItem[] @relation("QuestionBankCreator")
 
   @@map("users")
 }
@@ -107,6 +108,7 @@ model Course {
   sections    CourseSection[]
   enrollments CourseEnrollment[]
   exams Exam[]
+  questionBankItems QuestionBankItem[]
 
   @@index([createdById])
   @@index([status])
@@ -153,6 +155,7 @@ model CourseLesson {
   sectionId       Int
   title           String  @db.VarChar(200)
   content         String? @db.LongText
+  pdfUrl          String? @db.VarChar(500)
   videoUrl        String? @db.VarChar(500)
   durationMinutes Int?
   order           Int     @default(0)
@@ -462,4 +465,28 @@ model ExamAnswer {
   @@index([attemptId])
   @@index([questionId])
   @@map("exam_answers")
+}
+
+model QuestionBankItem {
+  id            Int              @id @default(autoincrement())
+  courseId      Int
+  createdById   Int
+  type          ExamQuestionType @default(MULTIPLE_CHOICE)
+  prompt        String           @db.Text
+  options       Json?
+  correctAnswer String           @db.VarChar(500)
+  points        Int              @default(1)
+  difficulty    String           @default("sedang") @db.VarChar(20)
+  source        String           @default("EXCEL") @db.VarChar(20)
+
+  course        Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  creator       User             @relation("QuestionBankCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([courseId])
+  @@index([createdById])
+  @@index([type])
+  @@map("question_bank_items")
 }

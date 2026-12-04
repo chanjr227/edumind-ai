@@ -210,6 +210,18 @@
   max-height: 520px;
 }
 
+.learning-media-loading,
+.learning-media-error {
+  margin: 0;
+  padding: 18px;
+  color: #a5b4fc;
+  font-size: 13px;
+}
+
+.learning-media-error {
+  color: #fda4af;
+}
+
 .learning-material {
   background: #111a2e;
   border: 1px solid #253149;
@@ -229,6 +241,101 @@
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.learning-material-content > :first-child {
+  margin-top: 0;
+}
+
+.learning-material-content > :last-child {
+  margin-bottom: 0;
+}
+
+.learning-material-content h2,
+.learning-material-content h3,
+.learning-material-content h4 {
+  margin: 24px 0 10px;
+  color: #f1f5f9;
+  line-height: 1.35;
+}
+
+.learning-material-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 18px auto;
+  border-radius: 8px;
+}
+
+.learning-material-content table {
+  width: 100%;
+  margin: 18px 0;
+  border-collapse: collapse;
+}
+
+.learning-material-content th,
+.learning-material-content td {
+  padding: 9px 11px;
+  border: 1px solid #3a4862;
+  text-align: left;
+}
+
+.learning-material-content th {
+  color: #f1f5f9;
+  background: #1b2940;
+}
+
+.learning-material-content pre {
+  overflow-x: auto;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #253149;
+  border-radius: 8px;
+  background: #080e19;
+  color: #c4b5fd;
+  line-height: 1.6;
+}
+
+.learning-material-content code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #080e19;
+  color: #c4b5fd;
+  font-family: Consolas, monospace;
+}
+
+.learning-material-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.learning-material-content blockquote {
+  margin: 16px 0;
+  padding: 4px 14px;
+  border-left: 3px solid #818cf8;
+  color: #aebbd0;
+}
+
+.learning-material-content a {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+.learning-pdf-button {
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 1px solid #4655a3;
+  border-radius: 7px;
+  background: #202a53;
+  color: #c7d2fe;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.learning-pdf-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .learning-material > p {

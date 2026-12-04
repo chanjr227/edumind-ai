@@ -41,6 +41,7 @@ export interface CourseLesson {
   sectionId: number;
   title: string;
   content: string | null;
+  pdfUrl: string | null;
   videoUrl: string | null;
   durationMinutes: number | null;
   order: number;
@@ -75,6 +76,58 @@ export interface CourseCurriculumResponse {
     };
   };
 }
+
+export interface SectionPayload {
+  title: string;
+  description?: string;
+  order?: number;
+}
+
+export interface LessonPayload {
+  title: string;
+  content?: string | null;
+  pdfUrl?: string | null;
+  videoUrl?: string | null;
+  durationMinutes?: number | null;
+  isPreview?: boolean;
+}
+
+interface SectionsResponse {
+  success: boolean;
+  message: string;
+  data: {
+    total: number;
+    sections: CourseSection[];
+  };
+}
+
+interface LessonsResponse {
+  success: boolean;
+  message: string;
+  data: {
+    total: number;
+    lessons: CourseLesson[];
+  };
+}
+
+const createLessonFormData = (
+  data: LessonPayload,
+  pdfFile?: File | null,
+  videoFile?: File | null,
+) => {
+  const formData = new FormData();
+
+  for (const [key, value] of Object.entries(data)) {
+    if (value !== undefined) {
+      formData.append(key, value === null ? "" : String(value));
+    }
+  }
+
+  if (pdfFile) formData.append("pdf", pdfFile);
+  if (videoFile) formData.append("video", videoFile);
+
+  return formData;
+};
 
 // ========================================
 // ENROLLMENT INTERFACES
@@ -268,6 +321,77 @@ export const courseService = {
   getCurriculum: async (id: number) => {
     const response = await api.get<CourseCurriculumResponse>(
       `/courses/${id}/curriculum`,
+    );
+
+    return response.data;
+  },
+
+  getSections: async (courseId: number) => {
+    const response = await api.get<SectionsResponse>(
+      `/sections/course/${courseId}`,
+    );
+
+    return response.data;
+  },
+
+  createSection: async (courseId: number, data: SectionPayload) => {
+    const response = await api.post<{
+      success: boolean;
+      message: string;
+      data: { section: CourseSection };
+    }>(`/sections/course/${courseId}`, data);
+
+    return response.data;
+  },
+
+  createLesson: async (
+    sectionId: number,
+    data: LessonPayload,
+    pdfFile?: File | null,
+    videoFile?: File | null,
+  ) => {
+    const response = await api.post<{
+      success: boolean;
+      message: string;
+      data: { lesson: CourseLesson };
+    }>(
+      `/lessons/section/${sectionId}`,
+      createLessonFormData(data, pdfFile, videoFile),
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+
+    return response.data;
+  },
+
+  updateLesson: async (
+    lessonId: number,
+    data: LessonPayload,
+    pdfFile?: File | null,
+    videoFile?: File | null,
+  ) => {
+    const response = await api.put<{
+      success: boolean;
+      message: string;
+      data: { lesson: CourseLesson };
+    }>(
+      `/lessons/${lessonId}`,
+      createLessonFormData(data, pdfFile, videoFile),
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+
+    return response.data;
+  },
+
+  deleteLesson: async (lessonId: number) => {
+    const response = await api.delete(`/lessons/${lessonId}`);
+
+    return response.data;
+  },
+
+  reorderLessons: async (sectionId: number, lessonIds: number[]) => {
+    const response = await api.patch<LessonsResponse>(
+      `/lessons/section/${sectionId}/reorder`,
+      { lessonIds },
     );
 
     return response.data;
